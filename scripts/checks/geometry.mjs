@@ -1,5 +1,5 @@
 // Geometry checks rebuild each figure with coordinates and measure it.
-import { gcd } from './_lib.mjs';
+import { gcd, close } from './_lib.mjs';
 
 const dist = (p, q) => Math.hypot(...p.map((v, i) => v - q[i]));
 const shoelace = (pts) => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
@@ -50,4 +50,31 @@ export default {
     const side = (r) => Math.abs(8 * 6 - 6 * r - 0) / 10; // distance from (0,r) to line 8x + 6y = 48 ... uses x=0
     let lo = 0, hi = 8; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; side(m) > m ? (lo = m) : (hi = m); } return Math.round((4 / 3) * lo ** 3 * 1e6) / 1e6; },
   'ge-026': () => Math.hypot(3, 4, 12),
+  'ge-027': () => { const { A, B, C } = place(10, 13, 13); return shoelace([A, B, C]); },
+  'ge-028': () => { const h = 6; const P = [0, 0], A = [-4, 0], B = [9, 0], C = [0, h]; void P;
+    const dot = (A[0] - C[0]) * (B[0] - C[0]) + (A[1] - C[1]) * (B[1] - C[1]); return Math.abs(dot) < 1e-9 ? shoelace([A, B, C]) : NaN; },
+  'ge-029': () => { const { A, B, C } = place(7, 8, 9); const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    return 4 * (dist(A, mid(B, C)) ** 2 + dist(B, mid(C, A)) ** 2 + dist(C, mid(A, B)) ** 2); },
+  'ge-030': () => shoelace([[5, 0], [0, 5], [-5, 0], [0, -5]]),
+  'ge-031': () => { const h = Math.sqrt(100 - 36); return shoelace([[0, 0], [20, 0], [14, h], [6, h]]); },
+  'ge-032': () => { const A = [0, 0], B = [20, 0], C = [5, 12]; const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    const D = lerp(B, C, 1 / 3), E = lerp(C, A, 1 / 3), F = lerp(A, B, 1 / 3); return (shoelace([D, E, F]) * 120) / shoelace([A, B, C]); },
+  'ge-033': () => Math.sqrt(169 - 144),
+  'ge-034': () => { // arcs AB, BC, CD, DA = 70, 80, 60, 150 degrees give angle A = 70 and angle B = 105; measure angle D
+    const deg = Math.PI / 180, at = (t) => [Math.cos(t * deg), Math.sin(t * deg)];
+    const A = at(0), B = at(70), C = at(150), D = at(210);
+    const ang = (P, Q, R) => Math.acos(((Q[0] - P[0]) * (R[0] - P[0]) + (Q[1] - P[1]) * (R[1] - P[1])) / (dist(P, Q) * dist(P, R))) / deg;
+    if (!close(ang(A, B, D), 70) || !close(ang(B, A, C), 105)) return NaN; return ang(D, A, C); },
+  'ge-035': () => { const A = [0, 0], B = [20, 0], C = [0, 21]; const a = dist(B, C), b = dist(A, C), c = dist(A, B);
+    const I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)]; const O = [10, 10.5]; return 4 * dist(I, O) ** 2; },
+  'ge-036': () => { let c = 0; for (let x = 0; x <= 84; x++) if ((60 * x) % 84 === 0) c++; return c; },
+  'ge-037': () => 2 * shoelace([[0, 0], [10, 2], [7, 9], [1, 6]]),
+  'ge-038': () => { let lo = 0, hi = Math.PI / 4; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; Math.sin(m) + Math.cos(m) < 7 / 5 ? (lo = m) : (hi = m); } return Math.tan(lo) + 1 / Math.tan(lo); },
+  'ge-039': () => { const xs = []; for (let x = 0.5; x < 20; x += 0.5) { const B = [x, 0], C = [8 * Math.cos(Math.PI / 3), 8 * Math.sin(Math.PI / 3)]; if (close(dist(B, C), 7)) xs.push(x); } return xs.reduce((a, b) => a * b, 1); },
+  'ge-040': () => { const s = 6; const V = [[0, 0, 0], [s, 0, 0], [s / 2, (s * Math.sqrt(3)) / 2, 0]]; const cx = s / 2, cy = (s * Math.sqrt(3)) / 6; const h = Math.sqrt(s * s - (cx * cx + cy * cy));
+    const area = shoelace(V.map((p) => [p[0], p[1]])); return (area * h) / 3; },
+  'ge-041': () => { // shortest of all two-face unfoldings, checked against a fine search over the edge crossing point
+    const [a, b, c] = [3, 4, 5]; let best = Infinity;
+    for (const [p, q, r] of [[a, b, c], [a, c, b], [b, c, a]]) for (let t = 0; t <= r; t += 0.0005) best = Math.min(best, Math.hypot(p, t) + Math.hypot(q, r - t));
+    return Math.round(best ** 2 * 1000) / 1000; },
 };

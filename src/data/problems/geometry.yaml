@@ -384,3 +384,231 @@
     - The space diagonal of an $a \times b \times c$ box is $\sqrt{a^2 + b^2 + c^2}$.
   solution: |
     $\sqrt{3^2 + 4^2 + 12^2} = \sqrt{169} = \boxed{13}$.
+
+- id: ge-027
+  topic: geometry
+  lesson: triangle-basics
+  title: Isosceles area
+  level: AMC 10
+  difficulty: 1
+  statement: What is the area of a triangle with side lengths $13$, $13$ and $10$?
+  choices: ['$50$', '$60$', '$65$', '$78$', '$120$']
+  answer: B
+  hints:
+    - The altitude to the base of an isosceles triangle hits the base at its midpoint.
+  solution: |
+    The altitude to the side of length $10$ splits it into $5$ and $5$, so its length is $\sqrt{13^2 - 5^2} = 12$. The area is $\frac{1}{2} \cdot 10 \cdot 12 = \boxed{60}$.
+
+- id: ge-028
+  topic: geometry
+  lesson: triangle-basics
+  title: Hypotenuse pieces
+  level: AMC 12
+  difficulty: 2
+  statement: In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments of length $4$ and $9$. What is the area of the triangle?
+  choices: ['$26$', '$36$', '$39$', '$52$', '$78$']
+  answer: C
+  hints:
+    - The altitude $h$ satisfies $h^2 = 4 \cdot 9$.
+  solution: |
+    The altitude is $h = \sqrt{4 \cdot 9} = 6$ and the hypotenuse is $13$. The area is $\frac{1}{2} \cdot 13 \cdot 6 = \boxed{39}$.
+
+- id: ge-029
+  topic: geometry
+  lesson: triangle-basics
+  title: Medians of 7-8-9
+  level: AIME
+  difficulty: 3
+  statement: A triangle has side lengths $7$, $8$ and $9$. Let $S$ be the sum of the squares of the lengths of its three medians. Find $4S$.
+  answer: 582
+  hints:
+    - The median to side $a$ has length $m_a$ with $m_a^2 = \frac{2b^2 + 2c^2 - a^2}{4}$.
+  solution: |
+    Adding the median formula over all three sides,
+    $$
+    S = \frac{(2b^2 + 2c^2 - a^2) + (2c^2 + 2a^2 - b^2) + (2a^2 + 2b^2 - c^2)}{4} = \frac{3}{4}(a^2 + b^2 + c^2).
+    $$
+    With $a^2 + b^2 + c^2 = 49 + 64 + 81 = 194$, we get $4S = 3 \cdot 194 = \boxed{582}$.
+
+- id: ge-030
+  topic: geometry
+  lesson: area-techniques
+  title: Square in a circle
+  level: AMC 10
+  difficulty: 1
+  statement: A square is inscribed in a circle of radius $5$. What is the area of the square?
+  choices: ['$25$', '$25\sqrt{2}$', '$50$', '$75$', '$100$']
+  answer: C
+  hints:
+    - The diagonal of the square is a diameter of the circle.
+  solution: |
+    The diagonal is $10$, so the side is $\frac{10}{\sqrt{2}}$ and the area is $\frac{100}{2} = \boxed{50}$.
+
+- id: ge-031
+  topic: geometry
+  lesson: area-techniques
+  title: Isosceles trapezoid
+  level: AMC 10
+  difficulty: 2
+  statement: An isosceles trapezoid has parallel sides of length $8$ and $20$ and legs of length $10$. What is its area?
+  choices: ['$96$', '$104$', '$112$', '$120$', '$140$']
+  answer: C
+  hints:
+    - Drop perpendiculars from the ends of the short base. How far does each overhang?
+  solution: |
+    Each end of the long base sticks out $\frac{20 - 8}{2} = 6$ past the short base, so the height is $\sqrt{10^2 - 6^2} = 8$. The area is $\frac{8 + 20}{2} \cdot 8 = \boxed{112}$.
+
+- id: ge-032
+  topic: geometry
+  lesson: area-techniques
+  title: Inner triangle
+  level: AIME
+  difficulty: 3
+  statement: Triangle $ABC$ has area $120$. Points $D$, $E$, $F$ lie on sides $\overline{BC}$, $\overline{CA}$, $\overline{AB}$ with $\frac{BD}{DC} = \frac{CE}{EA} = \frac{AF}{FB} = \frac{1}{2}$. Find the area of triangle $DEF$.
+  answer: 40
+  hints:
+    - Subtract the three corner triangles $AFE$, $BDF$, $CED$ from the whole.
+    - Each corner triangle shares an angle with $ABC$. Use the ratio $\frac{[AFE]}{[ABC]} = \frac{AF \cdot AE}{AB \cdot AC}$.
+  solution: |
+    $AF = \frac{1}{3}AB$ and $AE = \frac{2}{3}AC$, so $[AFE] = \frac{1}{3} \cdot \frac{2}{3} \cdot 120 = \frac{80}{3}$. By the same reasoning, $[BDF]$ and $[CED]$ are also $\frac{80}{3}$.
+    So $[DEF] = 120 - 3 \cdot \frac{80}{3} = \boxed{40}$.
+
+- id: ge-033
+  topic: geometry
+  lesson: circles
+  title: Chord distance
+  level: AMC 10
+  difficulty: 1
+  statement: A chord of length $24$ is drawn in a circle of radius $13$. How far is the chord from the center?
+  choices: ['$4$', '$5$', '$6$', '$7$', '$12$']
+  answer: B
+  hints:
+    - The perpendicular from the center bisects the chord.
+  solution: |
+    The perpendicular from the center bisects the chord into halves of $12$. With the radius $13$ as the hypotenuse, the distance is $\sqrt{13^2 - 12^2} = \boxed{5}$.
+
+- id: ge-034
+  topic: geometry
+  lesson: circles
+  title: Cyclic quadrilateral
+  level: AMC 10
+  difficulty: 1
+  statement: Quadrilateral $ABCD$ is inscribed in a circle, with $\angle A = 70^\circ$ and $\angle B = 105^\circ$. What is $\angle D$ in degrees?
+  choices: ['$70$', '$75$', '$85$', '$105$', '$110$']
+  answer: B
+  hints:
+    - Opposite angles of a cyclic quadrilateral add to $180^\circ$.
+  solution: |
+    $\angle B$ and $\angle D$ are opposite, so $\angle D = 180^\circ - 105^\circ = \boxed{75^\circ}$.
+
+- id: ge-035
+  topic: geometry
+  lesson: circles
+  title: Incenter to circumcenter
+  level: AIME
+  difficulty: 4
+  statement: A right triangle has legs $20$ and $21$. Let $d$ be the distance between the center of its inscribed circle and the center of its circumscribed circle. Find $4d^2$.
+  answer: 145
+  hints:
+    - The circumcenter of a right triangle is the midpoint of the hypotenuse. Use coordinates.
+  solution: |
+    Place the right angle at the origin with legs along the axes, so the vertices are $(0, 0)$, $(20, 0)$, $(0, 21)$ and the hypotenuse is $29$.
+    The inradius is $r = \frac{20 + 21 - 29}{2} = 6$, so the incenter is $(6, 6)$. The circumcenter is the hypotenuse's midpoint $(10, 10.5)$. Then
+    $$
+    d^2 = 4^2 + 4.5^2 = 16 + 20.25 = 36.25, \qquad 4d^2 = \boxed{145}.
+    $$
+    (This matches Euler's formula $d^2 = R(R - 2r) = 14.5 \cdot 2.5$.)
+
+- id: ge-036
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Lattice points on a segment
+  level: AMC 12
+  difficulty: 2
+  statement: How many points with integer coordinates lie on the segment from $(0, 0)$ to $(84, 60)$, including both endpoints?
+  choices: ['$7$', '$12$', '$13$', '$25$', '$61$']
+  answer: C
+  hints:
+    - The lattice points split the segment into $\gcd(84, 60)$ equal steps.
+  solution: |
+    $\gcd(84, 60) = 12$, so the lattice points are $(7k, 5k)$ for $k = 0, 1, \dots, 12$. That's $\boxed{13}$ points.
+
+- id: ge-037
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Shoelace quadrilateral
+  level: AIME
+  difficulty: 2
+  statement: The quadrilateral with vertices $(0, 0)$, $(10, 2)$, $(7, 9)$ and $(1, 6)$, in that order, has area $K$. Find $2K$.
+  answer: 109
+  hints:
+    - Use the shoelace formula, going around the vertices in order.
+  solution: |
+    The shoelace sum is
+    $$
+    (0 \cdot 2 - 10 \cdot 0) + (10 \cdot 9 - 7 \cdot 2) + (7 \cdot 6 - 1 \cdot 9) + (1 \cdot 0 - 0 \cdot 6) = 0 + 76 + 33 + 0 = 109.
+    $$
+    So $K = \frac{109}{2}$ and $2K = \boxed{109}$.
+
+- id: ge-038
+  topic: geometry
+  lesson: trigonometry
+  title: Tangent plus cotangent
+  level: AMC 12
+  difficulty: 3
+  statement: If $\sin x + \cos x = \frac{7}{5}$, what is $\tan x + \cot x$?
+  choices: ['$\frac{12}{25}$', '$\frac{7}{5}$', '$2$', '$\frac{25}{12}$', '$\frac{49}{24}$']
+  answer: D
+  hints:
+    - Square the given equation to find $\sin x \cos x$.
+    - $\tan x + \cot x = \frac{\sin^2 x + \cos^2 x}{\sin x \cos x}$.
+  solution: |
+    Squaring, $1 + 2\sin x\cos x = \frac{49}{25}$, so $\sin x \cos x = \frac{12}{25}$. Then
+    $$
+    \tan x + \cot x = \frac{\sin^2 x + \cos^2 x}{\sin x \cos x} = \frac{1}{12/25} = \boxed{\frac{25}{12}}.
+    $$
+
+- id: ge-039
+  topic: geometry
+  lesson: trigonometry
+  title: Two possible triangles
+  level: AIME
+  difficulty: 3
+  statement: In triangle $ABC$, $\angle A = 60^\circ$, $AC = 8$ and $BC = 7$. Find the product of all possible values of $AB$.
+  answer: 15
+  hints:
+    - Use the law of cosines with the $60^\circ$ angle, treating $AB = x$ as unknown.
+  solution: |
+    By the law of cosines at $A$, $7^2 = x^2 + 8^2 - 2 \cdot 8x \cos 60^\circ$, so $x^2 - 8x + 15 = 0$. Both roots, $x = 3$ and $x = 5$, are positive and give valid triangles. Their product is $\boxed{15}$.
+
+- id: ge-040
+  topic: geometry
+  lesson: three-d-geometry
+  title: Regular tetrahedron
+  level: AMC 12
+  difficulty: 3
+  statement: What is the volume of a regular tetrahedron with edge length $6$?
+  choices: ['$12\sqrt{2}$', '$18\sqrt{2}$', '$18\sqrt{3}$', '$36$', '$27\sqrt{2}$']
+  answer: B
+  hints:
+    - The top vertex lies above the centroid of the base triangle. The centroid is $\frac{2}{3}$ of the way along a median.
+  solution: |
+    The base is equilateral with side $6$, area $9\sqrt{3}$, and its centroid is $\frac{2}{3} \cdot 3\sqrt{3} = 2\sqrt{3}$ from each vertex. The height is $\sqrt{6^2 - (2\sqrt{3})^2} = \sqrt{24} = 2\sqrt{6}$.
+    The volume is $\frac{1}{3} \cdot 9\sqrt{3} \cdot 2\sqrt{6} = 6\sqrt{18} = \boxed{18\sqrt{2}}$.
+
+- id: ge-041
+  topic: geometry
+  lesson: three-d-geometry
+  title: An ant on a box
+  level: AIME
+  difficulty: 4
+  statement: An ant walks on the surface of a $3 \times 4 \times 5$ rectangular box from one corner to the opposite corner. If $L$ is the length of the shortest possible path, find $L^2$.
+  answer: 74
+  hints:
+    - Unfold two faces flat so the path becomes a straight line. Try each way of unfolding.
+  solution: |
+    Unfolding two adjacent faces turns the path into the diagonal of a rectangle. The three possible unfoldings give
+    $$
+    (3 + 4)^2 + 5^2 = 74, \qquad (3 + 5)^2 + 4^2 = 80, \qquad (4 + 5)^2 + 3^2 = 90.
+    $$
+    The shortest is $L^2 = \boxed{74}$.
