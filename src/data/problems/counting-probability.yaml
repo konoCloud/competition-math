@@ -1,0 +1,86 @@
+# Every answer here is checked by scripts/verify-answers.mjs (npm run verify) before it ships.
+- id: cp-001
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Digits that sum to nine
+  level: AMC 10
+  difficulty: 2
+  statement: How many positive integers less than $1000$ have digits that sum to $9$?
+  choices: ['$45$', '$50$', '$55$', '$60$', '$66$']
+  answer: C
+  hints:
+    - Write every such number with exactly three digits by allowing leading zeros, so $36$ becomes $036$.
+    - You need the number of solutions to $a + b + c = 9$ with each digit a nonnegative integer. Can any digit go above $9$?
+  solution: |
+    Pad each number with leading zeros so it has three digits $\overline{abc}$. We need
+    $$
+    a + b + c = 9, \qquad a, b, c \ge 0.
+    $$
+    No digit can exceed $9$, since the total is only $9$, so there is no upper limit to worry about.
+    By stars and bars, the count is $\binom{9 + 2}{2} = \binom{11}{2} = 55$.
+    The only padded string we must exclude is $000$, but its digit sum is $0$, so it was never counted. The answer is $\boxed{55}$.
+
+- id: cp-002
+  topic: counting-probability
+  title: Matching marbles
+  level: AMC 10
+  difficulty: 2
+  statement: A bag holds $4$ red marbles and $6$ blue marbles. Two marbles are drawn at random without replacement. What is the probability that they are the same color?
+  choices: ['$\frac{1}{3}$', '$\frac{2}{5}$', '$\frac{7}{15}$', '$\frac{1}{2}$', '$\frac{8}{15}$']
+  answer: C
+  hints:
+    - Count unordered pairs. How many pairs of marbles are there in all?
+  solution: |
+    There are $\binom{10}{2} = 45$ equally likely pairs. Two reds can be chosen in $\binom{4}{2} = 6$ ways and two blues in $\binom{6}{2} = 15$ ways.
+    The probability is $\dfrac{6 + 15}{45} = \dfrac{21}{45} = \boxed{\dfrac{7}{15}}$.
+
+- id: cp-003
+  topic: counting-probability
+  title: Bananas, spread out
+  level: AMC 12
+  difficulty: 3
+  statement: In how many distinct arrangements of the letters of $\text{BANANA}$ are no two $\text{A}$'s next to each other?
+  choices: ['$6$', '$10$', '$12$', '$18$', '$24$']
+  answer: C
+  hints:
+    - Place the letters that are not A first. How many gaps do they create?
+  solution: |
+    First arrange $\text{B}, \text{N}, \text{N}$. There are $\dfrac{3!}{2!} = 3$ ways.
+    These three letters create $4$ gaps (before, between, and after them), and each A must go in a different gap. Choosing $3$ of the $4$ gaps gives $\binom{4}{3} = 4$ ways.
+    So there are $3 \cdot 4 = \boxed{12}$ arrangements.
+
+- id: cp-004
+  topic: counting-probability
+  title: No neighbors allowed
+  level: AIME
+  difficulty: 3
+  statement: Find the number of subsets of $\{1, 2, 3, \ldots, 14\}$, including the empty set, that contain no two consecutive integers.
+  answer: 987
+  hints:
+    - Let $a_n$ be the answer for $\{1, \ldots, n\}$. Split on whether $n$ is in the subset.
+    - If $n$ is in the subset, then $n - 1$ is not. What does that leave?
+  solution: |
+    Let $a_n$ count the valid subsets of $\{1, \ldots, n\}$.
+    If $n$ is not chosen, any valid subset of $\{1, \ldots, n-1\}$ works, giving $a_{n-1}$.
+    If $n$ is chosen, then $n-1$ is not, and the rest is any valid subset of $\{1, \ldots, n-2\}$, giving $a_{n-2}$.
+    So $a_n = a_{n-1} + a_{n-2}$, with $a_1 = 2$ and $a_2 = 3$. These are Fibonacci numbers: $a_n = F_{n+2}$.
+    Continuing: $2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987$. So $a_{14} = \boxed{987}$.
+
+- id: cp-005
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Three different parts
+  level: AIME
+  difficulty: 4
+  statement: Find the number of ordered triples of positive integers $(a, b, c)$ with $a < b < c$ and $a + b + c = 60$.
+  answer: 271
+  hints:
+    - First count all ordered triples of positive integers with sum $60$. Then deal with triples that have repeated values.
+    - Every triple with three different values appears $3! = 6$ times among the ordered triples.
+  solution: |
+    By stars and bars, the number of ordered triples of positive integers with sum $60$ is $\binom{59}{2} = 1711$.
+
+    Now count triples with a repeated value. All three equal: only $(20, 20, 20)$, so $1$ triple.
+    Exactly two equal: the pattern $(x, x, y)$ with $2x + y = 60$, $y \ge 1$, $y \ne x$ gives $x = 1, \ldots, 29$ except $x = 20$, so $28$ choices. Each can be ordered in $3$ ways, giving $84$ ordered triples.
+
+    That leaves $1711 - 1 - 84 = 1626$ ordered triples with three different values. Each set $\{a, b, c\}$ appears $6$ times, so the answer is $\dfrac{1626}{6} = \boxed{271}$.

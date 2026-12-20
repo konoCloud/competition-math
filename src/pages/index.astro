@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import TopicProgress from '../components/TopicProgress.astro';
+import { topics } from '../data/topics';
+import { problemsForTopic } from '../lib/problems';
+---
+<Base title="Home">
+  <section class="hero">
+    <p class="eyebrow">AMC 10 · AMC 12 · AIME</p>
+    <h1>Learn competition math one idea at a time.</h1>
+    <p class="lead">Short lessons, original practice problems from AMC 10 up to AIME difficulty, instant answer checks, and a full written solution for every problem. Free, with no account needed.</p>
+    <div class="cta">
+      <a class="btn primary" href="/topics/counting-probability/">Start with Counting & Probability</a>
+      <a class="btn" href="/about/">How it works</a>
+    </div>
+  </section>
+
+  <h2>Topics</h2>
+  <div class="grid">
+    {topics.map((t) => (
+      t.ready ? (
+        <a class="card" href={`/topics/${t.slug}/`}>
+          <h3>{t.name}</h3>
+          <p>{t.blurb}</p>
+          <TopicProgress ids={problemsForTopic(t.slug).map((p) => p.id)} />
+        </a>
+      ) : (
+        <div class="card soon">
+          <h3>{t.name}</h3>
+          <p>{t.blurb}</p>
+          <p class="eyebrow" style="margin-top:.7rem">Coming soon</p>
+        </div>
+      )
+    ))}
+  </div>
+
+  <h2>How each topic works</h2>
+  <ol class="steps">
+    <li><strong>Read the lesson.</strong> Each one teaches a single technique with a worked example and the traps to avoid.</li>
+    <li><strong>Practice at your level.</strong> Problems are tagged AMC 10, AMC 12 or AIME and rated from one to five dots.</li>
+    <li><strong>Check, then compare.</strong> Get instant feedback, use hints if you are stuck, and read the full solution afterward.</li>
+    <li><strong>Time yourself.</strong> The timer at the top runs a stopwatch or a real contest countdown while you work.</li>
+  </ol>
+</Base>
+<style>
+  .hero { padding: 2rem 0 1rem; }
+  .hero h1 { font-size: 2.6rem; max-width: 22ch; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+  .cta { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .cta .btn { padding: 0.6rem 1.1rem; font-size: 1rem; }
+  h2 { margin-top: 2.5rem; }
+  .steps li { margin: 0.4rem 0; }
+</style>

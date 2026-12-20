@@ -1,0 +1,25 @@
+{
+  "name": "competition-math",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run verify && astro build",
+    "preview": "astro preview",
+    "verify": "node scripts/verify-answers.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "astro": "^7.5.2",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
+  },
+  "type": "module",
+  "private": true
+}

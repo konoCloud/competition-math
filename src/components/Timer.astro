@@ -1,0 +1,104 @@
+---
+// Session timer in the header. Its state lives in localStorage, so it keeps
+// running while the student moves between pages.
+---
+<details class="timer" id="session-timer">
+  <summary aria-label="Session timer">
+    <span class="t-dot" aria-hidden="true"></span>
+    <span class="t-display">0:00</span>
+    <span class="t-label">Timer</span>
+  </summary>
+  <div class="t-panel">
+    <p class="eyebrow">Session timer</p>
+    <div class="t-row">
+      <button type="button" data-act="toggle" class="primary">Start</button>
+      <button type="button" data-act="reset">Reset</button>
+    </div>
+    <p class="eyebrow">Contest countdown</p>
+    <div class="t-row">
+      <button type="button" data-preset="4500" title="25 problems in 75 minutes">AMC 75 min</button>
+      <button type="button" data-preset="10800" title="15 problems in 3 hours">AIME 3 hr</button>
+      <button type="button" data-preset="0">Stopwatch</button>
+    </div>
+    <p class="t-note muted"></p>
+  </div>
+</details>
+
+<style>
+  .timer { position: relative; }
+  .timer summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.45rem;
+    border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 0.25rem 0.75rem;
+    font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.9rem;
+  }
+  .timer summary::-webkit-details-marker { display: none; }
+  .t-label { font-family: var(--sans); color: var(--muted); font-size: 0.8rem; }
+  .t-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .timer.running .t-dot { background: var(--good); }
+  .timer.over .t-display { color: var(--bad); }
+  .t-panel { max-width: calc(100vw - 2rem);
+    position: absolute; right: 0; top: calc(100% + 6px); width: 290px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 0.8rem 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+  .t-panel .eyebrow { margin: 0.2rem 0 0.4rem; }
+  .t-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+  .t-row button { font-size: 0.8rem; padding: 0.3rem 0.6rem; }
+  .t-note { font-size: 0.8rem; margin: 0; }
+</style>
+
+<script>
+  type State = { duration: number; elapsed: number; startedAt: number | null };
+  const KEY = 'cm-timer';
+  const root = document.getElementById('session-timer')!;
+  const display = root.querySelector('.t-display')!;
+  const label = root.querySelector('.t-label')!;
+  const toggle = root.querySelector<HTMLButtonElement>('[data-act="toggle"]')!;
+  const note = root.querySelector('.t-note')!;
+
+  const load = (): State => {
+    try { return { duration: 0, elapsed: 0, startedAt: null, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
+    catch { return { duration: 0, elapsed: 0, startedAt: null }; }
+  };
+  let s = load();
+  const save = () => localStorage.setItem(KEY, JSON.stringify(s));
+  const elapsedMs = () => s.elapsed + (s.startedAt ? Date.now() - s.startedAt : 0);
+
+  const fmt = (sec: number) => {
+    const neg = sec < 0; sec = Math.abs(Math.floor(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+    const body = h ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
+    return (neg ? '-' : '') + body;
+  };
+
+  function paint() {
+    const sec = elapsedMs() / 1000;
+    const shown = s.duration ? s.duration - sec : sec;
+    display.textContent = fmt(shown);
+    root.classList.toggle('running', s.startedAt !== null);
+    root.classList.toggle('over', s.duration > 0 && shown < 0);
+    label.textContent = s.duration ? (s.duration === 4500 ? 'AMC' : s.duration === 10800 ? 'AIME' : 'Countdown') : 'Timer';
+    toggle.textContent = s.startedAt ? 'Pause' : elapsedMs() > 0 ? 'Resume' : 'Start';
+    note.textContent = s.duration
+      ? shown < 0 ? 'Time is up. Pencils down!' : 'Counting down. Keeps running across pages.'
+      : 'Counting up. Keeps running across pages.';
+  }
+
+  toggle.addEventListener('click', () => {
+    if (s.startedAt) { s.elapsed = elapsedMs(); s.startedAt = null; }
+    else s.startedAt = Date.now();
+    save(); paint();
+  });
+  root.querySelector('[data-act="reset"]')!.addEventListener('click', () => {
+    s = { ...s, elapsed: 0, startedAt: null }; save(); paint();
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) =>
+    b.addEventListener('click', () => {
+      s = { duration: Number(b.dataset.preset), elapsed: 0, startedAt: Date.now() }; save(); paint();
+    }),
+  );
+  window.addEventListener('storage', (e) => { if (e.key === KEY) { s = load(); paint(); } });
+  document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) root.open = false; });
+  paint();
+  setInterval(paint, 500);
+</script>

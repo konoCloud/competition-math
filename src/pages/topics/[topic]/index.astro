@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProblemCard from '../../../components/ProblemCard.astro';
+import TopicProgress from '../../../components/TopicProgress.astro';
+import { topics, type Topic } from '../../../data/topics';
+import { problemsForTopic, renderProblem, LEVELS } from '../../../lib/problems';
+
+export function getStaticPaths() {
+  return topics.filter((t) => t.ready).map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+}
+const { topic } = Astro.props as { topic: Topic };
+const lessons = (await getCollection('lessons', (l) => l.data.topic === topic.slug)).sort((a, b) => a.data.order - b.data.order);
+const problems = await Promise.all(problemsForTopic(topic.slug).map(renderProblem));
+const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(), l.data.title]));
+---
+<Base title={topic.name} description={`${topic.name} lessons and practice problems for AMC 10, AMC 12 and AIME.`}>
+  <p class="eyebrow"><a href="/topics/">Topics</a></p>
+  <h1>{topic.name}</h1>
+  <p class="muted">{topic.blurb}</p>
+  <TopicProgress ids={problems.map((p) => p.id)} />
+
+  <h2>Lessons</h2>
+  <ol class="lessons">
+    {lessons.map((l) => (
+      <li>
+        <a href={`/topics/${l.id}/`}>{l.data.title}</a>
+        <span class={`badge ${l.data.level.toLowerCase().replace(' ', '-')}`}>{l.data.level}</span>
+        <p class="muted">{l.data.summary}</p>
+      </li>
+    ))}
+  </ol>
+
+  <h2 id="practice">Practice</h2>
+  <div class="filters" role="group" aria-label="Filter by level">
+    <button type="button" class="primary" data-filter="all">All</button>
+    {LEVELS.map((lv) => <button type="button" data-filter={lv}>{lv}</button>)}
+    <button type="button" data-filter="unsolved">Unsolved</button>
+  </div>
+  {problems.map((p, i) => (
+    <div class="pwrap" data-level={p.level} data-id={p.id}>
+      {p.lesson && lessonName[p.lesson] && <p class="eyebrow lesson-tag">Practices: <a href={`/topics/${topic.slug}/${p.lesson}/`}>{lessonName[p.lesson]}</a></p>}
+      <ProblemCard p={p} n={i + 1} />
+    </div>
+  ))}
+</Base>
+<style>
+  .lessons { padding-left: 1.2rem; }
+  .lessons li { margin: 0.5rem 0; }
+  .lessons a { font-weight: 600; font-size: 1.05rem; margin-right: 0.4rem; }
+  .lessons p { margin: 0.1rem 0 0; font-size: 0.92rem; }
+  .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; position: sticky; top: 58px; background: var(--paper); padding: 0.5rem 0; z-index: 5; }
+  .lesson-tag { margin: 1.4rem 0 -0.8rem; }
+  .pwrap[hidden] { display: none; }
+  @media (max-width: 640px) { .filters { position: static; } }
+</style>
+<script>
+  import { getProgress } from '../../../lib/progress';
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.classList.toggle('primary', x === b));
+    const f = b.dataset.filter!;
+    const prog = getProgress();
+    document.querySelectorAll<HTMLElement>('.pwrap').forEach((w) => {
+      w.hidden = f === 'all' ? false : f === 'unsolved' ? prog[w.dataset.id!]?.status === 'solved' : w.dataset.level !== f;
+    });
+  }));
+</script>

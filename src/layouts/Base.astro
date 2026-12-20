@@ -1,0 +1,38 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Timer from '../components/Timer.astro';
+
+interface Props { title: string; description?: string }
+const { title, description = 'Free lessons, practice problems and full solutions for AMC 10, AMC 12 and AIME.' } = Astro.props;
+const fullTitle = title === 'Home' ? 'Competition Math' : `${title} | Competition Math`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">Competition<span>Math</span></a>
+        <nav>
+          <a href="/topics/">Topics</a>
+          <a href="/progress/">My progress</a>
+          <a href="/about/">About</a>
+        </nav>
+        <Timer />
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      Original problems and lessons. Official AMC and AIME problems belong to the MAA and are linked, not copied.
+    </footer>
+  </body>
+</html>

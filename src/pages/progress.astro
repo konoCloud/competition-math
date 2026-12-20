@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { allProblems } from '../lib/problems';
+import { topics } from '../data/topics';
+const problems = allProblems().map((p) => ({ id: p.id, title: p.title, level: p.level, topic: p.topic }));
+const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
+---
+<Base title="My progress">
+  <h1>My progress</h1>
+  <p class="muted">Your progress is saved in this browser only. Clearing site data or switching devices starts fresh.</p>
+  <div class="stats">
+    <div class="card"><p class="eyebrow">Solved</p><p class="big" id="n-solved">0</p></div>
+    <div class="card"><p class="eyebrow">Attempted</p><p class="big" id="n-tried">0</p></div>
+    <div class="card"><p class="eyebrow">Available</p><p class="big">{problems.length}</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Problem</th><th>Topic</th><th>Level</th><th>Status</th></tr></thead>
+    <tbody>
+      {problems.map((p) => (
+        <tr data-id={p.id}>
+          <td><a href={`/topics/${p.topic}/#${p.id}`}>{p.title}</a></td>
+          <td>{names[p.topic]}</td><td>{p.level}</td><td class="st muted">Not started</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p><button type="button" id="reset">Reset all progress</button></p>
+</Base>
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 1.5rem 0; }
+  .big { font-size: 2rem; font-family: var(--serif); margin: 0 !important; color: var(--ink) !important; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); }
+  td.solved { color: var(--good); font-weight: 600; }
+</style>
+<script>
+  import { getProgress, clearProgress } from '../lib/progress';
+  const prog = getProgress();
+  let solved = 0, tried = 0;
+  document.querySelectorAll<HTMLElement>('tr[data-id]').forEach((tr) => {
+    const e = prog[tr.dataset.id!]; if (!e) return;
+    const td = tr.querySelector('.st')!;
+    if (e.status === 'solved') { solved++; td.textContent = 'Solved'; td.className = 'st solved'; }
+    else { tried++; td.textContent = e.revealed ? 'Solution viewed' : `${e.attempts} tries`; }
+  });
+  document.getElementById('n-solved')!.textContent = String(solved);
+  document.getElementById('n-tried')!.textContent = String(tried);
+  document.getElementById('reset')!.addEventListener('click', () => { clearProgress(); location.reload(); });
+</script>

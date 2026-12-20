@@ -1,0 +1,63 @@
+---
+title: Stars and Bars
+topic: counting-probability
+order: 1
+level: AMC 10
+summary: Count the ways to split a total among several groups, a tool that shows up on nearly every AMC.
+---
+
+## The question it answers
+
+How many ways can you write $10$ as a sum $a + b + c$ of **nonnegative** integers, where order matters? So $(3, 0, 7)$ and $(7, 0, 3)$ count as different.
+
+Listing them is slow and easy to get wrong. Stars and bars turns the question into choosing positions.
+
+## The picture
+
+Draw the $10$ units as stars, and use $2$ bars to cut them into $3$ groups:
+
+$$
+\star\star\star \mid \; \mid \star\star\star\star\star\star\star \quad \longleftrightarrow \quad (3, 0, 7)
+$$
+
+Every arrangement of $10$ stars and $2$ bars in a row gives exactly one solution, and every solution comes from exactly one arrangement. So we only need to count arrangements: choose which $2$ of the $12$ positions hold bars.
+
+$$
+\binom{12}{2} = 66.
+$$
+
+> **Stars and bars.** The number of solutions to $x_1 + x_2 + \cdots + x_k = n$ in nonnegative integers is
+>
+> $$
+> \binom{n + k - 1}{k - 1}.
+> $$
+
+## When each part must be positive
+
+If every $x_i \ge 1$, give each variable $1$ first. Setting $y_i = x_i - 1$ leaves $y_1 + \cdots + y_k = n - k$ with $y_i \ge 0$, so the count is
+
+$$
+\binom{n - 1}{k - 1}.
+$$
+
+Picture it as choosing $k - 1$ of the $n - 1$ gaps *between* stars to cut.
+
+## Worked example
+
+> How many ways can $20$ identical candies be shared among $4$ kids so that every kid gets at least $2$?
+
+Hand each kid $2$ candies first. That uses $8$, leaving $12$ to share freely among $4$ kids:
+
+$$
+\binom{12 + 3}{3} = \binom{15}{3} = 455.
+$$
+
+## Common traps
+
+1. **Upper limits.** Stars and bars doesn't know that a digit can't exceed $9$. If a limit can be broken, subtract the bad cases (use complementary counting or inclusion-exclusion).
+2. **Distinct objects.** The stars must be identical. Sharing $10$ *different* books among $3$ people is $3^{10}$, not $\binom{12}{2}$.
+3. **Order of the groups.** Stars and bars counts *ordered* tuples. If $(3, 0, 7)$ and $(7, 0, 3)$ should be the same, you are counting partitions, which needs a different method.
+
+## Try it
+
+Practice problems marked *Stars and Bars* on the topic page use this idea. Start with **Digits that sum to nine**, then try **Three different parts** at AIME level.

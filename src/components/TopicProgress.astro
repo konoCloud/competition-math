@@ -1,0 +1,21 @@
+---
+// Shows "x of n solved" for a list of problem ids, filled in from localStorage.
+interface Props { ids: string[] }
+const { ids } = Astro.props;
+---
+<div class="topic-progress" data-ids={ids.join(',')}>
+  <span class="tp-text muted">{ids.length} problems</span>
+  <div class="progress-bar"><div></div></div>
+</div>
+<style>.tp-text { font-size: 0.82rem; }</style>
+<script>
+  import { getProgress } from '../lib/progress';
+  const prog = getProgress();
+  document.querySelectorAll<HTMLElement>('.topic-progress').forEach((el) => {
+    const ids = el.dataset.ids ? el.dataset.ids.split(',') : [];
+    if (!ids.length) return;
+    const solved = ids.filter((id) => prog[id]?.status === 'solved').length;
+    el.querySelector('.tp-text')!.textContent = `${solved} of ${ids.length} solved`;
+    el.querySelector<HTMLElement>('.progress-bar > div')!.style.width = `${(100 * solved) / ids.length}%`;
+  });
+</script>
