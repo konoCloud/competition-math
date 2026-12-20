@@ -102,6 +102,9 @@
   window.addEventListener('cm-timer-start', (e) => {
     s = { duration: (e as CustomEvent<number>).detail, elapsed: 0, startedAt: Date.now() }; save(); paint();
   });
+  window.addEventListener('cm-timer-stop', () => {
+    s = { ...s, elapsed: elapsedMs(), startedAt: null }; save(); paint();
+  });
   document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) root.open = false; });
   paint();
   setInterval(paint, 500);

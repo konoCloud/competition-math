@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allMocks } from '../../lib/mocks';
+import { u } from '../../lib/url';
+const mocks = allMocks();
+const kinds = ['AMC 10', 'AMC 12', 'AIME'] as const;
+const topicName: Record<string, string> = { algebra: 'Algebra', 'counting-probability': 'C&P', geometry: 'Geometry', 'number-theory': 'NT' };
+---
+<Base title="Mock contests" description="Full-length original mock AMC 10, AMC 12 and AIME exams with real timing and scoring.">
+  <h1>Mock contests</h1>
+  <p class="muted">Full-length practice exams built from this site's original problems, with the real time limits and scoring. Problems get harder as the test goes on, just like the real thing, and every topic is covered. Your results are saved in this browser.</p>
+
+  {kinds.map((k) => (
+    <section>
+      <h2>{k}</h2>
+      <p class="muted fmt">{k === 'AIME' ? '15 problems · 3 hours · integer answers 000 to 999 · 1 point each' : '25 problems · 75 minutes · 6 points per correct, 1.5 per blank, 0 per wrong'}</p>
+      <div class="grid">
+        {mocks.filter((m) => m.kind === k).map((m) => {
+          const counts = Object.entries(m.problems.reduce((acc, p) => ({ ...acc, [p.topic]: (acc[p.topic] ?? 0) + 1 }), {} as Record<string, number>));
+          return (
+            <a class="card mock" href={u(`/mock/${m.id}/`)} data-id={m.id}>
+              <h3>{m.title}</h3>
+              <p>{counts.map(([t, n]) => `${topicName[t]} ${n}`).join(' · ')}</p>
+              <p class="result muted">Not taken yet</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .fmt { font-size: 0.88rem; margin-top: -0.4rem; }
+  .mock .result { margin-top: 0.6rem; font-weight: 600; }
+  .mock .result.taken { color: var(--good); }
+</style>
+<script>
+  const results = JSON.parse(localStorage.getItem('cm-mock-results') || '{}');
+  document.querySelectorAll<HTMLElement>('.mock').forEach((card) => {
+    const r = results[card.dataset.id!]; if (!r) return;
+    const el = card.querySelector('.result')!;
+    el.textContent = `Best score: ${r.best} / ${r.max} · ${r.attempts} ${r.attempts === 1 ? 'attempt' : 'attempts'}`;
+    el.classList.add('taken');
+  });
+</script>

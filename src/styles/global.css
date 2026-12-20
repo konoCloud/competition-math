@@ -119,3 +119,5 @@ a.card:hover { border-color: var(--accent); }
 .prose table { border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 0.3rem 0.6rem; text-align: center; }
 .prose th { background: var(--paper); }
+
+[hidden] { display: none !important; }
