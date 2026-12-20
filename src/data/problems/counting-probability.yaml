@@ -449,3 +449,212 @@
     t_n = t_{n-1} + 2t_{n-2}, \qquad t_1 = 1, \; t_2 = 3.
     $$
     The terms are $1, 3, 5, 11, 21, 43, 85, 171, 341, 683$, so $t_{10} = \boxed{683}$.
+
+- id: cp-028
+  topic: counting-probability
+  lesson: complementary-casework
+  title: At least one girl
+  level: AMC 10
+  difficulty: 1
+  statement: A committee of $3$ is chosen from $5$ boys and $4$ girls. In how many ways can this be done if the committee must include at least one girl?
+  choices: ['$64$', '$70$', '$74$', '$80$', '$84$']
+  answer: C
+  hints:
+    - Count all committees, then subtract the all-boy ones.
+  solution: |
+    There are $\binom{9}{3} = 84$ committees in all and $\binom{5}{3} = 10$ with only boys. So $84 - 10 = \boxed{74}$ include a girl.
+
+- id: cp-029
+  topic: counting-probability
+  lesson: counting-basics
+  title: Diagonals of a 12-gon
+  level: AMC 10
+  difficulty: 1
+  statement: How many diagonals does a convex $12$-sided polygon have?
+  choices: ['$48$', '$54$', '$60$', '$66$', '$132$']
+  answer: B
+  hints:
+    - Any two vertices form either a side or a diagonal.
+  solution: |
+    There are $\binom{12}{2} = 66$ pairs of vertices. Of these, $12$ are sides, so there are $66 - 12 = \boxed{54}$ diagonals.
+
+- id: cp-030
+  topic: counting-probability
+  lesson: counting-basics
+  title: Rectangles in a grid
+  level: AIME
+  difficulty: 2
+  statement: A $6 \times 6$ grid of unit squares is drawn. How many rectangles (including squares) of any size have their sides along the grid lines?
+  answer: 441
+  hints:
+    - A rectangle is determined by choosing two horizontal grid lines and two vertical grid lines.
+  solution: |
+    The grid has $7$ horizontal and $7$ vertical lines. Choosing $2$ of each determines exactly one rectangle, so there are $\binom{7}{2}^2 = 21^2 = \boxed{441}$.
+
+- id: cp-031
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Shared birth month
+  level: AMC 12
+  difficulty: 2
+  statement: Four people each have a birth month chosen independently and uniformly from the $12$ months. What is the probability that at least two of them share a birth month?
+  choices: ['$\frac{1}{3}$', '$\frac{41}{96}$', '$\frac{55}{96}$', '$\frac{1}{2}$', '$\frac{11}{24}$']
+  answer: B
+  hints:
+    - Find the probability that all four months are different.
+  solution: |
+    All four months are different with probability $\frac{12 \cdot 11 \cdot 10 \cdot 9}{12^4} = \frac{11880}{20736} = \frac{55}{96}$. So the probability of a shared month is $1 - \frac{55}{96} = \boxed{\frac{41}{96}}$.
+
+- id: cp-032
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Increasing digits
+  level: AIME
+  difficulty: 3
+  statement: How many positive integers less than or equal to $1000$ have digits that strictly increase from left to right? (Single-digit numbers count.)
+  answer: 129
+  hints:
+    - Can such a number contain the digit $0$?
+    - Once you choose which digits appear, how many ways are there to arrange them?
+  solution: |
+    A number with strictly increasing digits can't contain $0$ (it would have to come first). Any set of nonzero digits can be arranged in increasing order in exactly one way. The number $1000$ doesn't qualify, so we count sets of $1$, $2$ or $3$ digits from $\{1, \dots, 9\}$:
+    $$
+    \binom{9}{1} + \binom{9}{2} + \binom{9}{3} = 9 + 36 + 84 = \boxed{129}.
+    $$
+
+- id: cp-033
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Candy for everyone
+  level: AMC 10
+  difficulty: 1
+  statement: In how many ways can $10$ identical candies be given to $3$ children so that every child gets at least one candy?
+  choices: ['$28$', '$36$', '$45$', '$55$', '$66$']
+  answer: B
+  hints:
+    - Give each child one candy first.
+  solution: |
+    After giving each child one candy, $7$ remain to share freely: $\binom{7 + 2}{2} = \binom{9}{2} = \boxed{36}$. Equivalently, choose $2$ of the $9$ gaps between $10$ candies.
+
+- id: cp-034
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Capped at seven
+  level: AIME
+  difficulty: 3
+  statement: Find the number of ordered triples $(a, b, c)$ of nonnegative integers with $a + b + c = 15$ and $a, b, c \le 7$.
+  answer: 28
+  hints:
+    - Count all solutions, then subtract those where some variable is at least $8$.
+    - Can two variables both be at least $8$?
+  solution: |
+    Without the cap there are $\binom{17}{2} = 136$ solutions. If $a \ge 8$, set $a' = a - 8$, so $a' + b + c = 7$, giving $\binom{9}{2} = 36$. The same holds for $b$ and $c$. Two variables can't both be $8$ or more, since that would need a total of at least $16$.
+    The answer is $136 - 3 \cdot 36 = \boxed{28}$.
+
+- id: cp-035
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Exactly one of them
+  level: AMC 10
+  difficulty: 2
+  statement: How many integers from $1$ to $100$ are divisible by $3$ or by $5$, but not by both?
+  choices: ['$35$', '$41$', '$47$', '$53$', '$59$']
+  answer: B
+  hints:
+    - Numbers divisible by both are multiples of $15$. They get counted in both groups.
+  solution: |
+    There are $33$ multiples of $3$, $20$ multiples of $5$, and $6$ multiples of $15$. "Either but not both" is $(33 - 6) + (20 - 6) = \boxed{41}$.
+
+- id: cp-036
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Onto functions
+  level: AIME
+  difficulty: 3
+  statement: Find the number of functions $f$ from $\{1, 2, 3, 4, 5, 6\}$ to $\{1, 2, 3\}$ such that every element of $\{1, 2, 3\}$ is $f(x)$ for some $x$.
+  answer: 540
+  hints:
+    - Subtract the functions that miss at least one output, using inclusion-exclusion.
+  solution: |
+    There are $3^6 = 729$ functions. Those missing a particular output: $2^6 = 64$, for each of $3$ outputs. Those missing two particular outputs: $1$, for each of $3$ pairs.
+    $$
+    729 - 3 \cdot 64 + 3 \cdot 1 = \boxed{540}.
+    $$
+
+- id: cp-037
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: A corner of the square
+  level: AMC 10
+  difficulty: 2
+  statement: A point $(x, y)$ is chosen uniformly at random from the square with vertices $(0, 0)$, $(2, 0)$, $(2, 2)$ and $(0, 2)$. What is the probability that $x + y < 1$?
+  choices: ['$\frac{1}{16}$', '$\frac{1}{8}$', '$\frac{1}{4}$', '$\frac{1}{3}$', '$\frac{1}{2}$']
+  answer: B
+  hints:
+    - The region $x + y < 1$ inside the square is a triangle. Compare areas.
+  solution: |
+    The region is the triangle with vertices $(0, 0)$, $(1, 0)$, $(0, 1)$, which has area $\frac{1}{2}$. The square has area $4$, so the probability is $\frac{1/2}{4} = \boxed{\frac{1}{8}}$.
+
+- id: cp-038
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Different faces
+  level: AMC 12
+  difficulty: 3
+  statement: Three fair six-sided dice are rolled. What is the expected number of different values that appear?
+  choices: ['$\frac{5}{2}$', '$\frac{91}{36}$', '$\frac{8}{3}$', '$\frac{25}{9}$', '$3$']
+  answer: B
+  hints:
+    - For each value $1$ to $6$, find the probability that it appears at least once. Then use linearity of expectation.
+  solution: |
+    A particular value appears at least once with probability $1 - \left(\frac{5}{6}\right)^3 = \frac{91}{216}$. Adding over the $6$ values, the expected count is $6 \cdot \frac{91}{216} = \boxed{\frac{91}{36}}$.
+
+- id: cp-039
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Sum divisible by three
+  level: AIME
+  difficulty: 3
+  statement: Two different numbers are chosen at random from $\{1, 2, \ldots, 20\}$. The probability that their sum is divisible by $3$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 127
+  hints:
+    - Sort the numbers by their remainder mod $3$. Which pairs of remainders add to a multiple of $3$?
+  solution: |
+    Remainder $0$: $6$ numbers. Remainder $1$: $7$ numbers. Remainder $2$: $7$ numbers. The sum is divisible by $3$ when both numbers have remainder $0$ ($\binom{6}{2} = 15$ pairs) or one has remainder $1$ and the other $2$ ($7 \cdot 7 = 49$ pairs).
+    The probability is $\frac{64}{190} = \frac{32}{95}$, so $m + n = \boxed{127}$.
+
+- id: cp-040
+  topic: counting-probability
+  lesson: recursion-states
+  title: Frog on lily pads
+  level: AMC 12
+  difficulty: 2
+  statement: A frog starts on lily pad $1$ and wants to reach lily pad $10$. Each jump moves it forward $1$, $2$ or $3$ pads. In how many different ways can it reach pad $10$ exactly?
+  choices: ['$81$', '$125$', '$149$', '$193$', '$274$']
+  answer: C
+  hints:
+    - Let $w_n$ be the number of ways to reach pad $n$. The last jump came from pad $n-1$, $n-2$ or $n-3$.
+  solution: |
+    $w_n = w_{n-1} + w_{n-2} + w_{n-3}$, with $w_1 = 1$, $w_2 = 1$, $w_3 = 2$. Continuing: $4, 7, 13, 24, 44, 81, 149$. So $w_{10} = \boxed{149}$.
+
+- id: cp-041
+  topic: counting-probability
+  lesson: recursion-states
+  title: Waiting for HTH
+  level: AIME
+  difficulty: 4
+  statement: A fair coin is flipped repeatedly until the sequence heads, tails, heads (HTH) appears in three consecutive flips. Find the expected number of flips.
+  answer: 10
+  hints:
+    - Track how much of HTH you've matched so far. The states are "nothing", "H" and "HT".
+    - From "HT", a tail sends you all the way back to the start, but from "H" a head keeps you at "H".
+  solution: |
+    Let $E_0$, $E_1$, $E_2$ be the expected number of flips still needed after matching nothing, "H" and "HT".
+    $$
+    \begin{aligned}
+    E_0 &= 1 + \tfrac{1}{2}E_1 + \tfrac{1}{2}E_0 \\
+    E_1 &= 1 + \tfrac{1}{2}E_1 + \tfrac{1}{2}E_2 \\
+    E_2 &= 1 + \tfrac{1}{2} \cdot 0 + \tfrac{1}{2}E_0
+    \end{aligned}
+    $$
+    The first equation gives $E_0 = E_1 + 2$, and the second gives $E_1 = E_2 + 2$, so $E_0 = E_2 + 4$. Substituting into the third, $E_2 = 1 + \frac{1}{2}(E_2 + 4)$, so $E_2 = 6$ and $E_0 = \boxed{10}$.

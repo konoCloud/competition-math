@@ -59,4 +59,20 @@ export default {
     };
     return go();
   },
+  'cp-028': () => { const people = range(0, 8); let c = 0; for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) for (let d = b + 1; d < 9; d++) if ([a, b, d].some((x) => x >= 5)) c++; void people; return c; },
+  'cp-029': () => { let c = 0; for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) { const g = j - i; if (g !== 1 && g !== 11) c++; } return c; },
+  'cp-030': () => { let c = 0; for (let x1 = 0; x1 <= 6; x1++) for (let x2 = x1 + 1; x2 <= 6; x2++) for (let y1 = 0; y1 <= 6; y1++) for (let y2 = y1 + 1; y2 <= 6; y2++) c++; return c; },
+  'cp-031': () => product(range(0, 11), 4).filter((r) => new Set(r).size < 4).length / 12 ** 4,
+  'cp-032': () => range(1, 1000).filter((n) => [...String(n)].every((d, i, a) => i === 0 || a[i - 1] < d)).length,
+  'cp-033': () => { let c = 0; for (let a = 1; a <= 10; a++) for (let b = 1; b <= 10; b++) if (10 - a - b >= 1) c++; return c; },
+  'cp-034': () => { let c = 0; for (let a = 0; a <= 7; a++) for (let b = 0; b <= 7; b++) { const d = 15 - a - b; if (d >= 0 && d <= 7) c++; } return c; },
+  'cp-035': () => range(1, 100).filter((n) => (n % 3 === 0) !== (n % 5 === 0)).length,
+  'cp-036': () => product([1, 2, 3], 6).filter((f) => new Set(f).size === 3).length,
+  'cp-037': () => { const N = 1e6; let area = 0; for (let i = 0; i < N; i++) { const x = (2 * (i + 0.5)) / N; area += Math.min(2, Math.max(0, 1 - x)) * (2 / N); } return Math.round((area / 4) * 1e6) / 1e6; },
+  'cp-038': () => product(range(1, 6), 3).reduce((s, r) => s + new Set(r).size, 0) / 216,
+  'cp-039': () => { let good = 0, all = 0; for (let a = 1; a <= 20; a++) for (let b = a + 1; b <= 20; b++) { all++; if ((a + b) % 3 === 0) good++; } return mPlusN(good, all); },
+  'cp-040': () => { const ways = (n) => n === 10 ? 1 : n > 10 ? 0 : ways(n + 1) + ways(n + 2) + ways(n + 3); return ways(1); },
+  'cp-041': () => { // exact: distribution of the first time HTH appears, by tracking how much of HTH is matched
+    let p = [1, 0, 0], E = 0; const step = { 0: [1, 0], 1: [1, 2], 2: [3, 0] }; // [state after H, state after T]; 3 = done
+    for (let n = 1; n < 3000; n++) { const q = [0, 0, 0]; let done = 0; for (let s = 0; s < 3; s++) for (const t of step[s]) { if (t === 3) done += p[s] / 2; else q[t] += p[s] / 2; } E += n * done; p = q; } return Math.round(E * 1e6) / 1e6; },
 };
