@@ -1,0 +1,58 @@
+---
+title: The Binomial Theorem and Identities
+topic: counting-probability
+order: 7
+level: AIME
+summary: Expand (x + y)^n, read off coefficients, and prove identities by counting the same thing two ways.
+---
+
+## The binomial theorem
+
+$$
+(x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k.
+$$
+
+Each term comes from choosing $y$ in $k$ of the $n$ factors and $x$ in the rest.
+
+> **Example.** The coefficient of $x^3$ in $(2x - 1)^7$ is $\binom{7}{3} \cdot 2^3 \cdot (-1)^4 = 35 \cdot 8 = 280$.
+
+## Plugging in values
+
+- $x = y = 1$: $\sum_k \binom{n}{k} = 2^n$.
+- $x = 1, y = -1$: $\sum_k (-1)^k \binom{n}{k} = 0$, so the even and odd terms each sum to $2^{n-1}$.
+
+## Identities by counting two ways
+
+The best proofs count one set in two ways.
+
+**Hockey stick.**
+
+$$
+\binom{r}{r} + \binom{r+1}{r} + \cdots + \binom{n}{r} = \binom{n+1}{r+1}.
+$$
+
+Choose $r + 1$ numbers from $\{1, \dots, n+1\}$, and split on the largest number chosen. If the largest is $m + 1$, the other $r$ come from $\{1, \dots, m\}$.
+
+**Vandermonde.**
+
+$$
+\sum_{k} \binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}.
+$$
+
+Choose $r$ people from $m$ boys and $n$ girls, and split on how many are boys. A special case is $\sum_k \binom{n}{k}^2 = \binom{2n}{n}$.
+
+**Committee with a chair.**
+
+$$
+\sum_{k} k\binom{n}{k} = n \cdot 2^{n-1}.
+$$
+
+Count (committee, chair) pairs: choose the committee and then the chair, or choose the chair first ($n$ ways) and then any subset of the others.
+
+## Multinomial coefficients
+
+The coefficient of $x^a y^b z^c$ in $(x + y + z)^n$, where $a + b + c = n$, is $\dfrac{n!}{a!\,b!\,c!}$.
+
+## Lucas-type parity
+
+$\binom{n}{k}$ is odd exactly when every binary digit of $k$ is at most the matching binary digit of $n$. So row $n$ of Pascal's triangle has $2^{s}$ odd entries, where $s$ is the number of $1$s in $n$ written in binary.

@@ -1,0 +1,53 @@
+---
+title: Orders and Lifting the Exponent
+topic: number-theory
+order: 7
+level: AIME
+summary: The order of a number mod n, and a fast way to find the exact power of a prime dividing a^n - b^n.
+---
+
+## The order of a number
+
+If $\gcd(a, n) = 1$, the **order** of $a$ mod $n$ is the smallest positive $d$ with $a^d \equiv 1 \pmod n$.
+
+> The order of $2$ mod $7$ is $3$, since $2^3 = 8 \equiv 1$ and no smaller power works.
+
+The key fact:
+
+> $a^k \equiv 1 \pmod n$ exactly when the order $d$ divides $k$.
+
+In particular, the order divides $\varphi(n)$, and it divides $p - 1$ when $n = p$ is prime.
+
+**Finding an order.** Only check the divisors of $\varphi(n)$. For the order of $3$ mod $31$, check the divisors of $30$: $3^5 = 243 \equiv 26$, $3^6 \equiv 16$, $3^{10} \equiv 26^2 = 676 \equiv 25$, $3^{15} \equiv 25 \cdot 26 = 650 \equiv 30 \equiv -1$. So the order is $30$, and $3$ is a **primitive root** mod $31$.
+
+## Using orders
+
+If $p$ is an odd prime dividing $a^n - 1$, then the order of $a$ mod $p$ divides both $n$ and $p - 1$. This tells you which primes can divide expressions like $2^n - 1$.
+
+> **Example.** Every prime factor $p$ of $2^{11} - 1 = 2047$ satisfies: the order of $2$ mod $p$ divides $11$, so it is $11$, so $11 \mid p - 1$. That limits the search to $p = 23, 67, 89, \dots$ Indeed $2047 = 23 \cdot 89$.
+
+## Lifting the Exponent (LTE)
+
+Write $v_p(m)$ for the exponent of the prime $p$ in $m$. For an **odd** prime $p$ that divides $a - b$ but neither $a$ nor $b$:
+
+$$
+v_p(a^n - b^n) = v_p(a - b) + v_p(n).
+$$
+
+For $p = 2$, with $a, b$ odd and $n$ even:
+
+$$
+v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1.
+$$
+
+> **Example.** What is the largest power of $3$ dividing $10^{2025} - 1$?
+>
+> $v_3(10 - 1) = 2$ and $v_3(2025) = v_3(3^4 \cdot 25) = 4$, so the answer is $3^{2 + 4} = 3^6$.
+
+> **Example.** What is the largest power of $2$ dividing $3^{64} - 1$?
+>
+> $v_2(3 - 1) + v_2(3 + 1) + v_2(64) - 1 = 1 + 2 + 6 - 1 = 8$, so it's $2^8$.
+
+## Check the conditions
+
+LTE fails when $p \nmid a - b$. For instance, $3 \nmid 2 - 1$, so the formula says nothing about $v_3(2^n - 1)$ directly. Use $4^m - 1$ (when $n = 2m$) or orders instead.

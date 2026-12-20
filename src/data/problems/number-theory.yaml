@@ -595,3 +595,88 @@
     1, 4, 7, 6, 5, 6, 3, 6, 9, 0.
     $$
     (For example, $7^7$: $7 \equiv 3 \pmod 4$, so it ends like $7^3 = 343$, in $3$.) Their sum is $47$, so the units digit is $\boxed{7}$.
+
+- id: nt-041
+  topic: number-theory
+  lesson: orders-lte
+  title: Order of 2 mod 13
+  level: AMC 12
+  difficulty: 2
+  statement: What is the smallest positive integer $n$ such that $2^n - 1$ is divisible by $13$?
+  choices: ['$3$', '$4$', '$6$', '$12$', '$13$']
+  answer: D
+  hints:
+    - The order of $2$ mod $13$ divides $12$. Check $2^4$ and $2^6$.
+  solution: |
+    The order divides $12$, so check $1, 2, 3, 4, 6$: $2^4 = 16 \equiv 3$ and $2^6 = 64 \equiv 12 \equiv -1$, so none of these work (and $2^1, 2^2, 2^3$ are clearly not $1$). The order is $\boxed{12}$.
+
+- id: nt-042
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of two in a difference
+  level: AIME
+  difficulty: 3
+  statement: Find the largest integer $k$ such that $2^k$ divides $5^{2048} - 1$.
+  answer: 13
+  hints:
+    - Use the $p = 2$ version of Lifting the Exponent.
+  solution: |
+    For odd $a, b$ and even $n$: $v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$. With $a = 5$, $b = 1$, $n = 2048 = 2^{11}$:
+    $$
+    v_2(4) + v_2(6) + 11 - 1 = 2 + 1 + 11 - 1 = \boxed{13}.
+    $$
+
+- id: nt-043
+  topic: number-theory
+  lesson: orders-lte
+  title: Order mod 243
+  level: AIME
+  difficulty: 4
+  statement: Find the smallest positive integer $n$ such that $2^n - 1$ is divisible by $3^5 = 243$.
+  answer: 162
+  hints:
+    - $2^n - 1$ is divisible by $3$ only when $n$ is even. Write $n = 2m$ and use LTE on $4^m - 1$.
+  solution: |
+    $2^n \equiv 1 \pmod 3$ forces $n$ even, so write $n = 2m$. By LTE, $v_3(4^m - 1) = v_3(3) + v_3(m) = 1 + v_3(m)$. We need $1 + v_3(m) \ge 5$, so $81 \mid m$. The smallest is $m = 81$, giving $n = \boxed{162}$.
+
+- id: nt-044
+  topic: number-theory
+  lesson: orders-lte
+  title: Divisible by seven
+  level: AMC 10
+  difficulty: 1
+  statement: For how many integers $n$ with $1 \le n \le 100$ is $2^n - 1$ divisible by $7$?
+  choices: ['$14$', '$25$', '$33$', '$34$', '$50$']
+  answer: C
+  hints:
+    - What is the order of $2$ mod $7$?
+  solution: |
+    $2^3 = 8 \equiv 1 \pmod 7$, and no smaller power works, so the order is $3$. So $7 \mid 2^n - 1$ exactly when $3 \mid n$: $\boxed{33}$ values.
+
+- id: nt-045
+  topic: number-theory
+  lesson: orders-lte
+  title: Smallest factor of a Mersenne number
+  level: AIME
+  difficulty: 4
+  statement: Find the smallest prime factor of $2^{23} - 1$.
+  answer: 47
+  hints:
+    - If $p \mid 2^{23} - 1$, the order of $2$ mod $p$ divides $23$, so it equals $23$.
+    - So $23 \mid p - 1$, and $p$ is odd. Which primes are $1 \bmod 46$?
+  solution: |
+    If $p \mid 2^{23} - 1$, the order of $2$ mod $p$ is $23$ (it divides the prime $23$ and isn't $1$). Since the order divides $p - 1$, we need $p \equiv 1 \pmod{23}$, and $p$ odd means $p \equiv 1 \pmod{46}$.
+    The first candidate is $p = 47$. Check: $2^{23} \equiv 1 \pmod{47}$ because $2$ is a square mod $47$ ($7^2 = 49 \equiv 2$), so $2^{23} = 2^{(47-1)/2} \equiv 1$. The answer is $\boxed{47}$.
+
+- id: nt-046
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of three in 2^486 - 1
+  level: AIME
+  difficulty: 3
+  statement: Find the largest integer $k$ such that $3^k$ divides $2^{486} - 1$.
+  answer: 6
+  hints:
+    - LTE needs $3 \mid a - b$. Rewrite $2^{486}$ as a power of $4$.
+  solution: |
+    $2^{486} - 1 = 4^{243} - 1$, and $3 \mid 4 - 1$. By LTE, $v_3(4^{243} - 1) = v_3(3) + v_3(243) = 1 + 5 = \boxed{6}$.

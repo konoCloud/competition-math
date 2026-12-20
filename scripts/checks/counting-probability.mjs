@@ -75,4 +75,11 @@ export default {
   'cp-041': () => { // exact: distribution of the first time HTH appears, by tracking how much of HTH is matched
     let p = [1, 0, 0], E = 0; const step = { 0: [1, 0], 1: [1, 2], 2: [3, 0] }; // [state after H, state after T]; 3 = done
     for (let n = 1; n < 3000; n++) { const q = [0, 0, 0]; let done = 0; for (let s = 0; s < 3; s++) for (const t of step[s]) { if (t === 3) done += p[s] / 2; else q[t] += p[s] / 2; } E += n * done; p = q; } return Math.round(E * 1e6) / 1e6; },
+  'cp-042': () => { // expand (x + 2y)^5 by brute force over the 2^5 choices
+    let c = 0; for (const pick of product([0, 1], 5)) if (pick.filter((t) => t === 1).length === 3) c += 2 ** 3; return c; },
+  'cp-043': () => { let c = 0; for (const pick of product([1, -2], 9)) if (pick.reduce((a, b) => a + b, 0) === 0) c++; return c; },
+  'cp-044': () => range(2, 12).reduce((s, k) => s + (k * (k - 1)) / 2, 0),
+  'cp-045': () => { let odd = 0; let row = [1]; for (let n = 0; n <= 31; n++) { odd += row.filter((x) => x % 2 === 1).length; row = [1, ...row.slice(1).map((x, i) => (x + row[i]) % 2), 1]; if (n === 0) row = [1, 1]; } return odd; },
+  'cp-046': () => { let row = [1]; for (let n = 1; n <= 8; n++) row = [1, ...row.slice(1).map((x, i) => x + row[i]), 1]; return row.reduce((s, x) => s + x * x, 0); },
+  'cp-047': () => product(['x', 'y', 'z'], 6).filter((t) => ['x', 'y', 'z'].every((v) => t.filter((u) => u === v).length === 2)).length,
 };

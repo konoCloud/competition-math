@@ -6,6 +6,13 @@ const shoelace = (pts) => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 
 // Triangle with sides a = BC, b = CA, c = AB placed as B=(0,0), C=(a,0).
 const place = (a, b, c) => { const x = (c * c - b * b + a * a) / (2 * a); return { A: [x, Math.sqrt(c * c - x * x)], B: [0, 0], C: [a, 0] }; };
 
+// Intersection of line PQ with line RS.
+const meet = (P, Q, R, S) => {
+  const d = (Q[0] - P[0]) * (S[1] - R[1]) - (Q[1] - P[1]) * (S[0] - R[0]);
+  const t = ((R[0] - P[0]) * (S[1] - R[1]) - (R[1] - P[1]) * (S[0] - R[0])) / d;
+  return [P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])];
+};
+
 export default {
   'ge-001': () => { const b = Math.sqrt(25 ** 2 - 7 ** 2); return shoelace([[0, 0], [7, 0], [0, b]]); },
   'ge-002': () => { const { A, B, C } = place(14, 15, 13); const K = shoelace([A, B, C]); return K / ((13 + 14 + 15) / 2); },
@@ -77,4 +84,15 @@ export default {
     const [a, b, c] = [3, 4, 5]; let best = Infinity;
     for (const [p, q, r] of [[a, b, c], [a, c, b], [b, c, a]]) for (let t = 0; t <= r; t += 0.0005) best = Math.min(best, Math.hypot(p, t) + Math.hypot(q, r - t));
     return Math.round(best ** 2 * 1000) / 1000; },
+  'ge-042': () => { const A = [1, 7], B = [0, 0], C = [9, 0]; const D = [6, 0], E = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2]; const P = meet(A, D, B, E); return dist(A, P) / dist(P, D); },
+  'ge-043': () => { // find F on AB so that CF passes through the intersection of AD and BE
+    const A = [2, 9], B = [0, 0], C = [12, 0]; const D = [8, 0]; const E = [C[0] + (A[0] - C[0]) * 0.75, C[1] + (A[1] - C[1]) * 0.75];
+    const P = meet(A, D, B, E); const F = meet(C, P, A, B); return dist(A, F) / dist(F, B); },
+  'ge-044': () => { const A = [3, 12], B = [0, 0], C = [20, 0]; const k = 120 / shoelace([A, B, C]); const D = [20 / 3, 0], E = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+    const P = meet(A, D, B, E); return Math.round(shoelace([A, P, B]) * k * 1e6) / 1e6; },
+  'ge-045': () => { const A = [0, 0], B = [150, 0], C = [40, 90]; const D = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2], E = [A[0] + (C[0] - A[0]) * (2 / 3), A[1] + (C[1] - A[1]) * (2 / 3)];
+    const F = meet(D, E, A, B); return Math.round(dist(B, F) * 1e6) / 1e6; },
+  'ge-046': () => { const A = [2, 8], B = [0, 0], C = [10, 0]; const D = [5, 0], E = [A[0] + (C[0] - A[0]) / 3, A[1] + (C[1] - A[1]) / 3]; const P = meet(A, D, B, E); return dist(A, P) / dist(P, D); },
+  'ge-047': () => { const A = [2, 9], B = [0, 0], C = [11, 0]; const F = [A[0] + (B[0] - A[0]) / 4, A[1] + (B[1] - A[1]) / 4], E = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+    const P = meet(B, E, C, F); const r = dist(C, P) / dist(P, F); for (let n = 1; n < 50; n++) { const m = Math.round(r * n); if (Math.abs(m / n - r) < 1e-9 && gcd(m, n) === 1) return m + n; } },
 };

@@ -1,0 +1,57 @@
+---
+title: Roots of Unity
+topic: algebra
+order: 8
+level: AIME
+summary: The n solutions of z^n = 1, their sums and products, and the filter trick for picking out every k-th coefficient.
+---
+
+## The nth roots of unity
+
+The equation $z^n = 1$ has exactly $n$ solutions:
+
+$$
+\omega^k = \text{cis}\frac{360^\circ k}{n}, \qquad k = 0, 1, \dots, n - 1,
+$$
+
+where $\omega = \text{cis}\frac{360^\circ}{n}$. In the plane, they are the vertices of a regular $n$-gon inscribed in the unit circle, with one vertex at $1$.
+
+## Sums and products
+
+Since $z^n - 1 = (z - 1)(z^{n-1} + \cdots + z + 1)$, every root other than $1$ satisfies
+
+$$
+1 + \omega + \omega^2 + \cdots + \omega^{n-1} = 0.
+$$
+
+By Vieta on $z^n - 1$, the sum of all $n$-th roots of unity is $0$ (for $n \ge 2$), and their product is $(-1)^{n+1}$.
+
+**A useful product.** Plugging $z = 1$ into $\frac{z^n - 1}{z - 1} = \prod_{k=1}^{n-1}(z - \omega^k)$ gives
+
+$$
+\prod_{k=1}^{n-1}(1 - \omega^k) = n.
+$$
+
+## Cube roots of unity
+
+For $n = 3$, $\omega = -\frac{1}{2} + \frac{\sqrt{3}}{2}i$ satisfies $\omega^3 = 1$ and $\omega^2 + \omega + 1 = 0$. This often simplifies expressions fast:
+
+> $(1 + \omega)^{2026} = (-\omega^2)^{2026} = \omega^{4052} = \omega^{4052 \bmod 3} = \omega^2$.
+
+## The roots of unity filter
+
+To add every $k$-th coefficient of a polynomial $P(x) = \sum a_j x^j$, average $P$ over the $k$-th roots of unity:
+
+$$
+\sum_{k \mid j} a_j = \frac{1}{k}\sum_{m=0}^{k-1} P(\omega^m).
+$$
+
+This works because $\sum_m \omega^{mj}$ is $k$ when $k \mid j$ and $0$ otherwise.
+
+> **Example.** Find $\binom{9}{0} + \binom{9}{3} + \binom{9}{6} + \binom{9}{9}$.
+>
+> Use $P(x) = (1 + x)^9$ and cube roots of unity. $P(1) = 512$. Since $1 + \omega = -\omega^2$, we get $P(\omega) = -\omega^{18} = -1$, and likewise $P(\omega^2) = -1$. The answer is $\frac{512 - 1 - 1}{3} = 170$.
+
+## Factoring with roots of unity
+
+$x^n - 1 = \prod_{k=0}^{n-1}(x - \omega^k)$, and $x^2 + x + 1$ divides a polynomial exactly when $\omega$ is a root of it. For example, $x^2 + x + 1$ divides $x^{2026} + x^{1013} + 1$, because $\omega^{2026} + \omega^{1013} + 1 = \omega + \omega^2 + 1 = 0$.

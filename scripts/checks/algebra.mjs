@@ -14,6 +14,15 @@ const realRoots = (coeffs, lo = -100, hi = 100, steps = 200000) => {
   return roots;
 };
 
+// Minimal complex arithmetic for the complex-number and roots-of-unity problems.
+const cx = (re, im = 0) => ({ re, im });
+const cadd = (a, b) => cx(a.re + b.re, a.im + b.im);
+const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+const cpow = (a, n) => { let r = cx(1); for (let k = 0; k < n; k++) r = cmul(r, a); return r; };
+const cabs = (a) => Math.hypot(a.re, a.im);
+const unit = (k, n) => cx(Math.cos((2 * Math.PI * k) / n), Math.sin((2 * Math.PI * k) / n));
+const binom = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return Math.round(r); };
+
 export default {
   'al-001': () => { const [x, y] = realRoots([1, -7, 10]); return x ** 3 + y ** 3; },
   'al-002': () => { const [r, s] = realRoots([1, -5, 3]); return r * r + s * s; },
@@ -70,4 +79,18 @@ export default {
     const p = Array(2027).fill(0); p[0] = 1; p[2026 - 13] = 1; p[2026] = 1;
     for (let i = 0; i < p.length - 2; i++) { const c = p[i]; if (c) { p[i] = 0; p[i + 2] += c; } }
     return p[p.length - 2] + p[p.length - 1]; },
+  'al-041': () => cabs(cmul(cx(3, 4), cx(5, -12))),
+  'al-042': () => cpow(cx(1, 1), 20).re,
+  'al-043': () => { for (let a = -20; a <= 20; a++) for (let b = -20; b <= 20; b++) if (3 * a === 9 && -b === -4) return Math.hypot(a, b); },
+  'al-044': () => { // count k/N points on the unit circle (fine grid of angles that includes all candidates) with z^12 real
+    const N = 24 * 50; let c = 0; for (let k = 0; k < N; k++) { const z = cpow(unit(k, N), 12); if (Math.abs(z.im) < 1e-9) c++; } return c; },
+  'al-045': () => { const pts = range(0, 5).map((k) => { const z = cmul(cx(2), unit(k, 6)); if (!(Math.abs(cpow(z, 6).re - 64) < 1e-6)) throw new Error('not a root'); return [z.re, z.im]; });
+    const A = Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % 6]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2; return Math.round(A * A * 1e6) / 1e6; },
+  'al-046': () => Math.round(cpow(cx(1, Math.sqrt(3)), 9).re),
+  'al-047': () => { const w = unit(1, 3); return Math.round(cmul(cadd(cx(1), w), cadd(cx(1), cmul(w, w))).re * 1e9) / 1e9; },
+  'al-048': () => [0, 3, 6, 9, 12].reduce((s, k) => s + binom(12, k), 0) % 1000,
+  'al-049': () => Math.round(range(1, 6).reduce((p, k) => cmul(p, cadd(cx(2), cmul(cx(-1), unit(k, 7)))), cx(1)).re),
+  'al-050': () => range(1, 100).filter((n) => { const w = unit(1, 3); const v = cadd(cadd(cpow(w, 2 * n), cpow(w, n)), cx(1)); return cabs(v) < 1e-9; }).length,
+  'al-051': () => Math.round(range(0, 7).reduce((s, k) => s + cabs(cadd(cx(1), cmul(cx(-1), unit(k, 8)))) ** 2, 0) * 1e9) / 1e9,
+  'al-052': () => range(0, 511).filter((m) => range(0, 8).reduce((s, i) => s + ((m >> i) & 1 ? i + 1 : 0), 0) % 3 === 0).length,
 };

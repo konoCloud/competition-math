@@ -44,4 +44,10 @@ export default {
   'nt-038': () => range(13, 12 + 144).filter((x) => (12 * x) % (x - 12) === 0).length,
   'nt-039': () => range(1, 2000).filter((n) => Number.isInteger(Math.sqrt(n * n + 60 * n))).reduce((a, b) => a + b, 0),
   'nt-040': () => Number(range(1, 10).reduce((s, k) => s + BigInt(k) ** BigInt(k), 0n) % 10n),
+  'nt-041': () => range(1, 100).find((n) => (2 ** n - 1) % 13 === 0),
+  'nt-042': () => { let x = 5n ** 2048n - 1n, k = 0; while (x % 2n === 0n) { x /= 2n; k++; } return k; },
+  'nt-043': () => range(1, 1000).find((n) => Number((2n ** BigInt(n) - 1n) % 243n) === 0),
+  'nt-044': () => range(1, 100).filter((n) => Number((2n ** BigInt(n) - 1n) % 7n) === 0).length,
+  'nt-045': () => { const N = 2 ** 23 - 1; return range(2, 5000).find((p) => N % p === 0); },
+  'nt-046': () => { let x = 2n ** 486n - 1n, k = 0; while (x % 3n === 0n) { x /= 3n; k++; } return k; },
 };

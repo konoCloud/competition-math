@@ -612,3 +612,95 @@
     (3 + 4)^2 + 5^2 = 74, \qquad (3 + 5)^2 + 4^2 = 80, \qquad (4 + 5)^2 + 3^2 = 90.
     $$
     The shortest is $L^2 = \boxed{74}$.
+
+- id: ge-042
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Mass points warm-up
+  level: AMC 10
+  difficulty: 2
+  statement: >-
+    In triangle $ABC$, point $D$ lies on $\overline{BC}$ with $BD : DC = 2 : 1$, and $E$ is the midpoint of $\overline{AC}$. Segments $\overline{AD}$ and $\overline{BE}$ meet at $P$. What is $\dfrac{AP}{PD}$?
+  choices: ['$\frac{1}{2}$', '$1$', '$\frac{3}{2}$', '$2$', '$3$']
+  answer: C
+  hints:
+    - Put masses at $B$ and $C$ that balance at $D$, then make $A$ balance with $C$ at $E$.
+  solution: |
+    $BD : DC = 2 : 1$ means masses $m_B : m_C = 1 : 2$. Since $E$ is a midpoint, $m_A = m_C = 2$. Then $m_D = 1 + 2 = 3$, and $\frac{AP}{PD} = \frac{m_D}{m_A} = \boxed{\frac{3}{2}}$.
+
+- id: ge-043
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Ceva's ratio
+  level: AMC 12
+  difficulty: 2
+  statement: Cevians $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ of triangle $ABC$ meet at one point. If $\frac{BD}{DC} = 2$ and $\frac{CE}{EA} = 3$, what is $\frac{AF}{FB}$?
+  choices: ['$\frac{1}{6}$', '$\frac{1}{3}$', '$\frac{2}{3}$', '$\frac{3}{2}$', '$6$']
+  answer: A
+  hints:
+    - Ceva's theorem says the product of the three ratios is $1$.
+  solution: |
+    By Ceva, $2 \cdot 3 \cdot \frac{AF}{FB} = 1$, so $\frac{AF}{FB} = \boxed{\frac{1}{6}}$.
+
+- id: ge-044
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Area from mass points
+  level: AIME
+  difficulty: 3
+  statement: >-
+    Triangle $ABC$ has area $120$. Point $D$ is on $\overline{BC}$ with $BD : DC = 1 : 2$, and $E$ is the midpoint of $\overline{AC}$. Segments $\overline{AD}$ and $\overline{BE}$ meet at $P$. Find the area of triangle $APB$.
+  answer: 30
+  hints:
+    - >-
+      Mass points gives $AP : PD$.
+    - Triangle $ABD$ has area $\frac{1}{3} \cdot 120$. What fraction of it is $APB$?
+  solution: |
+    Masses: $BD : DC = 1 : 2$ gives $m_B = 2$, $m_C = 1$, and the midpoint $E$ gives $m_A = m_C = 1$. Then $m_D = 3$, so $AP : PD = 3 : 1$.
+    $[ABD] = \frac{1}{3} \cdot 120 = 40$, and $APB$ is the part with $AP = \frac{3}{4}AD$, so $[APB] = \frac{3}{4} \cdot 40 = \boxed{30}$.
+
+- id: ge-045
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Menelaus on an extension
+  level: AIME
+  difficulty: 4
+  statement: >-
+    In triangle $ABC$ with $AB = 150$, $D$ is the midpoint of $\overline{BC}$ and $E$ is the point on $\overline{AC}$ with $AE : EC = 2 : 1$. Line $DE$ meets line $AB$ at a point $F$. Find $BF$.
+  answer: 150
+  hints:
+    - $F$ lies on the extension of $\overline{AB}$. Apply Menelaus to triangle $ABC$ and line $DEF$.
+  solution: |
+    By Menelaus, $\frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = 1$, so $1 \cdot \frac{1}{2} \cdot \frac{AF}{FB} = 1$ and $AF = 2 \cdot FB$.
+    Since $AF > FB$, $F$ lies beyond $B$, so $AF = AB + BF$. Then $150 + BF = 2\,BF$, giving $BF = \boxed{150}$.
+
+- id: ge-046
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Balanced cevian
+  level: AMC 12
+  difficulty: 3
+  statement: >-
+    In triangle $ABC$, $D$ is the midpoint of $\overline{BC}$, and $E$ is on $\overline{AC}$ with $AE : EC = 1 : 2$. Segments $\overline{AD}$ and $\overline{BE}$ meet at $P$. What is $\dfrac{AP}{PD}$?
+  choices: ['$\frac{1}{2}$', '$\frac{2}{3}$', '$1$', '$\frac{3}{2}$', '$2$']
+  answer: C
+  hints:
+    - >-
+      From $AE : EC = 1 : 2$, the masses at $A$ and $C$ are in the ratio $2 : 1$.
+  solution: |
+    $AE : EC = 1 : 2$ gives $m_A = 2$, $m_C = 1$. The midpoint $D$ needs $m_B = m_C = 1$, so $m_D = 2$. Then $\frac{AP}{PD} = \frac{m_D}{m_A} = \frac{2}{2} = \boxed{1}$.
+
+- id: ge-047
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Cevians from B and C
+  level: AIME
+  difficulty: 3
+  statement: >-
+    In triangle $ABC$, $F$ is on $\overline{AB}$ with $AF : FB = 1 : 3$ and $E$ is the midpoint of $\overline{AC}$. Segments $\overline{BE}$ and $\overline{CF}$ meet at $P$. If $\frac{CP}{PF} = \frac{m}{n}$ in lowest terms, find $m + n$.
+  answer: 7
+  hints:
+    - >-
+      Find masses for $A$, $B$, $C$, then read off $CP : PF = m_F : m_C$.
+  solution: |
+    $AF : FB = 1 : 3$ gives $m_A : m_B = 3 : 1$, so take $m_A = 3$, $m_B = 1$. The midpoint $E$ gives $m_C = m_A = 3$. Then $m_F = m_A + m_B = 4$, so $\frac{CP}{PF} = \frac{m_F}{m_C} = \frac{4}{3}$ and $m + n = \boxed{7}$.

@@ -1,0 +1,59 @@
+---
+title: Complex Numbers
+topic: algebra
+order: 7
+level: AMC 12
+summary: Arithmetic with i, the complex plane, polar form and De Moivre's theorem.
+---
+
+## The basics
+
+A complex number is $z = a + bi$, where $i^2 = -1$. Add and multiply them like polynomials, replacing $i^2$ with $-1$:
+
+$$
+(2 + 3i)(1 - i) = 2 - 2i + 3i - 3i^2 = 5 + i.
+$$
+
+Powers of $i$ repeat every $4$: $i, -1, -i, 1, i, \dots$ So $i^{2026} = i^2 = -1$.
+
+## Conjugate and modulus
+
+The **conjugate** of $z = a + bi$ is $\bar{z} = a - bi$, and the **modulus** is $|z| = \sqrt{a^2 + b^2}$, its distance from $0$ in the plane. Two facts make division easy:
+
+$$
+z\bar{z} = |z|^2, \qquad \frac{1}{z} = \frac{\bar{z}}{|z|^2}.
+$$
+
+> $\dfrac{3 + 4i}{1 + 2i} = \dfrac{(3 + 4i)(1 - 2i)}{1 + 4} = \dfrac{11 - 2i}{5}$.
+
+Moduli multiply: $|zw| = |z|\,|w|$.
+
+## Polar form
+
+Every nonzero complex number can be written as
+
+$$
+z = r(\cos\theta + i\sin\theta) = r\,\text{cis}\,\theta,
+$$
+
+where $r = |z|$ and $\theta$ is the angle from the positive real axis. **Multiplying** complex numbers multiplies their lengths and **adds** their angles.
+
+## De Moivre's theorem
+
+$$
+(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta.
+$$
+
+> **Example.** Find $(1 + i)^{10}$.
+>
+> $1 + i = \sqrt{2}\,\text{cis}\,45^\circ$, so $(1 + i)^{10} = 2^5\,\text{cis}\,450^\circ = 32\,\text{cis}\,90^\circ = 32i$.
+
+## Geometry in the complex plane
+
+- $|z - w|$ is the distance between $z$ and $w$.
+- Multiplying by $i$ rotates by $90^\circ$ counterclockwise. Multiplying by $\text{cis}\,\theta$ rotates by $\theta$.
+- $|z - c| = r$ is a circle with center $c$ and radius $r$.
+
+## Real polynomials
+
+If a polynomial has real coefficients and $a + bi$ is a root, then so is $a - bi$. So nonreal roots come in conjugate pairs.
