@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Timer from '../components/Timer.astro';
@@ -13,17 +14,17 @@ const fullTitle = title === 'Home' ? 'Competition Math' : `${title} | Competitio
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <title>{fullTitle}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="inner">
-        <a class="brand" href="/">Competition<span>Math</span></a>
+        <a class="brand" href={u('/')}>Competition<span>Math</span></a>
         <nav>
-          <a href="/topics/">Topics</a>
-          <a href="/progress/">My progress</a>
-          <a href="/about/">About</a>
+          <a href={u('/topics/')}>Topics</a>
+          <a href={u('/progress/')}>My progress</a>
+          <a href={u('/about/')}>About</a>
         </nav>
         <Timer />
       </div>

@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import TopicProgress from '../components/TopicProgress.astro';
 import { topics } from '../data/topics';
@@ -10,8 +11,8 @@ import { problemsForTopic } from '../lib/problems';
     <h1>Learn competition math one idea at a time.</h1>
     <p class="lead">Short lessons, original practice problems from AMC 10 up to AIME difficulty, instant answer checks, and a full written solution for every problem. Free, with no account needed.</p>
     <div class="cta">
-      <a class="btn primary" href="/topics/counting-probability/">Start with Counting & Probability</a>
-      <a class="btn" href="/about/">How it works</a>
+      <a class="btn primary" href={u('/topics/counting-probability/')}>Start with Counting & Probability</a>
+      <a class="btn" href={u('/about/')}>How it works</a>
     </div>
   </section>
 
@@ -19,7 +20,7 @@ import { problemsForTopic } from '../lib/problems';
   <div class="grid">
     {topics.map((t) => (
       t.ready ? (
-        <a class="card" href={`/topics/${t.slug}/`}>
+        <a class="card" href={u(`/topics/${t.slug}/`)}>
           <h3>{t.name}</h3>
           <p>{t.blurb}</p>
           <TopicProgress ids={problemsForTopic(t.slug).map((p) => p.id)} />

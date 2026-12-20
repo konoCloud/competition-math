@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import TopicProgress from '../../components/TopicProgress.astro';
 import { topics } from '../../data/topics';
@@ -9,7 +10,7 @@ import { problemsForTopic } from '../../lib/problems';
   <p class="muted">Each topic runs from the basics up to AIME level.</p>
   <div class="grid">
     {topics.map((t) => t.ready ? (
-      <a class="card" href={`/topics/${t.slug}/`}><h3>{t.name}</h3><p>{t.blurb}</p><TopicProgress ids={problemsForTopic(t.slug).map((p) => p.id)} /></a>
+      <a class="card" href={u(`/topics/${t.slug}/`)}><h3>{t.name}</h3><p>{t.blurb}</p><TopicProgress ids={problemsForTopic(t.slug).map((p) => p.id)} /></a>
     ) : (
       <div class="card soon"><h3>{t.name}</h3><p>{t.blurb}</p><p class="eyebrow" style="margin-top:.7rem">Coming soon</p></div>
     ))}

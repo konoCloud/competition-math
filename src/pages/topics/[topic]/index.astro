@@ -1,4 +1,5 @@
 ---
+import { u } from '../../../lib/url';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import ProblemCard from '../../../components/ProblemCard.astro';
@@ -15,7 +16,7 @@ const problems = await Promise.all(problemsForTopic(topic.slug).map(renderProble
 const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(), l.data.title]));
 ---
 <Base title={topic.name} description={`${topic.name} lessons and practice problems for AMC 10, AMC 12 and AIME.`}>
-  <p class="eyebrow"><a href="/topics/">Topics</a></p>
+  <p class="eyebrow"><a href={u('/topics/')}>Topics</a></p>
   <h1>{topic.name}</h1>
   <p class="muted">{topic.blurb}</p>
   <TopicProgress ids={problems.map((p) => p.id)} />
@@ -24,7 +25,7 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
   <ol class="lessons">
     {lessons.map((l) => (
       <li>
-        <a href={`/topics/${l.id}/`}>{l.data.title}</a>
+        <a href={u(`/topics/${l.id}/`)}>{l.data.title}</a>
         <span class={`badge ${l.data.level.toLowerCase().replace(' ', '-')}`}>{l.data.level}</span>
         <p class="muted">{l.data.summary}</p>
       </li>
@@ -39,7 +40,7 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
   </div>
   {problems.map((p, i) => (
     <div class="pwrap" data-level={p.level} data-id={p.id}>
-      {p.lesson && lessonName[p.lesson] && <p class="eyebrow lesson-tag">Practices: <a href={`/topics/${topic.slug}/${p.lesson}/`}>{lessonName[p.lesson]}</a></p>}
+      {p.lesson && lessonName[p.lesson] && <p class="eyebrow lesson-tag">Practices: <a href={u(`/topics/${topic.slug}/${p.lesson}/`)}>{lessonName[p.lesson]}</a></p>}
       <ProblemCard p={p} n={i + 1} />
     </div>
   ))}
