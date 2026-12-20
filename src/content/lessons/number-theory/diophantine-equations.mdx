@@ -1,0 +1,45 @@
+---
+title: Diophantine Equations
+topic: number-theory
+order: 6
+level: AIME
+summary: Find whole-number solutions with linear equations, factoring tricks and bounding.
+---
+
+## Linear equations
+
+$ax + by = c$ has integer solutions exactly when $g = \gcd(a, b)$ divides $c$. If $(x_0, y_0)$ is one solution, all of them are
+
+$$
+x = x_0 + \frac{b}{g}t, \qquad y = y_0 - \frac{a}{g}t.
+$$
+
+> **Example.** How many solutions does $3x + 5y = 100$ have in positive integers?
+>
+> One solution is $x = 0, y = 20$. The rest are $x = 5t$, $y = 20 - 3t$. We need $5t > 0$ and $20 - 3t > 0$, so $t = 1, \dots, 6$, giving $6$ solutions.
+
+## Simon's Favorite Factoring Trick
+
+When an equation has an $xy$ term together with $x$ and $y$ terms, add a constant to factor it:
+
+$$
+xy + ax + by = c \;\Longleftrightarrow\; (x + b)(y + a) = c + ab.
+$$
+
+Then go through the factor pairs of the right side.
+
+> **Example.** Find all positive integers with $\frac{1}{x} + \frac{1}{y} = \frac{1}{6}$.
+>
+> Clearing denominators, $6y + 6x = xy$, so $xy - 6x - 6y = 0$ and $(x - 6)(y - 6) = 36$. Both factors must be positive (if both were negative, $x$ and $y$ would be less than $6$, and then $\frac{1}{x} > \frac{1}{6}$). So the number of solutions is $d(36) = 9$.
+
+## Bounding
+
+If the variables can't be too big, you can check every case. In $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} = 1$ with $a \le b \le c$, we need $\frac{3}{a} \ge 1$, so $a \le 3$. Each case is then easy.
+
+## Using mods to rule things out
+
+Squares are $0$ or $1$ mod $4$, so $x^2 + y^2$ is never $3$ mod $4$. That shows $x^2 + y^2 = 2027$ has no integer solutions without any searching.
+
+## Infinite descent
+
+If any solution would lead to a strictly smaller positive solution, there can be no solution at all. This is how you show that $\sqrt{2}$ is irrational and that $x^2 = 2y^2$ has no positive solutions.

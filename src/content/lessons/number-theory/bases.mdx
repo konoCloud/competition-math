@@ -1,0 +1,39 @@
+---
+title: Number Bases
+topic: number-theory
+order: 5
+level: AMC 10
+summary: Read and convert numbers in any base, and use base thinking to solve puzzles.
+---
+
+## What a base means
+
+In base $b$, the digits $d_k \dots d_1 d_0$ stand for
+
+$$
+d_k b^k + \cdots + d_1 b + d_0, \qquad 0 \le d_i < b.
+$$
+
+So $2031_5 = 2 \cdot 125 + 0 \cdot 25 + 3 \cdot 5 + 1 = 266$.
+
+## Converting to base b
+
+Divide by $b$ again and again. The remainders are the digits, last digit first.
+
+> $100$ in base $3$: $100 = 3 \cdot 33 + 1$, $33 = 3 \cdot 11 + 0$, $11 = 3 \cdot 3 + 2$, $3 = 3 \cdot 1 + 0$, $1 = 3 \cdot 0 + 1$. Reading the remainders upward gives $100 = 10201_3$.
+
+## Unknown bases
+
+When the base is unknown, write the number as a polynomial in $b$ and solve.
+
+> In what base does $121_b = 144$? Since $b^2 + 2b + 1 = (b+1)^2 = 144$, we get $b = 11$.
+
+Remember that every digit must be less than $b$, which often rules out small bases.
+
+## Binary
+
+Every positive integer is a sum of distinct powers of $2$ in exactly one way. Numbers less than $2^n$ are exactly the binary strings of length $n$, so counting them often becomes a counting problem: how many have exactly $k$ ones? $\binom{n}{k}$.
+
+## Divisibility in base b
+
+A number in base $b$ is congruent to its digit sum mod $b - 1$, and to its alternating digit sum mod $b + 1$. These are the base-$b$ versions of the rules for $9$ and $11$.

@@ -1,0 +1,47 @@
+---
+title: GCD, LCM and the Euclidean Algorithm
+topic: number-theory
+order: 2
+level: AMC 10
+summary: Compute greatest common divisors fast and use the identity gcd times lcm equals the product.
+---
+
+## From prime factorizations
+
+Take the **smaller** exponent of each prime for the gcd and the **larger** for the lcm:
+
+$$
+\gcd(2^3 \cdot 3 \cdot 5^2,\; 2 \cdot 3^4) = 2 \cdot 3 = 6, \qquad \operatorname{lcm} = 2^3 \cdot 3^4 \cdot 5^2.
+$$
+
+Since $\min + \max$ of two numbers is their sum,
+
+$$
+\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab.
+$$
+
+## The Euclidean algorithm
+
+$\gcd(a, b) = \gcd(b, a - kb)$ for any integer $k$, since any common divisor of $a$ and $b$ also divides $a - kb$. Repeatedly replacing the larger number by its remainder gets small quickly:
+
+$$
+\gcd(1071, 462) = \gcd(462, 147) = \gcd(147, 21) = \gcd(21, 0) = 21.
+$$
+
+This works for expressions too:
+
+$$
+\gcd(n^2 + 1,\; n + 1) = \gcd\bigl(n^2 + 1 - (n-1)(n+1),\; n + 1\bigr) = \gcd(2,\; n + 1).
+$$
+
+## Writing numbers as a = g·x, b = g·y
+
+If $\gcd(a, b) = g$, write $a = gx$ and $b = gy$ with $\gcd(x, y) = 1$. Then $\operatorname{lcm}(a, b) = gxy$. This is the standard way to count pairs with a given gcd and lcm.
+
+> **Example.** How many ordered pairs $(a, b)$ have $\gcd = 6$ and $\operatorname{lcm} = 180$?
+>
+> Then $xy = 30 = 2 \cdot 3 \cdot 5$ with $\gcd(x, y) = 1$. Each prime goes entirely to $x$ or to $y$, so there are $2^3 = 8$ ordered pairs.
+
+## Bézout's identity
+
+There are integers $u$ and $v$ with $au + bv = \gcd(a, b)$. Running the Euclidean algorithm backward finds them. In particular, $ax + by = c$ has integer solutions exactly when $\gcd(a, b)$ divides $c$.

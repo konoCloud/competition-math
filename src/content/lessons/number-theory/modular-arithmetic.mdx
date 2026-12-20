@@ -1,0 +1,47 @@
+---
+title: Modular Arithmetic
+topic: number-theory
+order: 3
+level: AMC 10
+summary: Work with remainders directly, which makes huge numbers small.
+---
+
+## Congruences
+
+$a \equiv b \pmod{m}$ means $m$ divides $a - b$, so $a$ and $b$ leave the same remainder when divided by $m$. For example, $38 \equiv 3 \pmod{7}$.
+
+You can add, subtract and multiply congruences freely:
+
+$$
+a \equiv b,\; c \equiv d \pmod{m} \;\Longrightarrow\; a + c \equiv b + d, \quad ac \equiv bd \pmod{m}.
+$$
+
+So you can reduce at every step. To find the remainder of $47 \cdot 53$ mod $10$, compute $7 \cdot 3 = 21 \equiv 1$.
+
+## Powers cycle
+
+Powers of a number mod $m$ eventually repeat. Find the cycle and reduce the exponent.
+
+> **Example.** Find $3^{100} \bmod 7$.
+>
+> $3^1, 3^2, \dots \equiv 3, 2, 6, 4, 5, 1$, so the cycle has length $6$. Since $100 = 6 \cdot 16 + 4$, $3^{100} \equiv 3^4 \equiv 4 \pmod 7$.
+
+## Division needs care
+
+You can divide both sides by $k$ only if $\gcd(k, m) = 1$. For example, $2x \equiv 4 \pmod 6$ has solutions $x = 2$ and $x = 5$, not just $x = 2$.
+
+An **inverse** of $a$ mod $m$ is a number $a^{-1}$ with $a \cdot a^{-1} \equiv 1$. It exists exactly when $\gcd(a, m) = 1$. For example, $3^{-1} \equiv 5 \pmod 7$ since $15 \equiv 1$.
+
+## Divisibility rules come from mod
+
+Since $10 \equiv 1 \pmod 9$, a number is congruent to its digit sum mod $9$ (and mod $3$). Since $10 \equiv -1 \pmod{11}$, it is congruent to its alternating digit sum mod $11$.
+
+## Chinese Remainder Theorem
+
+If $m$ and $n$ are relatively prime, then any pair of conditions $x \equiv a \pmod m$ and $x \equiv b \pmod n$ has exactly one solution mod $mn$.
+
+> Solve $x \equiv 2 \pmod 3$ and $x \equiv 3 \pmod 5$. Write $x = 3 + 5k$. Then $3 + 5k \equiv 2 \pmod 3$ means $2k \equiv 2$, so $k \equiv 1$. That gives $x \equiv 8 \pmod{15}$.
+
+## Squares mod small numbers
+
+Perfect squares are $0$ or $1$ mod $4$, $0$, $1$ or $4$ mod $8$ (for odd squares, always $1$), and $0$ or $1$ mod $3$. These facts quickly rule out many equations.

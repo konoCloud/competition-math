@@ -1,0 +1,188 @@
+# Every answer here is checked by scripts/checks/number-theory.mjs (npm run verify).
+- id: nt-001
+  topic: number-theory
+  lesson: primes-divisors
+  title: Divisors of 720
+  level: AMC 10
+  difficulty: 1
+  statement: How many positive divisors does $720$ have?
+  choices: ['$24$', '$27$', '$30$', '$32$', '$36$']
+  answer: C
+  hints:
+    - Find the prime factorization of $720$ first.
+  solution: |
+    $720 = 2^4 \cdot 3^2 \cdot 5$, so it has $(4+1)(2+1)(1+1) = \boxed{30}$ divisors.
+
+- id: nt-002
+  topic: number-theory
+  lesson: primes-divisors
+  title: Zeros at the end
+  level: AMC 10
+  difficulty: 2
+  statement: How many zeros are at the end of the decimal form of $125!$?
+  choices: ['$25$', '$28$', '$30$', '$31$', '$32$']
+  answer: D
+  hints:
+    - Each trailing zero comes from a factor of $10 = 2 \cdot 5$. Which prime runs out first?
+  solution: |
+    There are more factors of $2$ than $5$, so count factors of $5$ with Legendre's formula:
+    $$
+    \left\lfloor \tfrac{125}{5} \right\rfloor + \left\lfloor \tfrac{125}{25} \right\rfloor + \left\lfloor \tfrac{125}{125} \right\rfloor = 25 + 5 + 1 = \boxed{31}.
+    $$
+
+- id: nt-003
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Pairs with gcd 12
+  level: AMC 10
+  difficulty: 3
+  statement: How many pairs of positive integers $(a, b)$ with $a < b$ satisfy $\gcd(a, b) = 12$ and $\operatorname{lcm}(a, b) = 360$?
+  choices: ['$2$', '$3$', '$4$', '$6$', '$8$']
+  answer: C
+  hints:
+    - Write $a = 12x$ and $b = 12y$ with $\gcd(x, y) = 1$. What is $xy$?
+  solution: |
+    Write $a = 12x$, $b = 12y$ with $\gcd(x, y) = 1$. Then $\operatorname{lcm}(a, b) = 12xy = 360$, so $xy = 30 = 2 \cdot 3 \cdot 5$.
+    Since $x$ and $y$ share no prime, each of the three primes goes entirely to $x$ or to $y$: $2^3 = 8$ ordered pairs. Exactly half have $x < y$, so the answer is $\boxed{4}$.
+
+- id: nt-004
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Powers of two mod seven
+  level: AMC 10
+  difficulty: 1
+  statement: What is the remainder when $2^{2026}$ is divided by $7$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$5$']
+  answer: B
+  hints:
+    - Compute $2^3 \bmod 7$.
+  solution: |
+    Since $2^3 = 8 \equiv 1 \pmod 7$, powers of $2$ repeat every $3$ steps. Because $2026 = 3 \cdot 675 + 1$, we get $2^{2026} \equiv 2^1 = \boxed{2}$.
+
+- id: nt-005
+  topic: number-theory
+  lesson: fermat-euler
+  title: Last two digits of a power of 7
+  level: AMC 12
+  difficulty: 2
+  statement: What are the last two digits of $7^{2026}$?
+  choices: ['$01$', '$07$', '$43$', '$49$', '$93$']
+  answer: D
+  hints:
+    - Compute $7^4$.
+  solution: |
+    $7^4 = 2401 \equiv 1 \pmod{100}$. Since $2026 = 4 \cdot 506 + 2$, we get $7^{2026} \equiv 7^2 = 49$. The last two digits are $\boxed{49}$.
+
+- id: nt-006
+  topic: number-theory
+  lesson: bases
+  title: This year in base seven
+  level: AMC 10
+  difficulty: 2
+  statement: When $2026$ is written in base $7$, what is the sum of its digits?
+  choices: ['$10$', '$13$', '$16$', '$18$', '$22$']
+  answer: C
+  hints:
+    - The powers of $7$ are $1, 7, 49, 343, 2401$. Which is the largest one that fits?
+  solution: |
+    Divide repeatedly by $7$: $2026 = 7 \cdot 289 + 3$, $289 = 7 \cdot 41 + 2$, $41 = 7 \cdot 5 + 6$, $5 = 7 \cdot 0 + 5$. Reading the remainders upward, $2026 = 5623_7$.
+    Check: $5 \cdot 343 + 6 \cdot 49 + 2 \cdot 7 + 3 = 1715 + 294 + 14 + 3 = 2026$. The digit sum is $5 + 6 + 2 + 3 = \boxed{16}$.
+
+- id: nt-007
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Factor the equation
+  level: AMC 12
+  difficulty: 3
+  statement: How many ordered pairs of positive integers $(x, y)$ satisfy $xy - 3x - 4y = 0$?
+  choices: ['$3$', '$4$', '$6$', '$8$', '$12$']
+  answer: C
+  hints:
+    - Add a constant to both sides so the left side factors.
+    - Can both factors be negative?
+  solution: |
+    Adding $12$ to both sides gives $(x - 4)(y - 3) = 12$.
+    If both factors were negative, we'd need $x - 4 \ge -3$ and $y - 3 \ge -2$, so the product would be at most $(-3)(-2) = 6 < 12$ in absolute value, which is impossible. So both factors are positive, and each of the $6$ positive divisors of $12$ gives one pair. The answer is $\boxed{6}$.
+
+- id: nt-008
+  topic: number-theory
+  lesson: fermat-euler
+  title: Split mod 1000
+  level: AIME
+  difficulty: 4
+  statement: Find the remainder when $2^{2026} + 3^{2026}$ is divided by $1000$.
+  answer: 193
+  hints:
+    - Since $1000 = 8 \cdot 125$, find the remainder mod $8$ and mod $125$ separately.
+    - Mod $125$, Euler's theorem says exponents can be reduced mod $\varphi(125) = 100$.
+  solution: |
+    **Mod 8.** $2^{2026} \equiv 0$ and $3^{2026} = 9^{1013} \equiv 1$, so the sum is $\equiv 1 \pmod 8$.
+
+    **Mod 125.** Since $\varphi(125) = 100$, both exponents reduce to $26$.
+    - $2^7 = 128 \equiv 3$, so $2^{21} \equiv 27$ and $2^{26} \equiv 27 \cdot 32 = 864 \equiv 114$.
+    - $3^5 = 243 \equiv -7$, so $3^{25} \equiv (-7)^5 = -16807 \equiv -57 \equiv 68$ and $3^{26} \equiv 204 \equiv 79$.
+
+    The sum is $114 + 79 = 193 \equiv 68 \pmod{125}$.
+
+    **Combine.** We need $N \equiv 68 \pmod{125}$ and $N \equiv 1 \pmod 8$. Trying $68, 193, \dots$: $68 \equiv 4$ and $193 \equiv 1 \pmod 8$. The answer is $\boxed{193}$.
+
+- id: nt-009
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Unit fractions
+  level: AIME
+  difficulty: 3
+  statement: Find the number of ordered pairs of positive integers $(m, n)$ such that $\dfrac{1}{m} + \dfrac{1}{n} = \dfrac{1}{60}$.
+  answer: 45
+  hints:
+    - Clear denominators and use Simon's Favorite Factoring Trick.
+  solution: |
+    Clearing denominators, $60n + 60m = mn$, so $(m - 60)(n - 60) = 3600$.
+    Both $m$ and $n$ must exceed $60$ (otherwise $\frac{1}{m}$ or $\frac{1}{n}$ alone is at least $\frac{1}{60}$), so both factors are positive. Each positive divisor of $3600 = 2^4 \cdot 3^2 \cdot 5^2$ gives one pair, and there are $5 \cdot 3 \cdot 3 = \boxed{45}$ divisors.
+
+- id: nt-010
+  topic: number-theory
+  lesson: bases
+  title: Five ones in binary
+  level: AIME
+  difficulty: 3
+  statement: How many positive integers less than $1000$ have exactly five $1$s when written in base $2$?
+  answer: 252
+  hints:
+    - Every positive integer below $1024 = 2^{10}$ is a $10$-digit binary string (allowing leading zeros).
+    - Which numbers from $1000$ to $1023$ could have exactly five $1$s?
+  solution: |
+    Numbers from $1$ to $1023$ are the nonzero $10$-digit binary strings, and $\binom{10}{5} = 252$ of them have exactly five $1$s.
+    Now remove those from $1000$ to $1023$. Every number from $992 = 1111100000_2$ to $1023$ starts with five $1$s. Numbers from $1000$ to $1023$ are bigger than $992$, so they also have at least one more $1$, giving at least six. None of them were counted. The answer is $\boxed{252}$.
+
+- id: nt-011
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Three remainders
+  level: AIME
+  difficulty: 3
+  statement: Find the smallest positive integer $n$ such that $n$ leaves remainder $3$ when divided by $7$, remainder $5$ when divided by $11$, and remainder $7$ when divided by $13$.
+  answer: 423
+  hints:
+    - Combine two conditions at a time. Write $n = 3 + 7k$ and solve for $k$ mod $11$.
+  solution: |
+    Write $n = 3 + 7k$. We need $7k \equiv 2 \pmod{11}$. Since $7 \cdot 8 = 56 \equiv 1$, the inverse of $7$ is $8$, so $k \equiv 16 \equiv 5$. That gives $n \equiv 38 \pmod{77}$.
+
+    Now write $n = 38 + 77j$. Mod $13$, $38 \equiv 12$ and $77 \equiv 12$, so we need $12 + 12j \equiv 7$, which means $-1 - j \equiv 7$, so $j \equiv -8 \equiv 5$. Then $n = 38 + 385 = \boxed{423}$.
+
+    Check: $423 = 7 \cdot 60 + 3 = 11 \cdot 38 + 5 = 13 \cdot 32 + 7$.
+
+- id: nt-012
+  topic: number-theory
+  lesson: gcd-lcm
+  title: When do they share a factor?
+  level: AMC 12
+  difficulty: 3
+  statement: For how many positive integers $n \le 100$ is $\gcd(n^2 + 3,\, n + 2) > 1$?
+  choices: ['$7$', '$12$', '$14$', '$15$', '$20$']
+  answer: C
+  hints:
+    - Use the Euclidean algorithm. Subtract a multiple of $n + 2$ from $n^2 + 3$.
+  solution: |
+    $n^2 + 3 - (n - 2)(n + 2) = 7$, so $\gcd(n^2 + 3, n + 2) = \gcd(7, n + 2)$. This is greater than $1$ exactly when $7 \mid n + 2$, so $n \equiv 5 \pmod 7$.
+    These are $n = 5, 12, \dots, 96$, which is $\boxed{14}$ numbers.

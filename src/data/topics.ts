@@ -22,7 +22,7 @@ export const topics: Topic[] = [
     slug: 'number-theory',
     name: 'Number Theory',
     blurb: 'Divisibility, modular arithmetic, primes, Diophantine equations and bases.',
-    ready: false,
+    ready: true,
   },
   {
     slug: 'geometry',

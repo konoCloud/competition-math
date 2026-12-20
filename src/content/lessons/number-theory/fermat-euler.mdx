@@ -1,0 +1,55 @@
+---
+title: Fermat, Euler and Last Digits
+topic: number-theory
+order: 4
+level: AMC 12
+summary: Shrink giant exponents with Fermat's little theorem and Euler's theorem.
+---
+
+## Fermat's little theorem
+
+If $p$ is prime and $p$ does not divide $a$, then
+
+$$
+a^{p-1} \equiv 1 \pmod p.
+$$
+
+So exponents can be reduced mod $p - 1$. For example, $5^{2026} \bmod 13$: since $2026 = 12 \cdot 168 + 10$, we get $5^{2026} \equiv 5^{10}$. Then $5^2 \equiv -1$, so $5^{10} = (5^2)^5 \equiv -1 \equiv 12$.
+
+## Euler's totient function
+
+$\varphi(n)$ counts the numbers from $1$ to $n$ that are relatively prime to $n$:
+
+$$
+\varphi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right).
+$$
+
+So $\varphi(100) = 100 \cdot \frac{1}{2} \cdot \frac{4}{5} = 40$ and $\varphi(1000) = 400$.
+
+## Euler's theorem
+
+If $\gcd(a, n) = 1$, then
+
+$$
+a^{\varphi(n)} \equiv 1 \pmod n.
+$$
+
+The actual cycle length can be shorter than $\varphi(n)$, but it always divides $\varphi(n)$.
+
+## Last digits
+
+- **Last digit** means mod $10$.
+- **Last two digits** means mod $100$.
+- **Last three digits** means mod $1000$.
+
+> **Example.** Find the last two digits of $3^{2026}$.
+>
+> $\varphi(100) = 40$ and $2026 \equiv 26 \pmod{40}$, so we need $3^{26} \bmod 100$. Now $3^5 = 243 \equiv 43$, $3^{10} \equiv 43^2 = 1849 \equiv 49$, $3^{20} \equiv 49^2 = 2401 \equiv 1$. So $3^{26} \equiv 3^6 = 729 \equiv 29$. The last two digits are $29$.
+
+## Mod 1000 by splitting
+
+When the base shares a factor with $1000 = 8 \cdot 125$, Euler's theorem doesn't apply directly. Instead, work mod $8$ and mod $125$ separately, then combine them with the Chinese Remainder Theorem.
+
+## Wilson's theorem
+
+For a prime $p$, $(p-1)! \equiv -1 \pmod p$.
