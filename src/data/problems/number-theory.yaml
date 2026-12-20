@@ -384,3 +384,214 @@
   solution: |
     Checking residues, $n^2 + n + 1 \equiv 0 \pmod 7$ exactly when $n \equiv 2$ or $n \equiv 4 \pmod 7$ (giving $7$ and $21$).
     From $1$ to $100$: $n \equiv 2$ gives $2, 9, \dots, 100$, which is $15$ numbers. $n \equiv 4$ gives $4, 11, \dots, 95$, which is $14$ numbers. The total is $\boxed{29}$.
+
+- id: nt-027
+  topic: number-theory
+  lesson: primes-divisors
+  title: Twelve divisors
+  level: AMC 10
+  difficulty: 2
+  statement: What is the smallest positive integer that has exactly $12$ positive divisors?
+  choices: ['$48$', '$60$', '$72$', '$84$', '$96$']
+  answer: B
+  hints:
+    - $12$ can be written as $12$, $6 \cdot 2$, $4 \cdot 3$ or $3 \cdot 2 \cdot 2$. Each way gives a possible pattern of exponents, since $d(n)$ multiplies (exponent $+ 1$) over the primes.
+  solution: |
+    The exponent patterns with $d(n) = 12$ and their smallest examples are $p^{11}$ ($2048$), $p^5q$ ($2^5 \cdot 3 = 96$), $p^3q^2$ ($2^3 \cdot 3^2 = 72$) and $p^2qr$ ($2^2 \cdot 3 \cdot 5 = 60$). The smallest is $\boxed{60}$.
+
+- id: nt-028
+  topic: number-theory
+  lesson: primes-divisors
+  title: Square divisors
+  level: AIME
+  difficulty: 3
+  statement: Find the sum of all positive divisors of $432$ that are perfect squares.
+  answer: 210
+  hints:
+    - $432 = 2^4 \cdot 3^3$. A square divisor uses only even exponents.
+  solution: |
+    $432 = 2^4 \cdot 3^3$. A square divisor is $2^a 3^b$ with $a \in \{0, 2, 4\}$ and $b \in \{0, 2\}$. Their sum factors:
+    $$
+    (1 + 4 + 16)(1 + 9) = 21 \cdot 10 = \boxed{210}.
+    $$
+
+- id: nt-029
+  topic: number-theory
+  lesson: primes-divisors
+  title: Zeros of 2026 factorial
+  level: AMC 12
+  difficulty: 2
+  statement: How many zeros are at the end of $2026!$?
+  choices: ['$405$', '$486$', '$502$', '$505$', '$506$']
+  answer: D
+  hints:
+    - Count factors of $5$ with Legendre's formula.
+  solution: |
+    $\left\lfloor \frac{2026}{5} \right\rfloor + \left\lfloor \frac{2026}{25} \right\rfloor + \left\lfloor \frac{2026}{125} \right\rfloor + \left\lfloor \frac{2026}{625} \right\rfloor = 405 + 81 + 16 + 3 = \boxed{505}$.
+
+- id: nt-030
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Gcd of Mersenne numbers
+  level: AMC 12
+  difficulty: 3
+  statement: What is $\gcd(2^{12} - 1,\; 2^{8} - 1)$?
+  choices: ['$1$', '$3$', '$5$', '$15$', '$255$']
+  answer: D
+  hints:
+    - Run the Euclidean algorithm. What is $(2^{12} - 1) - 2^4(2^8 - 1)$?
+  solution: |
+    $(2^{12} - 1) - 2^4(2^8 - 1) = 2^4 - 1$, so $\gcd(2^{12} - 1, 2^8 - 1) = \gcd(2^8 - 1, 2^4 - 1)$. Since $2^8 - 1 = (2^4 - 1)(2^4 + 1)$, this is $2^4 - 1 = \boxed{15}$. In general, $\gcd(2^a - 1, 2^b - 1) = 2^{\gcd(a, b)} - 1$.
+
+- id: nt-031
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Divisors of an lcm
+  level: AIME
+  difficulty: 2
+  statement: Let $L$ be the least common multiple of $1, 2, 3, \ldots, 10$. How many positive divisors does $L$ have?
+  answer: 48
+  hints:
+    - For each prime, the lcm uses the largest power of that prime that is at most $10$.
+  solution: |
+    $L = 2^3 \cdot 3^2 \cdot 5 \cdot 7 = 2520$, so it has $4 \cdot 3 \cdot 2 \cdot 2 = \boxed{48}$ divisors.
+
+- id: nt-032
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Divisibility by eleven
+  level: AMC 10
+  difficulty: 2
+  statement: What is the remainder when $123456789$ is divided by $11$?
+  choices: ['$0$', '$1$', '$3$', '$5$', '$9$']
+  answer: D
+  hints:
+    - A number is congruent mod $11$ to its alternating digit sum, starting from the units digit.
+  solution: |
+    Starting from the units digit: $9 - 8 + 7 - 6 + 5 - 4 + 3 - 2 + 1 = 5$. So the remainder is $\boxed{5}$.
+
+- id: nt-033
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Squares that are 1 mod 24
+  level: AIME
+  difficulty: 3
+  statement: How many integers $n$ with $1 \le n \le 1000$ satisfy $n^2 \equiv 1 \pmod{24}$?
+  answer: 333
+  hints:
+    - Show that $n^2 \equiv 1 \pmod{24}$ exactly when $n$ is divisible by neither $2$ nor $3$.
+  solution: |
+    If $n$ is even or a multiple of $3$, then $n^2 - 1$ is odd or not divisible by $3$, so it fails. If $n$ is divisible by neither, then $n^2 \equiv 1 \pmod 3$, and since $n$ is odd, $n^2 - 1 = (n-1)(n+1)$ is a product of consecutive even numbers, so it is divisible by $8$. So $n^2 \equiv 1 \pmod{24}$.
+
+    Count the $n \le 1000$ divisible by neither $2$ nor $3$: $1000 - 500 - 333 + 166 = \boxed{333}$.
+
+- id: nt-034
+  topic: number-theory
+  lesson: fermat-euler
+  title: Coprime to 1000
+  level: AMC 12
+  difficulty: 1
+  statement: How many integers from $1$ to $1000$ are relatively prime to $1000$?
+  choices: ['$100$', '$250$', '$400$', '$500$', '$600$']
+  answer: C
+  hints:
+    - $1000 = 2^3 \cdot 5^3$. Use Euler's totient formula.
+  solution: |
+    $\varphi(1000) = 1000 \cdot \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{5}\right) = \boxed{400}$.
+
+- id: nt-035
+  topic: number-theory
+  lesson: fermat-euler
+  title: A tower of threes
+  level: AIME
+  difficulty: 5
+  statement: Find the remainder when $3^{3^{3^3}}$ is divided by $100$.
+  answer: 87
+  hints:
+    - The exponent is $3^{3^3} = 3^{27}$. You need $3^{27}$ mod the cycle length of $3$ mod $100$.
+    - $3^{20} \equiv 1 \pmod{100}$. So find $3^{27} \bmod 20$.
+  solution: |
+    The tower is $3^N$ with $N = 3^{27}$.
+
+    **Cycle of 3 mod 100.** $3^5 = 243 \equiv 43$, $3^{10} \equiv 43^2 = 1849 \equiv 49$, and $3^{20} \equiv 49^2 = 2401 \equiv 1$. So we need $N \bmod 20$.
+
+    **N mod 20.** $3^4 = 81 \equiv 1 \pmod{20}$, so $3^{27} = 3^{24} \cdot 3^3 \equiv 27 \equiv 7 \pmod{20}$.
+
+    So $3^N \equiv 3^7 = 2187 \equiv \boxed{87} \pmod{100}$.
+
+- id: nt-036
+  topic: number-theory
+  lesson: bases
+  title: Mixed bases
+  level: AMC 10
+  difficulty: 1
+  statement: What is $1101_2 + 211_3$, written in base $10$?
+  choices: ['$31$', '$33$', '$35$', '$37$', '$39$']
+  answer: C
+  hints:
+    - Convert each number to base $10$ separately.
+  solution: |
+    $1101_2 = 8 + 4 + 1 = 13$ and $211_3 = 18 + 3 + 1 = 22$. The sum is $\boxed{35}$.
+
+- id: nt-037
+  topic: number-theory
+  lesson: bases
+  title: Find the base
+  level: AMC 12
+  difficulty: 2
+  statement: In some base $b$, the multiplication $25_b \times 3_b = 111_b$ is correct. What is $b$?
+  choices: ['$6$', '$7$', '$8$', '$9$', '$11$']
+  answer: B
+  hints:
+    - Write both sides as polynomials in $b$.
+  solution: |
+    $(2b + 5) \cdot 3 = b^2 + b + 1$, so $b^2 - 5b - 14 = 0$ and $(b - 7)(b + 2) = 0$. Since the digit $5$ must be less than $b$, $b = \boxed{7}$.
+
+- id: nt-038
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Unit fractions for 12
+  level: AMC 12
+  difficulty: 3
+  statement: How many ordered pairs of positive integers $(x, y)$ satisfy $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{12}$?
+  choices: ['$8$', '$9$', '$12$', '$15$', '$16$']
+  answer: D
+  hints:
+    - Clear denominators and use Simon's Favorite Factoring Trick.
+  solution: |
+    Clearing denominators gives $xy - 12x - 12y = 0$, so $(x - 12)(y - 12) = 144$. Both factors must be positive (as in the lesson), so the count is $d(144) = d(2^4 \cdot 3^2) = 5 \cdot 3 = \boxed{15}$.
+
+- id: nt-039
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Completing to a square
+  level: AIME
+  difficulty: 4
+  statement: Find the sum of all positive integers $n$ for which $n^2 + 60n$ is a perfect square.
+  answer: 268
+  hints:
+    - Complete the square, then factor a difference of squares.
+  solution: |
+    If $n^2 + 60n = m^2$ with $m \ge 0$, then $(n + 30)^2 - m^2 = 900$, so $(n + 30 - m)(n + 30 + m) = 900$. The two factors have the same parity and multiply to an even number, so both are even. Write them as $2u$ and $2v$ with $uv = 225$ and $u \le v$:
+    $$
+    (u, v) \in \{(1, 225), (3, 75), (5, 45), (9, 25), (15, 15)\}.
+    $$
+    Then $n + 30 = u + v$, giving $n = 196, 48, 20, 4, 0$. The positive values sum to $196 + 48 + 20 + 4 = \boxed{268}$.
+
+- id: nt-040
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Last digit of k to the k
+  level: AMC 12
+  difficulty: 3
+  statement: What is the units digit of $1^1 + 2^2 + 3^3 + \cdots + 10^{10}$?
+  choices: ['$1$', '$3$', '$5$', '$7$', '$9$']
+  answer: D
+  hints:
+    - Find the units digit of each term separately. Powers' last digits repeat with period dividing $4$.
+  solution: |
+    The units digits of $k^k$ for $k = 1, \dots, 10$ are
+    $$
+    1, 4, 7, 6, 5, 6, 3, 6, 9, 0.
+    $$
+    (For example, $7^7$: $7 \equiv 3 \pmod 4$, so it ends like $7^3 = 343$, in $3$.) Their sum is $47$, so the units digit is $\boxed{7}$.
