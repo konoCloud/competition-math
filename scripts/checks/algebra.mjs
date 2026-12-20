@@ -46,4 +46,28 @@ export default {
     for (let k = 0; k < 5; k++) { const r = Array(p.length + 2).fill(0); p.forEach((a, i) => q.forEach((b, j) => (r[i + j] += a * b))); p = r; }
     return p.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0);
   },
+  'al-026': () => { let c = 0; for (let a = 1; a < 40; a++) for (let b = 1; b < a; b++) if (a * a - b * b === 33) c++; return c; },
+  'al-027': () => { const [x, y] = realRoots([1, -5, 4]); if (!close(x * x + y * y, 17)) return NaN; return x ** 4 + y ** 4; },
+  'al-028': () => { const [u, v] = realRoots([1, -7, 11]); const r = u - 1, s = v - 1; return -(r + s) + r * s; },
+  'al-029': () => { // sum of squares of all complex roots = trace of companion matrix squared
+    const c = [-10, 3, -7, 2]; const M = [[-c[0], -c[1], -c[2], -c[3]], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]];
+    let t = 0; for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) t += M[i][k] * M[k][i]; return t; },
+  'al-030': () => range(1, 100).reduce((s, k) => s + (k % 2 ? k : -k), 0),
+  'al-031': () => { const r = Math.cbrt(96 / 12), a = 12 / r ** 2; return range(0, 7).reduce((s, k) => s + a * r ** k, 0); },
+  'al-032': () => { // exact fractions with BigInt
+    let num = 0n, den = 1n; for (let k = 1n; k <= 8n; k++) { const d = k * (k + 1n) * (k + 2n); num = num * d + den; den = den * d; }
+    const g = (a, b) => (b ? g(b, a % b) : a); const G = g(num, den); return Number(num / G + den / G); },
+  'al-033': () => Math.log2(3) * (Math.log(4) / Math.log(3)) * (Math.log(8) / Math.log(4)),
+  'al-034': () => range(7, 100).find((x) => close(Math.log(x * (x - 6)) / Math.log(3), 3)),
+  'al-035': () => (5n ** 100n).toString().length,
+  'al-036': () => { let best = Infinity; for (let b = 0.01; b < 20; b += 0.0001) best = Math.min(best, 16 / b + 4 * b); return Math.round(best * 1000) / 1000; },
+  'al-037': () => { let best = 0; for (let y = 0.05; y < 12; y += 0.02) for (let z = 0.05; z < 6; z += 0.01) { const x = 24 - 2 * y - 4 * z; if (x > 0) best = Math.max(best, x * y * z); } return Math.round(best); },
+  'al-038': () => { const P = (x) => (x - 1) * (x - 2) * (x - 3) + x; if (![1, 2, 3].every((k) => P(k) === k)) return NaN; return P(4); },
+  'al-039': () => { // solve the 2x2 linear system for f(10), f(-9) directly
+    const x = 10; const a = x * x, b = (1 - x) ** 2; // f(x) + 2f(1-x) = a ; f(1-x) + 2f(x) = b
+    const fx = (2 * b - a) / 3; return 3 * fx; },
+  'al-040': () => { // polynomial long division by x^2 - 1 on coefficient arrays (highest power first)
+    const p = Array(2027).fill(0); p[0] = 1; p[2026 - 13] = 1; p[2026] = 1;
+    for (let i = 0; i < p.length - 2; i++) { const c = p[i]; if (c) { p[i] = 0; p[i + 2] += c; } }
+    return p[p.length - 2] + p[p.length - 1]; },
 };

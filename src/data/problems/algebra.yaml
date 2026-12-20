@@ -390,3 +390,220 @@
     - Compare $P(1)$ and $P(-1)$.
   solution: |
     Let $P(x) = (x^2 - 3x + 1)^5$. Then $P(1) = (-1)^5 = -1$ and $P(-1) = 5^5 = 3125$. Adding them cancels the odd powers and doubles the even ones, so the answer is $\frac{-1 + 3125}{2} = \boxed{1562}$.
+
+- id: al-026
+  topic: algebra
+  lesson: factoring-identities
+  title: Squares 33 apart
+  level: AMC 10
+  difficulty: 2
+  statement: How many pairs of positive integers $(a, b)$ satisfy $a^2 - b^2 = 33$?
+  choices: ['$0$', '$1$', '$2$', '$3$', '$4$']
+  answer: C
+  hints:
+    - Factor the left side. Both factors are positive integers.
+  solution: |
+    $(a - b)(a + b) = 33$ with $0 < a - b < a + b$. The factor pairs are $(1, 33)$ and $(3, 11)$, giving $(a, b) = (17, 16)$ and $(7, 4)$. That's $\boxed{2}$ pairs.
+
+- id: al-027
+  topic: algebra
+  lesson: factoring-identities
+  title: Fourth powers from a sum
+  level: AIME
+  difficulty: 2
+  statement: Real numbers $x$ and $y$ satisfy $x + y = 5$ and $x^2 + y^2 = 17$. Find $x^4 + y^4$.
+  answer: 257
+  hints:
+    - Find $xy$ first.
+  solution: |
+    From $(x + y)^2 = x^2 + y^2 + 2xy$, we get $25 = 17 + 2xy$, so $xy = 4$. Then
+    $$
+    x^4 + y^4 = (x^2 + y^2)^2 - 2x^2y^2 = 289 - 32 = \boxed{257}.
+    $$
+
+- id: al-028
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Shifted roots
+  level: AMC 12
+  difficulty: 3
+  statement: The roots of $x^2 + px + q = 0$ are $r$ and $s$. The roots of $x^2 - 7x + 11 = 0$ are $r + 1$ and $s + 1$. What is $p + q$?
+  choices: ['$-5$', '$-1$', '$0$', '$1$', '$5$']
+  answer: C
+  hints:
+    - Use Vieta on the second quadratic to find $r + s$ and $rs$.
+  solution: |
+    From the second quadratic, $(r + 1) + (s + 1) = 7$ and $(r+1)(s+1) = 11$. So $r + s = 5$ and $rs + (r + s) + 1 = 11$, giving $rs = 5$.
+    Then $p = -(r + s) = -5$ and $q = rs = 5$, so $p + q = \boxed{0}$.
+
+- id: al-029
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Squares of four roots
+  level: AIME
+  difficulty: 2
+  statement: Find the sum of the squares of the four roots (real or complex) of $x^4 - 10x^3 + 3x^2 - 7x + 2 = 0$.
+  answer: 94
+  hints:
+    - $\sum r_i^2 = \left(\sum r_i\right)^2 - 2\sum_{i < j} r_ir_j$.
+  solution: |
+    By Vieta, $\sum r_i = 10$ and $\sum_{i<j} r_ir_j = 3$. So $\sum r_i^2 = 10^2 - 2 \cdot 3 = \boxed{94}$.
+
+- id: al-030
+  topic: algebra
+  lesson: sequences-series
+  title: Alternating sum
+  level: AMC 10
+  difficulty: 1
+  statement: What is $1 - 2 + 3 - 4 + 5 - 6 + \cdots + 99 - 100$?
+  choices: ['$-100$', '$-50$', '$0$', '$50$', '$100$']
+  answer: B
+  hints:
+    - Group the terms in pairs.
+  solution: |
+    Each pair $(2k - 1) - 2k$ equals $-1$, and there are $50$ pairs. The sum is $\boxed{-50}$.
+
+- id: al-031
+  topic: algebra
+  lesson: sequences-series
+  title: Geometric from two terms
+  level: AMC 10
+  difficulty: 2
+  statement: In a geometric sequence of real numbers, the $3$rd term is $12$ and the $6$th term is $96$. What is the sum of the first $8$ terms?
+  choices: ['$381$', '$765$', '$768$', '$1533$', '$1536$']
+  answer: B
+  hints:
+    - Going from the $3$rd term to the $6$th multiplies by $r^3$.
+  solution: |
+    $r^3 = \frac{96}{12} = 8$, so $r = 2$ and the first term is $\frac{12}{4} = 3$. The sum of the first $8$ terms is $3 \cdot \frac{2^8 - 1}{2 - 1} = 3 \cdot 255 = \boxed{765}$.
+
+- id: al-032
+  topic: algebra
+  lesson: sequences-series
+  title: Three-factor telescope
+  level: AIME
+  difficulty: 4
+  statement: The sum $$\sum_{k=1}^{8} \frac{1}{k(k+1)(k+2)}$$ equals $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 56
+  hints:
+    - Find $A$ with $\frac{1}{k(k+1)(k+2)} = A\left(\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right)$.
+  solution: |
+    Since $\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)} = \frac{(k+2) - k}{k(k+1)(k+2)} = \frac{2}{k(k+1)(k+2)}$, each term equals $\frac{1}{2}\left(\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right)$. The sum telescopes:
+    $$
+    \frac{1}{2}\left(\frac{1}{1 \cdot 2} - \frac{1}{9 \cdot 10}\right) = \frac{1}{2} \cdot \frac{44}{90} = \frac{11}{45}.
+    $$
+    So $m + n = 11 + 45 = \boxed{56}$.
+
+- id: al-033
+  topic: algebra
+  lesson: exponents-logarithms
+  title: A chain of exponents
+  level: AMC 10
+  difficulty: 2
+  statement: Real numbers $x$, $y$ and $z$ satisfy $2^x = 3$, $3^y = 4$ and $4^z = 8$. What is $xyz$?
+  choices: ['$2$', '$\frac{5}{2}$', '$3$', '$4$', '$6$']
+  answer: C
+  hints:
+    - Substitute one equation into the next. What is $2^{xy}$?
+  solution: |
+    $2^{xy} = (2^x)^y = 3^y = 4$, so $2^{xyz} = 4^z = 8 = 2^3$. Therefore $xyz = \boxed{3}$.
+
+- id: al-034
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Sum of two logs
+  level: AMC 10
+  difficulty: 2
+  statement: What real number $x$ satisfies $\log_3 x + \log_3 (x - 6) = 3$?
+  choices: ['$-3$', '$3$', '$6$', '$9$', '$27$']
+  answer: D
+  hints:
+    - Combine the logs, then remember both arguments must be positive.
+  solution: |
+    $\log_3\bigl(x(x - 6)\bigr) = 3$, so $x^2 - 6x = 27$ and $(x - 9)(x + 3) = 0$. Since $x - 6$ must be positive, $x = \boxed{9}$.
+
+- id: al-035
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Digits of a power of five
+  level: AIME
+  difficulty: 2
+  statement: Given that $\log_{10} 2 \approx 0.30103$, how many digits does $5^{100}$ have?
+  answer: 70
+  hints:
+    - $\log_{10} 5 = 1 - \log_{10} 2$.
+  solution: |
+    $\log_{10} 5^{100} = 100(1 - 0.30103) = 69.897$. So $5^{100}$ has $\lfloor 69.897 \rfloor + 1 = \boxed{70}$ digits.
+
+- id: al-036
+  topic: algebra
+  lesson: inequalities
+  title: Fixed product
+  level: AMC 10
+  difficulty: 1
+  statement: Positive real numbers $a$ and $b$ satisfy $ab = 16$. What is the smallest possible value of $a + 4b$?
+  choices: ['$8$', '$12$', '$16$', '$17$', '$20$']
+  answer: C
+  hints:
+    - AM-GM on $a$ and $4b$.
+  solution: |
+    By AM-GM, $a + 4b \ge 2\sqrt{4ab} = 2\sqrt{64} = 16$. Equality holds when $a = 4b$, so $a = 8$ and $b = 2$. The minimum is $\boxed{16}$.
+
+- id: al-037
+  topic: algebra
+  lesson: inequalities
+  title: Largest product of three
+  level: AIME
+  difficulty: 3
+  statement: Positive real numbers $x$, $y$ and $z$ satisfy $x + 2y + 4z = 24$. Find the largest possible value of $xyz$.
+  answer: 64
+  hints:
+    - Apply AM-GM to $x$, $2y$ and $4z$.
+  solution: |
+    By AM-GM, $x \cdot 2y \cdot 4z \le \left(\frac{x + 2y + 4z}{3}\right)^3 = 8^3 = 512$, so $xyz \le \frac{512}{8} = 64$.
+    Equality holds at $x = 2y = 4z = 8$, so $x = 8$, $y = 4$, $z = 2$. The maximum is $\boxed{64}$.
+
+- id: al-038
+  topic: algebra
+  lesson: polynomials-functions
+  title: Almost the identity
+  level: AMC 12
+  difficulty: 3
+  statement: A monic cubic polynomial $P(x)$ satisfies $P(1) = 1$, $P(2) = 2$ and $P(3) = 3$. What is $P(4)$?
+  choices: ['$4$', '$6$', '$8$', '$10$', '$12$']
+  answer: D
+  hints:
+    - Look at $Q(x) = P(x) - x$. What are its roots?
+  solution: |
+    $Q(x) = P(x) - x$ is a monic cubic with roots $1, 2, 3$, so $Q(x) = (x-1)(x-2)(x-3)$. Then $P(4) = Q(4) + 4 = 6 + 4 = \boxed{10}$.
+
+- id: al-039
+  topic: algebra
+  lesson: polynomials-functions
+  title: Solve for the function
+  level: AIME
+  difficulty: 3
+  statement: A function $f$ satisfies $f(x) + 2f(1 - x) = x^2$ for all real $x$. Find $3f(10)$.
+  answer: 62
+  hints:
+    - Replace $x$ with $1 - x$ to get a second equation, then solve the two equations for $f(x)$.
+  solution: |
+    Replacing $x$ with $1 - x$ gives $f(1 - x) + 2f(x) = (1 - x)^2$. Doubling this and subtracting the original equation,
+    $$
+    3f(x) = 2(1 - x)^2 - x^2.
+    $$
+    So $3f(10) = 2 \cdot 81 - 100 = \boxed{62}$.
+
+- id: al-040
+  topic: algebra
+  lesson: polynomials-functions
+  title: Divide by x squared minus one
+  level: AMC 12
+  difficulty: 2
+  statement: When $x^{2026} + x^{13} + 1$ is divided by $x^2 - 1$, the remainder is $ax + b$. What is $a + b$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$5$']
+  answer: C
+  hints:
+    - Plug in the roots of $x^2 - 1$, which are $1$ and $-1$.
+  solution: |
+    At $x = 1$: $1 + 1 + 1 = 3 = a + b$. (At $x = -1$: $1 - 1 + 1 = 1 = -a + b$, so $a = 1, b = 2$.) Either way, $a + b = \boxed{3}$.
