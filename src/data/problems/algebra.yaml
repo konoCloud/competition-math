@@ -315,7 +315,7 @@
   choices: ['$5$', '$6$', '$7$', '$8$', '$9$']
   answer: B
   hints:
-    - Write each factor as $\frac{\log k+1}{\log k}$ using change of base.
+    - Write each factor as $\frac{\log (k+1)}{\log k}$ using change of base.
   solution: |
     By change of base, $\log_k (k+1) = \frac{\log(k+1)}{\log k}$. The product telescopes to $\frac{\log 64}{\log 2} = \log_2 64 = \boxed{6}$.
 

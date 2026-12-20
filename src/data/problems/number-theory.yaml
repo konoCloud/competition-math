@@ -186,3 +186,201 @@
   solution: |
     $n^2 + 3 - (n - 2)(n + 2) = 7$, so $\gcd(n^2 + 3, n + 2) = \gcd(7, n + 2)$. This is greater than $1$ exactly when $7 \mid n + 2$, so $n \equiv 5 \pmod 7$.
     These are $n = 5, 12, \dots, 96$, which is $\boxed{14}$ numbers.
+
+- id: nt-013
+  topic: number-theory
+  lesson: primes-divisors
+  title: Sum of divisors
+  level: AMC 10
+  difficulty: 2
+  statement: What is the sum of all positive divisors of $360$?
+  choices: ['$1080$', '$1110$', '$1170$', '$1200$', '$1260$']
+  answer: C
+  hints:
+    - Use $\sigma(n) = (1 + p + \cdots + p^a)\cdots$ for each prime power in $n$.
+  solution: |
+    $360 = 2^3 \cdot 3^2 \cdot 5$, so $\sigma(360) = (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 \cdot 13 \cdot 6 = \boxed{1170}$.
+
+- id: nt-014
+  topic: number-theory
+  lesson: primes-divisors
+  title: Exactly three divisors
+  level: AMC 12
+  difficulty: 2
+  statement: How many positive integers less than $1000$ have exactly three positive divisors?
+  choices: ['$9$', '$10$', '$11$', '$12$', '$31$']
+  answer: C
+  hints:
+    - If $d(n) = 3$, what must the prime factorization of $n$ look like?
+  solution: |
+    $d(n) = 3$ is prime, so $n$ must be $p^2$ for a prime $p$. We need $p^2 < 1000$, so $p \le 31$. The primes up to $31$ are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31$, which is $\boxed{11}$ of them.
+
+- id: nt-015
+  topic: number-theory
+  lesson: primes-divisors
+  title: Powers of 12 in a factorial
+  level: AIME
+  difficulty: 3
+  statement: Find the largest integer $k$ such that $12^k$ divides $50!$.
+  answer: 22
+  hints:
+    - $12^k = 2^{2k} \cdot 3^k$. Count the factors of $2$ and of $3$ in $50!$ separately.
+  solution: |
+    By Legendre's formula, $50!$ has $25 + 12 + 6 + 3 + 1 = 47$ factors of $2$ and $16 + 5 + 1 = 22$ factors of $3$.
+    We need $2k \le 47$ and $k \le 22$, so the largest $k$ is $\boxed{22}$.
+
+- id: nt-016
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Smallest sum
+  level: AMC 10
+  difficulty: 2
+  statement: Two positive integers have greatest common divisor $6$ and least common multiple $180$. What is the smallest possible value of their sum?
+  choices: ['$60$', '$66$', '$78$', '$102$', '$186$']
+  answer: B
+  hints:
+    - Write the numbers as $6x$ and $6y$ with $\gcd(x, y) = 1$ and $xy = 30$.
+  solution: |
+    Write the numbers as $6x$ and $6y$ with $\gcd(x, y) = 1$ and $6xy = 180$, so $xy = 30$. The coprime pairs are $(1, 30), (2, 15), (3, 10), (5, 6)$, giving sums $6(x + y) = 186, 102, 78, 66$. The smallest is $\boxed{66}$.
+
+- id: nt-017
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Counting lcm pairs
+  level: AIME
+  difficulty: 4
+  statement: Find the number of ordered pairs of positive integers $(a, b)$ such that $\operatorname{lcm}(a, b) = 2^3 \cdot 3^4 \cdot 5^2$.
+  answer: 315
+  hints:
+    - Handle each prime separately. For a prime appearing to the power $e$ in the lcm, how many exponent pairs have maximum exactly $e$?
+  solution: |
+    For each prime $p$ with exponent $e$ in the lcm, the exponents of $p$ in $a$ and $b$ are between $0$ and $e$, and at least one equals $e$. There are $(e+1)^2 - e^2 = 2e + 1$ such pairs.
+    Multiplying over the primes: $(2 \cdot 3 + 1)(2 \cdot 4 + 1)(2 \cdot 2 + 1) = 7 \cdot 9 \cdot 5 = \boxed{315}$.
+
+- id: nt-018
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Factorials mod 12
+  level: AMC 10
+  difficulty: 2
+  statement: What is the remainder when $1! + 2! + 3! + \cdots + 100!$ is divided by $12$?
+  choices: ['$0$', '$3$', '$6$', '$9$', '$11$']
+  answer: D
+  hints:
+    - From some point on, every factorial is divisible by $12$.
+  solution: |
+    Every $n!$ with $n \ge 4$ contains $3 \cdot 4 = 12$, so only $1! + 2! + 3! = 9$ matters. The remainder is $\boxed{9}$.
+
+- id: nt-019
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Units digit of a sum
+  level: AMC 10
+  difficulty: 2
+  statement: What is the units digit of $3^{2026} + 7^{2026}$?
+  choices: ['$0$', '$2$', '$4$', '$6$', '$8$']
+  answer: E
+  hints:
+    - Units digits of powers of $3$ and of $7$ repeat every $4$.
+  solution: |
+    Powers of $3$ end in $3, 9, 7, 1, \dots$ and powers of $7$ end in $7, 9, 3, 1, \dots$. Since $2026 \equiv 2 \pmod 4$, both end in $9$. The sum ends in $9 + 9 = 18$, so the units digit is $\boxed{8}$.
+
+- id: nt-020
+  topic: number-theory
+  lesson: fermat-euler
+  title: Fermat mod 13
+  level: AMC 12
+  difficulty: 2
+  statement: What is the remainder when $2^{100}$ is divided by $13$?
+  choices: ['$1$', '$3$', '$4$', '$9$', '$12$']
+  answer: B
+  hints:
+    - By Fermat's little theorem, $2^{12} \equiv 1 \pmod{13}$.
+  solution: |
+    By Fermat, $2^{12} \equiv 1 \pmod{13}$. Since $100 = 12 \cdot 8 + 4$, $2^{100} \equiv 2^4 = 16 \equiv \boxed{3}$.
+
+- id: nt-021
+  topic: number-theory
+  lesson: fermat-euler
+  title: Last three digits
+  level: AIME
+  difficulty: 4
+  statement: Find the last three digits of $7^{2026}$.
+  answer: 649
+  hints:
+    - Compute $7^4 \bmod 1000$, then keep squaring or multiplying. The order of $7$ mod $1000$ is much smaller than $\varphi(1000) = 400$.
+  solution: |
+    $7^4 = 2401 \equiv 401 \pmod{1000}$. Then $7^{20} = (7^4)^5 \equiv 401^5$. Since $401 = 1 + 400$ and $400^2 \equiv 0 \pmod{1000}$, we get $401^5 \equiv 1 + 5 \cdot 400 = 2001 \equiv 1$. So $7^{20} \equiv 1 \pmod{1000}$.
+
+    Since $2026 = 20 \cdot 101 + 6$, we have $7^{2026} \equiv 7^6 = 117649 \equiv \boxed{649}$.
+
+- id: nt-022
+  topic: number-theory
+  lesson: bases
+  title: Base-5 palindromes
+  level: AMC 10
+  difficulty: 1
+  statement: How many positive integers have a three-digit base-$5$ representation that is a palindrome (reads the same forward and backward)?
+  choices: ['$16$', '$20$', '$25$', '$100$', '$125$']
+  answer: B
+  hints:
+    - A three-digit palindrome is $\overline{aba}$. Which digits can $a$ be?
+  solution: |
+    A three-digit base-$5$ palindrome is $\overline{aba}_5$ with $a \in \{1, 2, 3, 4\}$ (no leading zero) and $b \in \{0, 1, 2, 3, 4\}$. That's $4 \cdot 5 = \boxed{20}$.
+
+- id: nt-023
+  topic: number-theory
+  lesson: bases
+  title: Digits swap places
+  level: AIME
+  difficulty: 3
+  statement: A positive integer $N$ has a two-digit representation $\overline{ab}$ in base $7$, and the same two digits reversed, $\overline{ba}$, form its representation in base $11$. Find $N$ in base $10$.
+  answer: 38
+  hints:
+    - Write both representations as expressions in $a$ and $b$ and set them equal.
+  solution: |
+    We need $7a + b = 11b + a$, so $6a = 10b$, or $3a = 5b$. The digits must be less than $7$ and nonzero in the leading place, so $a = 5$, $b = 3$.
+    Then $N = 7 \cdot 5 + 3 = \boxed{38}$. Check: $38 = 3 \cdot 11 + 5$, which is $35_{11}$.
+
+- id: nt-024
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Fours and sevens
+  level: AMC 10
+  difficulty: 2
+  statement: How many ordered pairs of positive integers $(x, y)$ satisfy $4x + 7y = 100$?
+  choices: ['$2$', '$3$', '$4$', '$5$', '$6$']
+  answer: B
+  hints:
+    - Since $4x$ and $100$ are multiples of $4$, so is $7y$. What does that say about $y$?
+  solution: |
+    Since $4$ divides $100 - 7y$, it must divide $y$. With $y \ge 1$ and $7y < 100$, the options are $y = 4, 8, 12$, giving $x = 18, 11, 4$. That's $\boxed{3}$ pairs.
+
+- id: nt-025
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Difference of squares is 2025
+  level: AIME
+  difficulty: 3
+  statement: Find the number of ordered pairs of integers $(x, y)$ (positive, negative or zero) such that $x^2 - y^2 = 2025$.
+  answer: 30
+  hints:
+    - Factor as $(x - y)(x + y) = 2025$. Do both factors always have the same parity here?
+  solution: |
+    Let $u = x - y$ and $v = x + y$, so $uv = 2025$. Since $2025$ is odd, $u$ and $v$ are both odd, so $x = \frac{u + v}{2}$ and $y = \frac{v - u}{2}$ are always integers. Each ordered factorization gives exactly one pair.
+    $2025 = 3^4 \cdot 5^2$ has $5 \cdot 3 = 15$ positive divisors, and $u$ can be any positive or negative divisor, so there are $2 \cdot 15 = \boxed{30}$ pairs.
+
+- id: nt-026
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Divisible by seven
+  level: AMC 12
+  difficulty: 3
+  statement: For how many integers $n$ with $1 \le n \le 100$ is $n^2 + n + 1$ divisible by $7$?
+  choices: ['$14$', '$27$', '$28$', '$29$', '$30$']
+  answer: D
+  hints:
+    - Check $n = 0, 1, \dots, 6$ mod $7$.
+  solution: |
+    Checking residues, $n^2 + n + 1 \equiv 0 \pmod 7$ exactly when $n \equiv 2$ or $n \equiv 4 \pmod 7$ (giving $7$ and $21$).
+    From $1$ to $100$: $n \equiv 2$ gives $2, 9, \dots, 100$, which is $15$ numbers. $n \equiv 4$ gives $4, 11, \dots, 95$, which is $14$ numbers. The total is $\boxed{29}$.
