@@ -24,7 +24,7 @@ const next = siblings[idx + 1];
   <p class="muted">{entry.data.summary}</p>
   <article class="prose"><Content /></article>
   <nav class="lesson-nav">
-    <a class="btn primary" href={u(`/topics/${topic.slug}/#practice`)}>Practice problems</a>
+    <a class="btn primary" href={u(`/topics/${topic.slug}/?lesson=${entry.id.split('/').pop()}#practice`)}>Practice this lesson</a>
     {next && <a class="btn" href={u(`/topics/${next.id}/`)}>Next lesson: {next.data.title}</a>}
   </nav>
 </Base>

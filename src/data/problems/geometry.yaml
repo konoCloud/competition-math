@@ -181,3 +181,206 @@
     - The top vertex is directly above the center of the base. How far is the center from a corner?
   solution: |
     The center of the base is half a diagonal, $3\sqrt{2}$, from each corner. So the height is $h = \sqrt{5^2 - (3\sqrt{2})^2} = \sqrt{7}$, and the volume is $\frac{1}{3} \cdot 36 \cdot \sqrt{7} = \boxed{12\sqrt{7}}$.
+
+- id: ge-013
+  topic: geometry
+  lesson: triangle-basics
+  title: Altitude to the hypotenuse
+  level: AMC 10
+  difficulty: 1
+  statement: A right triangle has legs of length $6$ and $8$. What is the length of the altitude to the hypotenuse?
+  choices: ['$4$', '$\frac{9}{2}$', '$\frac{24}{5}$', '$5$', '$\frac{16}{3}$']
+  answer: C
+  hints:
+    - Compute the area two ways.
+  solution: |
+    The hypotenuse is $10$ and the area is $\frac{1}{2} \cdot 6 \cdot 8 = 24$. The area is also $\frac{1}{2} \cdot 10 \cdot h$, so $h = \boxed{\frac{24}{5}}$.
+
+- id: ge-014
+  topic: geometry
+  lesson: area-techniques
+  title: Hexagon area
+  level: AMC 10
+  difficulty: 1
+  statement: What is the area of a regular hexagon with side length $4$?
+  choices: ['$16\sqrt{3}$', '$20\sqrt{3}$', '$24\sqrt{3}$', '$32\sqrt{3}$', '$48$']
+  answer: C
+  hints:
+    - A regular hexagon splits into $6$ equilateral triangles.
+  solution: |
+    The hexagon is $6$ equilateral triangles of side $4$, each with area $\frac{\sqrt{3}}{4} \cdot 16 = 4\sqrt{3}$. The total is $\boxed{24\sqrt{3}}$.
+
+- id: ge-015
+  topic: geometry
+  lesson: area-techniques
+  title: Halfway to the side
+  level: AMC 12
+  difficulty: 2
+  statement: >-
+    Triangle $ABC$ has area $60$. Point $D$ lies on $\overline{BC}$ with $BD : DC = 2 : 3$, and $E$ is the midpoint of $\overline{AD}$. What is the area of triangle $BED$?
+  choices: ['$10$', '$12$', '$15$', '$18$', '$24$']
+  answer: B
+  hints:
+    - Triangles $ABD$ and $ABC$ share the same height from $A$.
+  solution: |
+    Triangles $ABD$ and $ADC$ share the height from $A$, so $[ABD] = \frac{2}{5} \cdot 60 = 24$. Triangles $BED$ and $BEA$ share the height from $B$ and have equal bases $ED = EA$, so $[BED] = \frac{1}{2} \cdot 24 = \boxed{12}$.
+
+- id: ge-016
+  topic: geometry
+  lesson: area-techniques
+  title: The longest altitude
+  level: AIME
+  difficulty: 3
+  statement: A triangle has side lengths $10$, $17$ and $21$. The length of its longest altitude is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 89
+  hints:
+    - Use Heron's formula for the area. The longest altitude goes to the shortest side.
+  solution: |
+    The semiperimeter is $24$, so the area is $\sqrt{24 \cdot 14 \cdot 7 \cdot 3} = \sqrt{7056} = 84$. The longest altitude is the one to the shortest side: $\frac{2 \cdot 84}{10} = \frac{84}{5}$.
+    So $m + n = 84 + 5 = \boxed{89}$.
+
+- id: ge-017
+  topic: geometry
+  lesson: circles
+  title: Tangent and secant
+  level: AMC 10
+  difficulty: 2
+  statement: From a point $P$ outside a circle, a line meets the circle at $A$ and then at $B$, with $PA = 4$ and $AB = 12$. A second line from $P$ is tangent to the circle at $T$. What is $PT$?
+  choices: ['$6$', '$4\sqrt{3}$', '$8$', '$4\sqrt{5}$', '$10$']
+  answer: C
+  hints:
+    - Power of a point says $PT^2 = PA \cdot PB$.
+  solution: |
+    $PB = PA + AB = 16$, so $PT^2 = PA \cdot PB = 4 \cdot 16 = 64$, and $PT = \boxed{8}$.
+
+- id: ge-018
+  topic: geometry
+  lesson: circles
+  title: Circle on the hypotenuse
+  level: AIME
+  difficulty: 4
+  statement: A right triangle has legs of length $20$ and $21$. A circle with its center on the hypotenuse is tangent to both legs. Its radius is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 461
+  hints:
+    - Connect the center to the right-angle vertex. That splits the triangle into two triangles whose heights are both the radius.
+  solution: |
+    Let the center be $O$ and the right-angle vertex $C$. Segment $OC$ splits the triangle into two triangles with bases $20$ and $21$ (the legs) and height $r$ (the distance from $O$ to each leg). Adding their areas,
+    $$
+    \tfrac{1}{2} \cdot 20r + \tfrac{1}{2} \cdot 21r = \tfrac{1}{2} \cdot 20 \cdot 21 \quad\Longrightarrow\quad r = \frac{420}{41}.
+    $$
+    Since $41$ is prime and doesn't divide $420$, $m + n = 420 + 41 = \boxed{461}$.
+
+- id: ge-019
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Point to line
+  level: AMC 10
+  difficulty: 1
+  statement: What is the distance from the point $(3, 4)$ to the line $3x + 4y = 50$?
+  choices: ['$3$', '$4$', '$5$', '$6$', '$10$']
+  answer: C
+  hints:
+    - Use the point-to-line distance formula.
+  solution: |
+    Write the line as $3x + 4y - 50 = 0$. The distance is $\dfrac{|3 \cdot 3 + 4 \cdot 4 - 50|}{\sqrt{3^2 + 4^2}} = \dfrac{25}{5} = \boxed{5}$.
+
+- id: ge-020
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Hidden circle
+  level: AMC 12
+  difficulty: 2
+  statement: What is the area enclosed by the graph of $x^2 + y^2 - 10x + 6y + 9 = 0$?
+  choices: ['$9\pi$', '$16\pi$', '$25\pi$', '$34\pi$', '$36\pi$']
+  answer: C
+  hints:
+    - Complete the square in $x$ and in $y$.
+  solution: |
+    Completing the square, $(x - 5)^2 + (y + 3)^2 = 25 + 9 - 9 = 25$. It's a circle of radius $5$, so the area is $\boxed{25\pi}$.
+
+- id: ge-021
+  topic: geometry
+  lesson: trigonometry
+  title: Law of sines
+  level: AMC 12
+  difficulty: 2
+  statement: In triangle $ABC$, $\angle A = 45^\circ$, $\angle B = 60^\circ$ and $BC = 6\sqrt{2}$. What is $AC$?
+  choices: ['$6$', '$6\sqrt{2}$', '$6\sqrt{3}$', '$12$', '$4\sqrt{6}$']
+  answer: C
+  hints:
+    - $BC$ is opposite angle $A$ and $AC$ is opposite angle $B$.
+  solution: |
+    By the law of sines, $\dfrac{AC}{\sin 60^\circ} = \dfrac{BC}{\sin 45^\circ}$, so
+    $$
+    AC = 6\sqrt{2} \cdot \frac{\sqrt{3}/2}{\sqrt{2}/2} = \boxed{6\sqrt{3}}.
+    $$
+
+- id: ge-022
+  topic: geometry
+  lesson: trigonometry
+  title: Double angle
+  level: AMC 10
+  difficulty: 2
+  statement: If $\theta$ is an acute angle with $\cos\theta = \frac{3}{5}$, what is $\sin 2\theta$?
+  choices: ['$\frac{12}{25}$', '$\frac{7}{25}$', '$\frac{24}{25}$', '$\frac{4}{5}$', '$\frac{6}{5}$']
+  answer: C
+  hints:
+    - Find $\sin\theta$ first, then use $\sin 2\theta = 2\sin\theta\cos\theta$.
+  solution: |
+    Since $\theta$ is acute, $\sin\theta = \frac{4}{5}$. Then $\sin 2\theta = 2 \cdot \frac{4}{5} \cdot \frac{3}{5} = \boxed{\frac{24}{25}}$.
+
+- id: ge-023
+  topic: geometry
+  lesson: trigonometry
+  title: A 120-degree angle
+  level: AIME
+  difficulty: 2
+  statement: A triangle has two sides of length $7$ and $8$ with a $120^\circ$ angle between them. Find the square of its area.
+  answer: 588
+  hints:
+    - Use area $= \frac{1}{2}ab\sin C$.
+  solution: |
+    The area is $\frac{1}{2} \cdot 7 \cdot 8 \cdot \sin 120^\circ = 28 \cdot \frac{\sqrt{3}}{2} = 14\sqrt{3}$. Its square is $196 \cdot 3 = \boxed{588}$.
+
+- id: ge-024
+  topic: geometry
+  lesson: three-d-geometry
+  title: Cube from its surface
+  level: AMC 10
+  difficulty: 1
+  statement: A cube has surface area $150$. What is its volume?
+  choices: ['$25$', '$64$', '$100$', '$125$', '$216$']
+  answer: D
+  hints:
+    - A cube has $6$ square faces.
+  solution: |
+    Each face has area $\frac{150}{6} = 25$, so the edge is $5$ and the volume is $5^3 = \boxed{125}$.
+
+- id: ge-025
+  topic: geometry
+  lesson: three-d-geometry
+  title: Ball in a cone
+  level: AIME
+  difficulty: 4
+  statement: A right circular cone has base radius $6$ and height $8$. A sphere sits inside the cone, tangent to the base and to the cone's side all the way around. The volume of the sphere is $k\pi$. Find $k$.
+  answer: 36
+  hints:
+    - Slice the cone through its axis. The sphere becomes the inscribed circle of a triangle.
+  solution: |
+    Slicing through the axis gives an isosceles triangle with base $12$, height $8$ and equal sides $\sqrt{6^2 + 8^2} = 10$. The sphere becomes this triangle's inscribed circle.
+    The triangle's area is $\frac{1}{2} \cdot 12 \cdot 8 = 48$ and its semiperimeter is $\frac{10 + 10 + 12}{2} = 16$, so $r = \frac{48}{16} = 3$.
+    The sphere's volume is $\frac{4}{3}\pi \cdot 27 = 36\pi$, so $k = \boxed{36}$.
+
+- id: ge-026
+  topic: geometry
+  lesson: three-d-geometry
+  title: Space diagonal
+  level: AMC 10
+  difficulty: 1
+  statement: What is the length of a diagonal from one corner of a $3 \times 4 \times 12$ box to the opposite corner?
+  choices: ['$12$', '$13$', '$5\sqrt{7}$', '$14$', '$19$']
+  answer: B
+  hints:
+    - The space diagonal of an $a \times b \times c$ box is $\sqrt{a^2 + b^2 + c^2}$.
+  solution: |
+    $\sqrt{3^2 + 4^2 + 12^2} = \sqrt{169} = \boxed{13}$.

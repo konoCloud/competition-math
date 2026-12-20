@@ -37,9 +37,17 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
     <button type="button" class="primary" data-filter="all">All</button>
     {LEVELS.map((lv) => <button type="button" data-filter={lv}>{lv}</button>)}
     <button type="button" data-filter="unsolved">Unsolved</button>
+    <label class="lesson-filter">
+      <span class="sr-only">Filter by lesson</span>
+      <select id="lesson-filter">
+        <option value="">All lessons</option>
+        {lessons.map((l) => <option value={l.id.split('/').pop()}>{l.data.title}</option>)}
+      </select>
+    </label>
   </div>
+  <p class="muted count" id="shown-count"></p>
   {problems.map((p, i) => (
-    <div class="pwrap" data-level={p.level} data-id={p.id}>
+    <div class="pwrap" data-level={p.level} data-id={p.id} data-lesson={p.lesson ?? ""}>
       {p.lesson && lessonName[p.lesson] && <p class="eyebrow lesson-tag">Practices: <a href={u(`/topics/${topic.slug}/${p.lesson}/`)}>{lessonName[p.lesson]}</a></p>}
       <ProblemCard p={p} n={i + 1} />
     </div>
@@ -60,17 +68,38 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
   .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; position: sticky; top: 58px; background: var(--paper); padding: 0.5rem 0; z-index: 5; }
   .lesson-tag { margin: 1.4rem 0 -0.8rem; }
   .pwrap[hidden] { display: none; }
+  .lesson-filter select { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .count { font-size: 0.85rem; margin: 0.2rem 0 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 640px) { .filters { position: static; } }
 </style>
 <script>
   import { getProgress } from '../../../lib/progress';
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const select = document.getElementById('lesson-filter') as HTMLSelectElement;
+  const count = document.getElementById('shown-count')!;
+  let level = 'all';
+  function apply() {
+    const prog = getProgress();
+    const lesson = select.value;
+    let shown = 0;
+    const wraps = document.querySelectorAll<HTMLElement>('.pwrap');
+    wraps.forEach((w) => {
+      const okLevel = level === 'all' ? true : level === 'unsolved' ? prog[w.dataset.id!]?.status !== 'solved' : w.dataset.level === level;
+      const okLesson = !lesson || w.dataset.lesson === lesson;
+      w.hidden = !(okLevel && okLesson);
+      if (!w.hidden) shown++;
+    });
+    count.textContent = `Showing ${shown} of ${wraps.length} problems`;
+  }
   buttons.forEach((b) => b.addEventListener('click', () => {
     buttons.forEach((x) => x.classList.toggle('primary', x === b));
-    const f = b.dataset.filter!;
-    const prog = getProgress();
-    document.querySelectorAll<HTMLElement>('.pwrap').forEach((w) => {
-      w.hidden = f === 'all' ? false : f === 'unsolved' ? prog[w.dataset.id!]?.status === 'solved' : w.dataset.level !== f;
-    });
+    level = b.dataset.filter!;
+    apply();
   }));
+  select.addEventListener('change', apply);
+  // Lesson pages link here with ?lesson=slug to show just that lesson's problems.
+  const fromUrl = new URLSearchParams(location.search).get('lesson');
+  if (fromUrl && [...select.options].some((o) => o.value === fromUrl)) select.value = fromUrl;
+  apply();
 </script>

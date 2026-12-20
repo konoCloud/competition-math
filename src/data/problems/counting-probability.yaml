@@ -22,6 +22,7 @@
 
 - id: cp-002
   topic: counting-probability
+  lesson: probability-expected-value
   title: Matching marbles
   level: AMC 10
   difficulty: 2
@@ -36,6 +37,7 @@
 
 - id: cp-003
   topic: counting-probability
+  lesson: counting-basics
   title: Bananas, spread out
   level: AMC 12
   difficulty: 3
