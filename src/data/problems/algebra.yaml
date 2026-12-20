@@ -1,0 +1,200 @@
+# Every answer here is checked by scripts/checks/algebra.mjs (npm run verify).
+- id: al-001
+  topic: algebra
+  lesson: factoring-identities
+  title: Cubes from a sum and product
+  level: AMC 10
+  difficulty: 1
+  statement: If $x + y = 7$ and $xy = 10$, what is $x^3 + y^3$?
+  choices: ['$103$', '$133$', '$153$', '$203$', '$343$']
+  answer: B
+  hints:
+    - Use $(x+y)^3 = x^3 + y^3 + 3xy(x+y)$.
+  solution: |
+    From $(x+y)^3 = x^3 + y^3 + 3xy(x+y)$,
+    $$
+    x^3 + y^3 = 7^3 - 3 \cdot 10 \cdot 7 = 343 - 210 = \boxed{133}.
+    $$
+    (Here $x$ and $y$ are $2$ and $5$, and indeed $8 + 125 = 133$.)
+
+- id: al-002
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Squares of the roots
+  level: AMC 10
+  difficulty: 1
+  statement: Let $r$ and $s$ be the roots of $x^2 - 5x + 3 = 0$. What is $r^2 + s^2$?
+  choices: ['$16$', '$19$', '$22$', '$25$', '$28$']
+  answer: B
+  hints:
+    - Vieta gives $r + s$ and $rs$. Then write $r^2 + s^2$ in terms of them.
+  solution: |
+    By Vieta, $r + s = 5$ and $rs = 3$. So $r^2 + s^2 = (r+s)^2 - 2rs = 25 - 6 = \boxed{19}$.
+
+- id: al-003
+  topic: algebra
+  lesson: sequences-series
+  title: Twenty terms
+  level: AMC 10
+  difficulty: 2
+  statement: The $3$rd term of an arithmetic sequence is $11$ and the $10$th term is $39$. What is the sum of the first $20$ terms?
+  choices: ['$780$', '$800$', '$820$', '$840$', '$860$']
+  answer: C
+  hints:
+    - Going from the $3$rd term to the $10$th term adds the common difference $7$ times.
+  solution: |
+    The common difference is $d = \frac{39 - 11}{7} = 4$, so the first term is $11 - 2 \cdot 4 = 3$ and the $20$th term is $3 + 19 \cdot 4 = 79$.
+    The sum is $\frac{20(3 + 79)}{2} = \boxed{820}$.
+
+- id: al-004
+  topic: algebra
+  lesson: sequences-series
+  title: Collapsing roots
+  level: AMC 12
+  difficulty: 2
+  statement: What is the value of $$\sum_{k=1}^{48} \frac{1}{\sqrt{k} + \sqrt{k+1}}?$$
+  choices: ['$4$', '$5$', '$6$', '$7$', '$4\sqrt{3}$']
+  answer: C
+  hints:
+    - Multiply the top and bottom of each term by $\sqrt{k+1} - \sqrt{k}$.
+  solution: |
+    Rationalizing,
+    $$
+    \frac{1}{\sqrt{k} + \sqrt{k+1}} = \frac{\sqrt{k+1} - \sqrt{k}}{(k+1) - k} = \sqrt{k+1} - \sqrt{k}.
+    $$
+    The sum telescopes to $\sqrt{49} - \sqrt{1} = 7 - 1 = \boxed{6}$.
+
+- id: al-005
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Three bases
+  level: AMC 12
+  difficulty: 2
+  statement: What positive real number $x$ satisfies $\log_2 x + \log_4 x + \log_8 x = 11$?
+  choices: ['$16$', '$32$', '$64$', '$128$', '$256$']
+  answer: C
+  hints:
+    - Write $\log_4 x$ and $\log_8 x$ in terms of $\log_2 x$.
+  solution: |
+    Since $\log_4 x = \frac{1}{2}\log_2 x$ and $\log_8 x = \frac{1}{3}\log_2 x$, the equation is
+    $$
+    \left(1 + \tfrac{1}{2} + \tfrac{1}{3}\right)\log_2 x = \tfrac{11}{6}\log_2 x = 11.
+    $$
+    So $\log_2 x = 6$ and $x = \boxed{64}$.
+
+- id: al-006
+  topic: algebra
+  lesson: inequalities
+  title: Split it up
+  level: AMC 12
+  difficulty: 3
+  statement: What is the minimum value of $x^2 + \dfrac{16}{x}$ over all positive real numbers $x$?
+  choices: ['$8$', '$10$', '$12$', '$16$', '$8\sqrt{2}$']
+  answer: C
+  hints:
+    - AM-GM needs a constant product. Split $\frac{16}{x}$ into two equal pieces.
+  solution: |
+    Split the fraction and apply AM-GM to three terms:
+    $$
+    x^2 + \frac{8}{x} + \frac{8}{x} \ge 3\sqrt[3]{x^2 \cdot \frac{8}{x} \cdot \frac{8}{x}} = 3\sqrt[3]{64} = 12.
+    $$
+    Equality holds when $x^2 = \frac{8}{x}$, so at $x = 2$, where the value is $4 + 8 = 12$. The minimum is $\boxed{12}$.
+
+- id: al-007
+  topic: algebra
+  lesson: factoring-identities
+  title: A disguised quadratic
+  level: AMC 10
+  difficulty: 3
+  statement: What is the sum of all real numbers $x$ such that $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$?
+  choices: ['$-3$', '$0$', '$3$', '$6$', '$9$']
+  answer: D
+  hints:
+    - Let $u = x^2 - 3x$.
+    - Each value of $u$ gives a quadratic in $x$. Check whether it has real roots.
+  solution: |
+    Let $u = x^2 - 3x$. Then $u^2 - 2u - 8 = (u - 4)(u + 2) = 0$, so $u = 4$ or $u = -2$.
+
+    - $x^2 - 3x - 4 = 0$ has discriminant $25 > 0$, so it has two real roots with sum $3$.
+    - $x^2 - 3x + 2 = 0$ has discriminant $1 > 0$, so it has two real roots with sum $3$.
+
+    All four roots ($4, -1, 1, 2$) are different, so the total is $3 + 3 = \boxed{6}$.
+
+- id: al-008
+  topic: algebra
+  lesson: polynomials-functions
+  title: Roots meet i
+  level: AIME
+  difficulty: 4
+  statement: Let $r$, $s$ and $t$ be the roots of $x^3 - 8x^2 + 14x - 5 = 0$. Find $(r^2 + 1)(s^2 + 1)(t^2 + 1)$.
+  answer: 178
+  hints:
+    - Factor $r^2 + 1$ over the complex numbers.
+    - With $P(x) = (x - r)(x - s)(x - t)$, the product equals $P(i)\,P(-i)$.
+  solution: |
+    Let $P(x) = x^3 - 8x^2 + 14x - 5 = (x-r)(x-s)(x-t)$. Since $(i - r)(-i - r) = r^2 + 1$,
+    $$
+    (r^2+1)(s^2+1)(t^2+1) = P(i)\,P(-i).
+    $$
+    Now $P(i) = -i + 8 + 14i - 5 = 3 + 13i$, and $P(-i)$ is its conjugate $3 - 13i$. The product is $3^2 + 13^2 = \boxed{178}$.
+
+- id: al-009
+  topic: algebra
+  lesson: polynomials-functions
+  title: Swap x for 1/x
+  level: AIME
+  difficulty: 3
+  statement: A function $f$ satisfies $f(x) + 2f\!\left(\frac{1}{x}\right) = 3x$ for every nonzero real number $x$. Find $10 \cdot f\!\left(\frac{1}{10}\right)$.
+  answer: 199
+  hints:
+    - Replace $x$ with $\frac{1}{x}$ to get a second equation.
+  solution: |
+    Replacing $x$ with $\frac{1}{x}$ gives $f\!\left(\frac{1}{x}\right) + 2f(x) = \frac{3}{x}$. Double this and subtract the original equation:
+    $$
+    3f(x) = \frac{6}{x} - 3x \quad\Longrightarrow\quad f(x) = \frac{2}{x} - x.
+    $$
+    So $f\!\left(\frac{1}{10}\right) = 20 - \frac{1}{10}$, and $10 \cdot f\!\left(\frac{1}{10}\right) = 200 - 1 = \boxed{199}$.
+
+- id: al-010
+  topic: algebra
+  lesson: sequences-series
+  title: Product just over a half
+  level: AIME
+  difficulty: 3
+  statement: Find the smallest integer $n \ge 2$ for which $$\left(1 - \frac{1}{2^2}\right)\left(1 - \frac{1}{3^2}\right)\cdots\left(1 - \frac{1}{n^2}\right) < \frac{51}{100}.$$
+  answer: 51
+  hints:
+    - Factor each term as $\frac{(k-1)(k+1)}{k^2}$ and watch what cancels.
+  solution: |
+    Each factor is $\frac{k-1}{k} \cdot \frac{k+1}{k}$. Splitting the product into two telescoping products,
+    $$
+    \prod_{k=2}^{n} \frac{k-1}{k} = \frac{1}{n}, \qquad \prod_{k=2}^{n} \frac{k+1}{k} = \frac{n+1}{2}.
+    $$
+    So the product is $\frac{n+1}{2n}$. We need $\frac{n+1}{2n} < \frac{51}{100}$, which means $100n + 100 < 102n$, so $n > 50$. The smallest such $n$ is $\boxed{51}$.
+
+- id: al-011
+  topic: algebra
+  lesson: polynomials-functions
+  title: Remainder from two values
+  level: AIME
+  difficulty: 2
+  statement: A polynomial $P(x)$ satisfies $P(1) = 5$ and $P(3) = 17$. When $P(x)$ is divided by $(x - 1)(x - 3)$, the remainder is $ax + b$. Find $100a + b$.
+  answer: 599
+  hints:
+    - Write $P(x) = (x-1)(x-3)Q(x) + ax + b$ and plug in $x = 1$ and $x = 3$.
+  solution: |
+    Plugging $x = 1$ and $x = 3$ into $P(x) = (x-1)(x-3)Q(x) + ax + b$ gives $a + b = 5$ and $3a + b = 17$. So $a = 6$ and $b = -1$, and $100a + b = \boxed{599}$.
+
+- id: al-012
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Digits of a power
+  level: AMC 12
+  difficulty: 3
+  statement: Given that $\log_{10} 2 \approx 0.30103$ and $\log_{10} 3 \approx 0.47712$, how many digits does $6^{30}$ have?
+  choices: ['$22$', '$23$', '$24$', '$25$', '$26$']
+  answer: C
+  hints:
+    - A positive integer $N$ has $\lfloor \log_{10} N \rfloor + 1$ digits.
+  solution: |
+    $\log_{10} 6^{30} = 30(\log_{10} 2 + \log_{10} 3) \approx 30 \cdot 0.77815 = 23.3445$. So $6^{30}$ has $\lfloor 23.3445 \rfloor + 1 = \boxed{24}$ digits.

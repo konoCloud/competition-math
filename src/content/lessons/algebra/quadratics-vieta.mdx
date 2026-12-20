@@ -1,0 +1,48 @@
+---
+title: Quadratics and Vieta's Formulas
+topic: algebra
+order: 2
+level: AMC 10
+summary: Get the sum and product of the roots straight from the coefficients, without solving.
+---
+
+## The quadratic formula and the discriminant
+
+The roots of $ax^2 + bx + c = 0$ are
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+$$
+
+The **discriminant** $\Delta = b^2 - 4ac$ tells you what kind of roots there are: two real roots if $\Delta > 0$, one repeated root if $\Delta = 0$, and none (two complex roots) if $\Delta < 0$.
+
+## Vieta's formulas
+
+If $r$ and $s$ are the roots of $ax^2 + bx + c$, then $ax^2 + bx + c = a(x - r)(x - s)$. Expanding and matching coefficients:
+
+$$
+r + s = -\frac{b}{a}, \qquad rs = \frac{c}{a}.
+$$
+
+> **Example.** The roots of $2x^2 - 6x + 1 = 0$ are $r$ and $s$. Find $\frac{1}{r} + \frac{1}{s}$.
+>
+> $r + s = 3$ and $rs = \frac{1}{2}$, so $\frac{1}{r} + \frac{1}{s} = \frac{r+s}{rs} = 6$.
+
+## Building a quadratic from its roots
+
+A quadratic with roots $r$ and $s$ is $x^2 - (r+s)x + rs$. To find the quadratic whose roots are $r^2$ and $s^2$, compute $r^2 + s^2 = (r+s)^2 - 2rs$ and $r^2s^2 = (rs)^2$.
+
+## Cubics and beyond
+
+For $x^3 + bx^2 + cx + d$ with roots $r, s, t$:
+
+$$
+r + s + t = -b, \qquad rs + st + tr = c, \qquad rst = -d.
+$$
+
+The signs alternate. In general, the $k$-th elementary symmetric sum equals $(-1)^k$ times the $k$-th coefficient divided by the leading one.
+
+## Common traps
+
+1. **Sign of the sum.** It's $-\frac{b}{a}$, not $\frac{b}{a}$.
+2. **Leading coefficient.** Divide by $a$ when it isn't $1$.

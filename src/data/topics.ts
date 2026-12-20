@@ -16,7 +16,7 @@ export const topics: Topic[] = [
     slug: 'algebra',
     name: 'Algebra',
     blurb: 'Polynomials, Vieta, inequalities, functional equations, sequences and series.',
-    ready: false,
+    ready: true,
   },
   {
     slug: 'number-theory',

@@ -1,0 +1,48 @@
+---
+title: Exponents and Logarithms
+topic: algebra
+order: 4
+level: AMC 12
+summary: Log rules, change of base, and how to turn exponential equations into linear ones.
+---
+
+## What a logarithm is
+
+$\log_b x = y$ means exactly $b^y = x$. So $\log_2 32 = 5$ and $\log_9 3 = \frac{1}{2}$.
+
+## The rules
+
+$$
+\begin{aligned}
+\log_b(xy) &= \log_b x + \log_b y \\
+\log_b\left(\tfrac{x}{y}\right) &= \log_b x - \log_b y \\
+\log_b(x^k) &= k \log_b x \\
+\log_{b^m} x &= \tfrac{1}{m}\log_b x \\
+\log_b x &= \frac{\log_c x}{\log_c b} \quad \text{(change of base)}
+\end{aligned}
+$$
+
+A useful consequence of change of base is $\log_a b \cdot \log_b c = \log_a c$, and in particular $\log_a b = \dfrac{1}{\log_b a}$.
+
+## Strategy: one base
+
+Convert everything to the same base, then treat $\log x$ as a variable.
+
+> **Example.** Solve $\log_2 x + \log_4 x = 6$.
+>
+> Since $\log_4 x = \frac{1}{2}\log_2 x$, we get $\frac{3}{2}\log_2 x = 6$, so $\log_2 x = 4$ and $x = 16$.
+
+## Exponential equations
+
+Take logs, or write both sides with the same base.
+
+> $4^x = 8^{x-1}$ becomes $2^{2x} = 2^{3x-3}$, so $x = 3$.
+
+## Counting digits
+
+A positive integer $N$ has $\lfloor \log_{10} N \rfloor + 1$ digits. With $\log_{10} 2 \approx 0.30103$, the number $2^{100}$ has $\lfloor 30.103 \rfloor + 1 = 31$ digits.
+
+## Common traps
+
+1. $\log(x + y) \ne \log x + \log y$.
+2. **Check domains.** Logs need positive inputs, so throw out any solution that makes an argument zero or negative.

@@ -1,0 +1,48 @@
+---
+title: Polynomials and Functional Equations
+topic: algebra
+order: 6
+level: AIME
+summary: The remainder theorem, plugging in clever values, and solving for an unknown function.
+---
+
+## Remainder and factor theorems
+
+When $P(x)$ is divided by $x - a$, the remainder is $P(a)$. So $x - a$ is a factor exactly when $P(a) = 0$.
+
+Dividing by a quadratic leaves a linear remainder. If $P(x) = (x-1)(x-2)Q(x) + (mx + n)$, then plugging in $x = 1$ and $x = 2$ gives two equations for $m$ and $n$.
+
+## Plugging in special values
+
+- $P(1)$ is the sum of the coefficients.
+- $P(-1)$ is the alternating sum.
+- $\frac{P(1) + P(-1)}{2}$ is the sum of the coefficients of the even powers.
+- $P(0)$ is the constant term.
+
+## Products over roots
+
+If $P(x) = (x - r_1)(x - r_2)\cdots(x - r_n)$, then for any number $c$,
+
+$$
+\prod (c - r_i) = P(c).
+$$
+
+This even works with complex $c$. Since $(r^2 + 1) = -(i - r)(i + r)$, for a monic cubic
+
+$$
+(r^2+1)(s^2+1)(t^2+1) = P(i)\,P(-i) = |P(i)|^2.
+$$
+
+## Functional equations
+
+The main tool is substituting cleverly chosen values or expressions.
+
+> **Example.** Find $f$ if $f(x) + 2f(1 - x) = x^2$ for all $x$.
+>
+> Replace $x$ by $1 - x$: $f(1-x) + 2f(x) = (1-x)^2$. Now we have two linear equations in $f(x)$ and $f(1-x)$. Doubling the second and subtracting the first gives $3f(x) = 2(1-x)^2 - x^2$.
+
+Other useful moves:
+
+- Plug in $x = 0$ or $x = 1$ to find specific values.
+- Swap $x$ and $y$ to get a second equation.
+- Guess a form, like $f(x) = ax + b$, and match coefficients. Then check that nothing else works.

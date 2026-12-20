@@ -1,0 +1,48 @@
+---
+title: Factoring and Symmetric Expressions
+topic: algebra
+order: 1
+level: Foundations
+summary: The handful of identities that turn messy expressions into one-line answers.
+---
+
+## Identities to know cold
+
+$$
+\begin{aligned}
+a^2 - b^2 &= (a-b)(a+b) \\
+(a \pm b)^2 &= a^2 \pm 2ab + b^2 \\
+a^3 \pm b^3 &= (a \pm b)(a^2 \mp ab + b^2) \\
+(a+b)^3 &= a^3 + b^3 + 3ab(a+b) \\
+a^2 + b^2 + c^2 &= (a+b+c)^2 - 2(ab+bc+ca)
+\end{aligned}
+$$
+
+## Symmetric expressions
+
+An expression is **symmetric** if swapping the variables doesn't change it, like $x^2 + y^2$ or $x^3y + xy^3$. Every symmetric expression in $x$ and $y$ can be written using only $s = x + y$ and $p = xy$.
+
+> **Example.** If $x + y = 5$ and $xy = 3$, find $x^2 + y^2$ and $x^3 + y^3$.
+>
+> $x^2 + y^2 = s^2 - 2p = 25 - 6 = 19$.
+>
+> $x^3 + y^3 = s^3 - 3ps = 125 - 45 = 80$.
+
+You never need to find $x$ and $y$ themselves, which here are messy irrational numbers.
+
+## Difference of squares for arithmetic
+
+$$
+99 \cdot 101 = (100-1)(100+1) = 9999, \qquad 2027^2 - 2025^2 = 2 \cdot 4052 = 8104.
+$$
+
+## Substitution
+
+When the same expression appears repeatedly, name it.
+
+> Solve $(x^2 + x)^2 - 8(x^2 + x) + 12 = 0$. Let $u = x^2 + x$. Then $u^2 - 8u + 12 = 0$, so $u = 2$ or $u = 6$. That gives $x \in \{1, -2, 2, -3\}$.
+
+## Common traps
+
+1. $(a+b)^2 \ne a^2 + b^2$. The cross term $2ab$ is where most mistakes come from.
+2. $\sqrt{a^2 + b^2} \ne a + b$.
