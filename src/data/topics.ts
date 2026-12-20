@@ -28,7 +28,7 @@ export const topics: Topic[] = [
     slug: 'geometry',
     name: 'Geometry',
     blurb: 'Similar triangles, circles, power of a point, coordinates, trigonometry and 3D.',
-    ready: false,
+    ready: true,
   },
 ];
 

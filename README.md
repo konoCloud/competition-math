@@ -16,7 +16,7 @@ npm run build     # checks every answer, then builds to dist/
 
 - **Lessons** are MDX files in `src/content/lessons/<topic>/`. Write math with `$...$` inline and `$$` on its own lines for display math.
 - **Problems** live in `src/data/problems/<topic>.yaml`. AMC problems have five `choices` and a letter `answer`. AIME problems have an integer `answer` from 0 to 999 and no choices.
-- **Every problem needs a checker** in `scripts/verify-answers.mjs` that computes the answer independently (usually by brute force). The build fails if any answer is wrong or unchecked.
+- **Every problem needs a checker** in `scripts/checks/<topic>.mjs` that computes the answer independently (usually by brute force). The build fails if any answer is wrong or unchecked.
 - **Topics** are listed in `src/data/topics.ts`. Set `ready: true` to publish one.
 
 ## Copyright

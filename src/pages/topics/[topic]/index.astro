@@ -44,6 +44,13 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
       <ProblemCard p={p} n={i + 1} />
     </div>
   ))}
+  <h2>Official contest problems</h2>
+  <p class="muted">Once you've finished the practice set, try real past contests. The AoPS Wiki hosts every official problem with community solutions.</p>
+  <ul class="official">
+    <li><a href="https://artofproblemsolving.com/wiki/index.php/AMC_10_Problems_and_Solutions" rel="noopener" target="_blank">AMC 10 problems and solutions</a></li>
+    <li><a href="https://artofproblemsolving.com/wiki/index.php/AMC_12_Problems_and_Solutions" rel="noopener" target="_blank">AMC 12 problems and solutions</a></li>
+    <li><a href="https://artofproblemsolving.com/wiki/index.php/AIME_Problems_and_Solutions" rel="noopener" target="_blank">AIME problems and solutions</a></li>
+  </ul>
 </Base>
 <style>
   .lessons { padding-left: 1.2rem; }

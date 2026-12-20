@@ -1,0 +1,42 @@
+---
+title: Circles
+topic: geometry
+order: 3
+level: AMC 10
+summary: Inscribed angles, tangent lines and the power of a point.
+---
+
+## Inscribed angles
+
+An angle with its vertex on the circle is **half** the arc it cuts off:
+
+$$
+\angle ACB = \tfrac{1}{2} \overset{\frown}{AB}.
+$$
+
+So all inscribed angles on the same arc are equal, and an angle inscribed in a semicircle is $90^\circ$.
+
+**Cyclic quadrilaterals.** A quadrilateral can be inscribed in a circle exactly when its opposite angles add to $180^\circ$.
+
+## Tangent lines
+
+- A tangent line is perpendicular to the radius at the point where it touches.
+- The two tangent segments from an outside point to a circle are equal.
+
+**Common external tangent.** Two circles with radii $r$ and $R$ that touch each other from the outside have a common tangent segment of length $2\sqrt{rR}$. To see it, draw both radii to the tangent line and drop a perpendicular from the smaller center, which makes a right triangle with hypotenuse $r + R$ and one leg $R - r$.
+
+## Power of a point
+
+For any point $P$ and any line through $P$ that meets the circle at $A$ and $B$, the product $PA \cdot PB$ is the same. That gives three versions:
+
+- **Two chords crossing inside:** $PA \cdot PB = PC \cdot PD$.
+- **Two lines from outside:** $PA \cdot PB = PC \cdot PD$, where $A, C$ are the near points and $B, D$ the far points.
+- **Tangent and secant:** $PT^2 = PA \cdot PB$.
+
+> **Example.** From a point $10$ units from the center of a circle of radius $6$, the tangent length is $\sqrt{10^2 - 6^2} = 8$.
+
+## Circles and triangles
+
+- The **circumradius** satisfies $\dfrac{a}{\sin A} = 2R$ and $R = \dfrac{abc}{4K}$, where $K$ is the area.
+- The **inradius** is $r = \dfrac{K}{s}$.
+- In a right triangle, the circumcenter is the midpoint of the hypotenuse, so $R = \frac{c}{2}$.

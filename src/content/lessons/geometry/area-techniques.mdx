@@ -1,0 +1,38 @@
+---
+title: Area Techniques
+topic: geometry
+order: 2
+level: AMC 10
+summary: Several ways to compute an area, and how to use area to find lengths.
+---
+
+## Formulas for a triangle's area
+
+$$
+\begin{aligned}
+[ABC] &= \tfrac{1}{2} \cdot \text{base} \cdot \text{height} \\
+&= \tfrac{1}{2}ab\sin C \\
+&= \sqrt{s(s-a)(s-b)(s-c)} \quad \text{(Heron's formula, } s = \tfrac{a+b+c}{2}\text{)} \\
+&= rs \quad \text{(}r\text{ is the inradius)} \\
+&= \frac{abc}{4R} \quad \text{(}R\text{ is the circumradius)}
+\end{aligned}
+$$
+
+> **The 13-14-15 triangle** comes up often. Here $s = 21$, so the area is $\sqrt{21 \cdot 8 \cdot 7 \cdot 6} = 84$. The height to the side of length $14$ is $12$, and it splits that side into $5$ and $9$.
+
+## Area to find lengths
+
+Computing the same area two ways often gives a length for free.
+
+- The inradius is $r = \frac{\text{Area}}{s}$.
+- The altitude to side $a$ is $\frac{2 \cdot \text{Area}}{a}$.
+
+## Area ratios
+
+- Triangles with the **same height** have areas in the ratio of their bases. If $D$ is on $BC$, then $\dfrac{[ABD]}{[ADC]} = \dfrac{BD}{DC}$.
+- Similar figures with length ratio $k$ have area ratio $k^2$.
+- Triangles that share an angle: $\dfrac{[ADE]}{[ABC]} = \dfrac{AD \cdot AE}{AB \cdot AC}$.
+
+## Subtract what you don't want
+
+For an odd shape, find the area of a simple shape around it and subtract the extra pieces. For a triangle drawn on a grid, enclose it in a rectangle and subtract the right triangles at the corners.

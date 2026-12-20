@@ -1,0 +1,48 @@
+---
+title: Triangle Basics
+topic: geometry
+order: 1
+level: Foundations
+summary: Pythagorean triples, similar triangles and the angle bisector theorem.
+---
+
+## The Pythagorean theorem
+
+In a right triangle with legs $a, b$ and hypotenuse $c$, $a^2 + b^2 = c^2$. Knowing the common **Pythagorean triples** saves time:
+
+$$
+(3, 4, 5), \quad (5, 12, 13), \quad (8, 15, 17), \quad (7, 24, 25), \quad (20, 21, 29), \quad (9, 40, 41)
+$$
+
+and their multiples, like $(6, 8, 10)$.
+
+## Special right triangles
+
+- **45-45-90:** sides $1 : 1 : \sqrt{2}$.
+- **30-60-90:** sides $1 : \sqrt{3} : 2$, with the shortest side opposite $30^\circ$.
+
+An equilateral triangle with side $s$ has height $\frac{\sqrt{3}}{2}s$ and area $\frac{\sqrt{3}}{4}s^2$.
+
+## Similar triangles
+
+Two triangles are **similar** when their angles match. Then all corresponding lengths have the same ratio $k$, and areas have ratio $k^2$.
+
+The most common source of similar triangles is a line parallel to one side:
+
+> If $DE \parallel BC$ with $D$ on $AB$ and $E$ on $AC$, then $\triangle ADE \sim \triangle ABC$ and $\dfrac{AD}{AB} = \dfrac{AE}{AC} = \dfrac{DE}{BC}$.
+
+**Altitude to the hypotenuse.** In a right triangle, the altitude to the hypotenuse splits it into two triangles similar to the original. If the altitude has length $h$ and cuts the hypotenuse into pieces $p$ and $q$, then $h^2 = pq$. Also, $h = \frac{ab}{c}$.
+
+## The angle bisector theorem
+
+If $AD$ bisects angle $A$ in triangle $ABC$, with $D$ on $BC$, then
+
+$$
+\frac{BD}{DC} = \frac{AB}{AC}.
+$$
+
+The bisector's length satisfies $AD^2 = AB \cdot AC - BD \cdot DC$.
+
+## Triangle inequality
+
+Any side of a triangle is shorter than the sum of the other two. Sides $a \le b \le c$ form a triangle exactly when $a + b > c$.

@@ -1,0 +1,48 @@
+---
+title: Trigonometry
+topic: geometry
+order: 5
+level: AMC 12
+summary: The law of sines and the law of cosines, plus the identities that show up most often.
+---
+
+## The law of cosines
+
+$$
+c^2 = a^2 + b^2 - 2ab\cos C.
+$$
+
+It works for any triangle, and it becomes the Pythagorean theorem when $C = 90^\circ$. Use it when you know two sides and the angle between them, or all three sides.
+
+> **Example.** A triangle has sides $5$, $7$, $8$. The angle opposite $7$ satisfies $49 = 25 + 64 - 80\cos\theta$, so $\cos\theta = \frac{1}{2}$ and $\theta = 60^\circ$.
+
+## The law of sines
+
+$$
+\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R,
+$$
+
+where $R$ is the circumradius. Use it when you know two angles and a side.
+
+## Values to know
+
+| $\theta$ | $0^\circ$ | $30^\circ$ | $45^\circ$ | $60^\circ$ | $90^\circ$ |
+| --- | --- | --- | --- | --- | --- |
+| $\sin\theta$ | $0$ | $\frac{1}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$ |
+| $\cos\theta$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ | $0$ |
+
+## Identities
+
+$$
+\begin{aligned}
+\sin^2\theta + \cos^2\theta &= 1 \\
+\sin 2\theta &= 2\sin\theta\cos\theta \\
+\cos 2\theta &= \cos^2\theta - \sin^2\theta = 1 - 2\sin^2\theta \\
+\sin(\alpha \pm \beta) &= \sin\alpha\cos\beta \pm \cos\alpha\sin\beta \\
+\cos(\alpha \pm \beta) &= \cos\alpha\cos\beta \mp \sin\alpha\sin\beta
+\end{aligned}
+$$
+
+## Area with trig
+
+$[ABC] = \frac{1}{2}ab\sin C$. In the $5$-$7$-$8$ triangle above, the $60^\circ$ angle sits between the sides $5$ and $8$, so the area is $\frac{1}{2} \cdot 5 \cdot 8 \cdot \frac{\sqrt{3}}{2} = 10\sqrt{3}$.

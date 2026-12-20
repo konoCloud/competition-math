@@ -1,0 +1,183 @@
+# Every answer here is checked by scripts/checks/geometry.mjs (npm run verify).
+- id: ge-001
+  topic: geometry
+  lesson: triangle-basics
+  title: Missing leg
+  level: AMC 10
+  difficulty: 1
+  statement: A right triangle has a hypotenuse of length $25$ and one leg of length $7$. What is its area?
+  choices: ['$75$', '$84$', '$87.5$', '$96$', '$168$']
+  answer: B
+  hints:
+    - Find the other leg with the Pythagorean theorem. It's part of a common triple.
+  solution: |
+    The other leg is $\sqrt{25^2 - 7^2} = \sqrt{576} = 24$, the $7$-$24$-$25$ triple. The area is $\frac{1}{2} \cdot 7 \cdot 24 = \boxed{84}$.
+
+- id: ge-002
+  topic: geometry
+  lesson: area-techniques
+  title: Inradius of 13-14-15
+  level: AMC 10
+  difficulty: 2
+  statement: A triangle has side lengths $13$, $14$ and $15$. What is the radius of its inscribed circle?
+  choices: ['$3$', '$\frac{7}{2}$', '$4$', '$\frac{9}{2}$', '$5$']
+  answer: C
+  hints:
+    - The area equals the inradius times the semiperimeter.
+  solution: |
+    The semiperimeter is $s = 21$, and Heron's formula gives area $\sqrt{21 \cdot 8 \cdot 7 \cdot 6} = 84$. Since area $= rs$, the inradius is $r = \frac{84}{21} = \boxed{4}$.
+
+- id: ge-003
+  topic: geometry
+  lesson: circles
+  title: Crossing chords
+  level: AMC 10
+  difficulty: 2
+  statement: Chords $\overline{AB}$ and $\overline{CD}$ of a circle meet at a point $P$ inside the circle. If $AP = 4$, $PB = 9$ and $CP = 3$, what is $CD$?
+  choices: ['$12$', '$13$', '$14$', '$15$', '$16$']
+  answer: D
+  hints:
+    - Power of a point says $AP \cdot PB = CP \cdot PD$.
+  solution: |
+    By power of a point, $AP \cdot PB = CP \cdot PD$, so $36 = 3 \cdot PD$ and $PD = 12$. Then $CD = CP + PD = \boxed{15}$.
+
+- id: ge-004
+  topic: geometry
+  lesson: triangle-basics
+  title: Parallel cut
+  level: AMC 10
+  difficulty: 2
+  statement: In triangle $ABC$, points $D$ and $E$ lie on sides $\overline{AB}$ and $\overline{AC}$ with $\overline{DE} \parallel \overline{BC}$. If $AD = 4$, $DB = 6$ and the area of triangle $ADE$ is $8$, what is the area of quadrilateral $DBCE$?
+  choices: ['$12$', '$20$', '$32$', '$42$', '$50$']
+  answer: D
+  hints:
+    - Triangles $ADE$ and $ABC$ are similar. What's the ratio of their sides?
+  solution: |
+    $\triangle ADE \sim \triangle ABC$ with ratio $\frac{AD}{AB} = \frac{4}{10} = \frac{2}{5}$, so the ratio of areas is $\frac{4}{25}$. That makes $[ABC] = 8 \cdot \frac{25}{4} = 50$, and $[DBCE] = 50 - 8 = \boxed{42}$.
+
+- id: ge-005
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Shoelace triangle
+  level: AMC 12
+  difficulty: 1
+  statement: What is the area of the triangle with vertices $(1, 2)$, $(7, 5)$ and $(4, 11)$?
+  choices: ['$18$', '$\frac{39}{2}$', '$21$', '$\frac{45}{2}$', '$27$']
+  answer: D
+  hints:
+    - Use the shoelace formula.
+  solution: |
+    By the shoelace formula,
+    $$
+    \tfrac{1}{2}\left| (1 \cdot 5 - 7 \cdot 2) + (7 \cdot 11 - 4 \cdot 5) + (4 \cdot 2 - 1 \cdot 11) \right| = \tfrac{1}{2}|-9 + 57 - 3| = \boxed{\tfrac{45}{2}}.
+    $$
+
+- id: ge-006
+  topic: geometry
+  lesson: trigonometry
+  title: The 5-7-8 triangle
+  level: AMC 12
+  difficulty: 2
+  statement: What is the area of a triangle with side lengths $5$, $7$ and $8$?
+  choices: ['$10\sqrt{2}$', '$10\sqrt{3}$', '$12\sqrt{2}$', '$20$', '$8\sqrt{6}$']
+  answer: B
+  hints:
+    - Use the law of cosines to find the angle opposite the side of length $7$.
+  solution: |
+    Let $\theta$ be the angle opposite the side of length $7$. The law of cosines gives $49 = 25 + 64 - 80\cos\theta$, so $\cos\theta = \frac{1}{2}$ and $\theta = 60^\circ$.
+    The area is $\frac{1}{2} \cdot 5 \cdot 8 \cdot \sin 60^\circ = 20 \cdot \frac{\sqrt{3}}{2} = \boxed{10\sqrt{3}}$.
+
+- id: ge-007
+  topic: geometry
+  lesson: circles
+  title: Shared tangent
+  level: AMC 12
+  difficulty: 2
+  statement: Circles of radius $4$ and $9$ are externally tangent. A line is tangent to both circles at points $P$ and $Q$, and does not pass between them. What is $PQ$?
+  choices: ['$10$', '$11$', '$12$', '$13$', '$6\sqrt{5}$']
+  answer: C
+  hints:
+    - The radii to $P$ and $Q$ are both perpendicular to the tangent line. Drop a perpendicular from the smaller center to the larger radius.
+  solution: |
+    The centers are $4 + 9 = 13$ apart. The radii to $P$ and $Q$ are parallel (both perpendicular to $PQ$), so dropping a perpendicular from the small center to the big radius forms a right triangle with hypotenuse $13$ and one leg $9 - 4 = 5$. The other leg equals $PQ$:
+    $$
+    PQ = \sqrt{13^2 - 5^2} = \boxed{12}.
+    $$
+
+- id: ge-008
+  topic: geometry
+  lesson: triangle-basics
+  title: Bisector length
+  level: AIME
+  difficulty: 3
+  statement: In triangle $ABC$, $AB = 13$, $BC = 14$ and $CA = 15$. The bisector of angle $A$ meets $\overline{BC}$ at $D$. Find $4 \cdot AD^2$.
+  answer: 585
+  hints:
+    - The angle bisector theorem gives $BD$ and $DC$.
+    - Then use $AD^2 = AB \cdot AC - BD \cdot DC$, or Stewart's theorem.
+  solution: |
+    By the angle bisector theorem, $\frac{BD}{DC} = \frac{13}{15}$, so $BD = 14 \cdot \frac{13}{28} = \frac{13}{2}$ and $DC = \frac{15}{2}$.
+    The bisector length formula gives
+    $$
+    AD^2 = AB \cdot AC - BD \cdot DC = 195 - \frac{195}{4} = \frac{585}{4}.
+    $$
+    So $4 \cdot AD^2 = \boxed{585}$.
+
+- id: ge-009
+  topic: geometry
+  lesson: three-d-geometry
+  title: Box from its faces
+  level: AIME
+  difficulty: 2
+  statement: A rectangular box has face diagonals of lengths $\sqrt{41}$, $\sqrt{52}$ and $\sqrt{61}$. Find the volume of the box.
+  answer: 120
+  hints:
+    - Call the edges $a, b, c$ and write one equation per face. Add all three.
+  solution: |
+    With edges $a, b, c$: $a^2 + b^2 = 41$, $a^2 + c^2 = 52$, $b^2 + c^2 = 61$. Adding, $a^2 + b^2 + c^2 = 77$. Subtracting each equation in turn gives $c^2 = 36$, $b^2 = 25$, $a^2 = 16$.
+    So the box is $4 \times 5 \times 6$ and its volume is $\boxed{120}$.
+
+- id: ge-010
+  topic: geometry
+  lesson: circles
+  title: Circumradius of 13-14-15
+  level: AIME
+  difficulty: 3
+  statement: The circumradius of a triangle with side lengths $13$, $14$ and $15$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 73
+  hints:
+    - Use $R = \frac{abc}{4K}$, where $K$ is the area.
+  solution: |
+    The area is $K = 84$ (from Heron's formula). So
+    $$
+    R = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = \frac{65}{8}.
+    $$
+    Then $m + n = 65 + 8 = \boxed{73}$.
+
+- id: ge-011
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Points inside a triangle
+  level: AIME
+  difficulty: 3
+  statement: How many points with integer coordinates lie strictly inside the triangle with vertices $(0, 0)$, $(20, 0)$ and $(0, 15)$?
+  answer: 131
+  hints:
+    - Use Pick's theorem. You need the area and the number of lattice points on the boundary.
+  solution: |
+    The area is $\frac{1}{2} \cdot 20 \cdot 15 = 150$. On the boundary, the two legs contribute $20$ and $15$ segments' worth of points, and the hypotenuse from $(20, 0)$ to $(0, 15)$ has $\gcd(20, 15) = 5$ steps. So $B = 20 + 15 + 5 = 40$.
+    By Pick's theorem, $150 = I + \frac{40}{2} - 1$, so $I = \boxed{131}$.
+
+- id: ge-012
+  topic: geometry
+  lesson: three-d-geometry
+  title: Square pyramid
+  level: AMC 12
+  difficulty: 3
+  statement: A pyramid has a square base with side length $6$, and each of its four slanted edges has length $5$. What is its volume?
+  choices: ['$12\sqrt{6}$', '$12\sqrt{7}$', '$36$', '$24\sqrt{2}$', '$36\sqrt{2}$']
+  answer: B
+  hints:
+    - The top vertex is directly above the center of the base. How far is the center from a corner?
+  solution: |
+    The center of the base is half a diagonal, $3\sqrt{2}$, from each corner. So the height is $h = \sqrt{5^2 - (3\sqrt{2})^2} = \sqrt{7}$, and the volume is $\frac{1}{3} \cdot 36 \cdot \sqrt{7} = \boxed{12\sqrt{7}}$.
