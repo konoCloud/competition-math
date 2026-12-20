@@ -24,11 +24,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Optional repository variables (Settings > Secrets and variables > Actions > Variables):
+      #   CUSTOM_DOMAIN    e.g. www.example.org. When set, the site is built for that domain.
+      #   GOATCOUNTER_CODE the code from your GoatCounter account, to turn on page counts.
       - name: Verify answers and build
         run: npm run build
         env:
-          SITE: https://${{ github.repository_owner }}.github.io
-          BASE: /${{ github.event.repository.name }}/
+          SITE: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || format('https://{0}.github.io', github.repository_owner) }}
+          BASE: ${{ vars.CUSTOM_DOMAIN && '/' || format('/{0}/', github.event.repository.name) }}
+          PUBLIC_GOATCOUNTER: ${{ vars.GOATCOUNTER_CODE }}
+      - name: Point GitHub Pages at the custom domain
+        if: ${{ vars.CUSTOM_DOMAIN != '' }}
+        run: echo "${{ vars.CUSTOM_DOMAIN }}" > dist/CNAME
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

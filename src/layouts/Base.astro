@@ -4,9 +4,17 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Timer from '../components/Timer.astro';
 
-interface Props { title: string; description?: string }
-const { title, description = 'Free lessons, practice problems and full solutions for AMC 10, AMC 12 and AIME.' } = Astro.props;
-const fullTitle = title === 'Home' ? 'Competition Math' : `${title} | Competition Math`;
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description = 'Free lessons, practice problems and full solutions for AMC 10, AMC 12 and AIME.', noindex = false } = Astro.props;
+const fullTitle = title === 'Home' ? 'Competition Math: free AMC 10, AMC 12 and AIME practice' : `${title} | Competition Math`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(u('/og.png'), Astro.site).href;
+// Privacy-friendly page counts (no cookies). Turned on by setting the GOATCOUNTER_CODE repository variable.
+const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
+const jsonLd = title === 'Home' ? JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Competition Math', url: canonical,
+  description, inLanguage: 'en', isAccessibleForFree: true,
+}) : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +24,21 @@ const fullTitle = title === 'Home' ? 'Competition Math' : `${title} | Competitio
     <meta name="description" content={description} />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <title>{fullTitle}</title>
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#faf7f0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Competition Math" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Competition Math: free lessons and practice for AMC 10, AMC 12 and AIME" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    {goatcounter && <script is:inline async data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body>
     <header class="site-header">

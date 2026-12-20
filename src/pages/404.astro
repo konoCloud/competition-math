@@ -1,0 +1,10 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" noindex>
+  <h1>That page doesn't exist</h1>
+  <p class="muted">The link may be old, or the address may have a typo.</p>
+  <p class="actions"><a class="btn primary" href={u('/')}>Home</a> <a class="btn" href={u('/topics/')}>All topics</a> <a class="btn" href={u('/mock/')}>Mock contests</a></p>
+</Base>
+<style>.actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }</style>

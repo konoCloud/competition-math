@@ -6,7 +6,7 @@ import { topics } from '../data/topics';
 const problems = allProblems().map((p) => ({ id: p.id, title: p.title, level: p.level, topic: p.topic }));
 const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
 ---
-<Base title="My progress">
+<Base title="My progress" noindex>
   <h1>My progress</h1>
   <p class="muted">Your progress is saved in this browser only. Clearing site data or switching devices starts fresh. Missed something? The <a href={u("/review/")}>review page</a> collects every problem worth another look.</p>
   <div class="stats">

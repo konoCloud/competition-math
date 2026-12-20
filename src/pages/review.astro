@@ -6,7 +6,7 @@ import { topics } from '../data/topics';
 const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
 const index = Object.fromEntries(allProblems().map((p) => [p.id, { t: p.title, l: p.level, c: names[p.topic] }]));
 ---
-<Base title="Review" description="Go back over the problems you missed, the ones you needed the solution for, and the ones you solved a while ago.">
+<Base title="Review" noindex description="Go back over the problems you missed, the ones you needed the solution for, and the ones you solved a while ago.">
   <h1>Review</h1>
   <p class="lead muted">Strong contest scores come from going back to what you got wrong. This page collects, from your progress in this browser:</p>
   <ul class="muted">
