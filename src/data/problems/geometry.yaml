@@ -704,3 +704,265 @@
       Find masses for $A$, $B$, $C$, then read off $CP : PF = m_F : m_C$.
   solution: |
     $AF : FB = 1 : 3$ gives $m_A : m_B = 3 : 1$, so take $m_A = 3$, $m_B = 1$. The midpoint $E$ gives $m_C = m_A = 3$. Then $m_F = m_A + m_B = 4$, so $\frac{CP}{PF} = \frac{m_F}{m_C} = \frac{4}{3}$ and $m + n = \boxed{7}$.
+
+- id: ge-048
+  topic: geometry
+  lesson: triangle-basics
+  title: Altitude to the hypotenuse
+  level: AMC 10
+  difficulty: 1
+  statement: A right triangle has legs $20$ and $21$. What is the length of the altitude to its hypotenuse?
+  choices: ['$13$', '$14$', '$\frac{420}{29}$', '$\frac{29}{2}$', '$15$']
+  answer: C
+  hints:
+    - Find the hypotenuse, then compute the area in two ways.
+  solution: |
+    The hypotenuse is $\sqrt{20^2 + 21^2} = \sqrt{841} = 29$. The area is $\tfrac12 \cdot 20 \cdot 21 = 210$.
+    Using the hypotenuse as the base, $\tfrac12 \cdot 29 \cdot h = 210$, so $h = \boxed{\dfrac{420}{29}}$.
+
+- id: ge-049
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Triangle from coordinates
+  level: AMC 10
+  difficulty: 2
+  statement: What is the area of the triangle with vertices $(0, 0)$, $(8, 2)$ and $(3, 7)$?
+  choices: ['$22$', '$24$', '$25$', '$26$', '$28$']
+  answer: C
+  hints:
+    - With one vertex at the origin, the area is $\tfrac12 |x_1 y_2 - x_2 y_1|$.
+  solution: |
+    With one vertex at the origin and the others at $(8, 2)$ and $(3, 7)$, the shoelace formula gives
+    $$
+    \tfrac12 |8 \cdot 7 - 3 \cdot 2| = \tfrac12 \cdot 50 = \boxed{25}.
+    $$
+
+- id: ge-050
+  topic: geometry
+  lesson: circles
+  title: How far is the chord
+  level: AMC 10
+  difficulty: 2
+  statement: A chord of length $16$ is drawn in a circle of radius $10$. How far is the chord from the center of the circle?
+  choices: ['$4$', '$5$', '$6$', '$8$', '$2\sqrt{11}$']
+  answer: C
+  hints:
+    - The perpendicular from the center to a chord bisects the chord.
+  solution: |
+    The perpendicular from the center bisects the chord, forming a right triangle with hypotenuse $10$ (a radius) and one leg $8$ (half the chord).
+    The other leg, the distance we want, is $\sqrt{100 - 64} = \boxed{6}$.
+
+- id: ge-051
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Point to line
+  level: AMC 10
+  difficulty: 2
+  statement: What is the distance from the point $(3, 4)$ to the line $3x + 4y = 50$?
+  choices: ['$3$', '$4$', '$5$', '$6$', '$7$']
+  answer: C
+  hints:
+    - The distance from $(x_0, y_0)$ to $ax + by = c$ is $\dfrac{|ax_0 + by_0 - c|}{\sqrt{a^2 + b^2}}$.
+  solution: |
+    By the point-to-line formula, the distance is
+    $$
+    \frac{|3 \cdot 3 + 4 \cdot 4 - 50|}{\sqrt{3^2 + 4^2}} = \frac{25}{5} = \boxed{5}.
+    $$
+
+- id: ge-052
+  topic: geometry
+  lesson: three-d-geometry
+  title: Diagonal of a cube
+  level: AMC 10
+  difficulty: 2
+  statement: A cube has surface area $150$. How long is a segment joining two opposite corners of the cube (through its interior)?
+  choices: ['$5\sqrt{2}$', '$5\sqrt{3}$', '$10$', '$6\sqrt{3}$', '$15$']
+  answer: B
+  hints:
+    - Find the edge length from the surface area first.
+  solution: |
+    Six faces of area $s^2$ give $6s^2 = 150$, so $s = 5$.
+    The space diagonal is $\sqrt{s^2 + s^2 + s^2} = s\sqrt{3} = \boxed{5\sqrt{3}}$.
+
+- id: ge-053
+  topic: geometry
+  lesson: trigonometry
+  title: A triangle with a 120 degree angle
+  level: AMC 12
+  difficulty: 3
+  statement: What is the area of a triangle with side lengths $7$, $8$ and $13$?
+  choices: ['$12\sqrt{3}$', '$14\sqrt{3}$', '$28$', '$16\sqrt{3}$', '$28\sqrt{3}$']
+  answer: B
+  hints:
+    - Use the law of cosines to find the angle opposite the side of length $13$.
+  solution: |
+    Let $\theta$ be the angle between the sides $7$ and $8$. By the law of cosines,
+    $$
+    \cos\theta = \frac{49 + 64 - 169}{2 \cdot 7 \cdot 8} = -\frac{1}{2},
+    $$
+    so $\theta = 120^\circ$. The area is $\tfrac12 \cdot 7 \cdot 8 \cdot \sin 120^\circ = 28 \cdot \tfrac{\sqrt{3}}{2} = \boxed{14\sqrt{3}}$.
+
+- id: ge-054
+  topic: geometry
+  lesson: circles
+  title: External tangent
+  level: AMC 12
+  difficulty: 3
+  statement: Two circles have radii $5$ and $3$, and their centers are $10$ apart. A line is tangent to both circles, and both circles are on the same side of it. How far apart are the two points of tangency?
+  choices: ['$6$', '$4\sqrt{6}$', '$8$', '$2\sqrt{26}$', '$10$']
+  answer: B
+  hints:
+    - Both radii to the tangent points are perpendicular to the tangent line, so they are parallel.
+    - Slide the tangent segment over to pass through the smaller circle's center. What right triangle appears?
+  solution: |
+    The radii to the tangent points are both perpendicular to the tangent line. Draw a line through the smaller center parallel to the tangent line. It forms a right triangle with hypotenuse $10$ (the segment between centers) and one leg $5 - 3 = 2$.
+    The other leg equals the tangent length, $\sqrt{100 - 4} = \sqrt{96} = \boxed{4\sqrt{6}}$.
+
+- id: ge-055
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Orthocenter of the 13-14-15 triangle
+  level: AMC 12
+  difficulty: 3
+  statement: Triangle $ABC$ has $A = (0, 0)$, $B = (14, 0)$ and $C = (5, 12)$. Let $H$ be the point where the three altitudes meet. What is $CH$?
+  choices: ['$7$', '$\frac{15}{2}$', '$\frac{33}{4}$', '$\frac{17}{2}$', '$9$']
+  answer: C
+  hints:
+    - The altitude from $C$ is the vertical line $x = 5$.
+    - The altitude from $A$ is perpendicular to $BC$, which has slope $-\tfrac{4}{3}$.
+  solution: |
+    The altitude from $C$ is the line $x = 5$. Side $BC$ has slope $\dfrac{12}{5 - 14} = -\dfrac{4}{3}$, so the altitude from $A$ is $y = \tfrac34 x$.
+    They meet at $H = \left(5, \tfrac{15}{4}\right)$, so $CH = 12 - \tfrac{15}{4} = \boxed{\dfrac{33}{4}}$.
+
+- id: ge-056
+  topic: geometry
+  lesson: area-techniques
+  title: A small inner triangle
+  level: AMC 12
+  difficulty: 3
+  statement: >-
+    Triangle $ABC$ has area $120$. Point $D$ lies on $BC$ with $BD : DC = 1 : 2$, point $F$ lies on $AC$ with $AF : FC = 1 : 3$, and $E$ is the midpoint of $AD$. What is the area of triangle $DEF$?
+  choices: ['$8$', '$10$', '$12$', '$15$', '$20$']
+  answer: B
+  hints:
+    - Triangles that share a vertex and have bases on the same line have areas in the ratio of their bases.
+    - Find $[ADC]$, then $[ADF]$, then $[DEF]$.
+  solution: |
+    Triangles $ABD$ and $ADC$ share the height from $A$, so $[ADC] = \tfrac23 \cdot 120 = 80$.
+    Triangles $ADF$ and $ADC$ share the height from $D$, so $[ADF] = \tfrac{AF}{AC}[ADC] = \tfrac14 \cdot 80 = 20$.
+    Since $E$ is the midpoint of $AD$, triangle $DEF$ is half of triangle $ADF$. So $[DEF] = \boxed{10}$.
+
+- id: ge-057
+  topic: geometry
+  lesson: three-d-geometry
+  title: Volume of a regular tetrahedron
+  level: AMC 12
+  difficulty: 4
+  statement: What is the volume of a regular tetrahedron whose edges all have length $6$?
+  choices: ['$12\sqrt{2}$', '$18\sqrt{2}$', '$24\sqrt{2}$', '$27\sqrt{2}$', '$36$']
+  answer: B
+  hints:
+    - The base is an equilateral triangle with area $9\sqrt{3}$. The top vertex sits above the center of the base.
+    - The center of the base is $\tfrac{6}{\sqrt3} = 2\sqrt{3}$ from each base vertex.
+  solution: |
+    The base has area $\tfrac{\sqrt3}{4} \cdot 36 = 9\sqrt3$. The apex is above the centroid of the base, which is $2\sqrt3$ from each base vertex, so the height is $\sqrt{36 - 12} = 2\sqrt6$.
+    The volume is $\tfrac13 \cdot 9\sqrt3 \cdot 2\sqrt6 = 6\sqrt{18} = \boxed{18\sqrt2}$.
+
+- id: ge-058
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Mass points on two cevians
+  level: AMC 12
+  difficulty: 4
+  statement: >-
+    In triangle $ABC$, point $D$ lies on $BC$ with $BD : DC = 3 : 2$, and point $E$ lies on $AC$ with $AE : EC = 1 : 2$. Segments $AD$ and $BE$ meet at $P$. What is $\dfrac{AP}{PD}$?
+  choices: ['$\frac{2}{3}$', '$\frac{3}{4}$', '$\frac{5}{6}$', '$\frac{6}{5}$', '$\frac{3}{2}$']
+  answer: C
+  hints:
+    - Assign masses to $B$ and $C$ so that $D$ balances them, then pick a mass for $A$ so that $E$ balances $A$ and $C$.
+  solution: |
+    For $D$ to balance $B$ and $C$ with $BD : DC = 3 : 2$, give $B$ mass $2$ and $C$ mass $3$. For $E$ to balance $A$ and $C$ with $AE : EC = 1 : 2$, $A$ needs mass $2 \cdot 3 = 6$.
+    Then $D$ has mass $2 + 3 = 5$, and on segment $AD$ the balance point $P$ satisfies $\dfrac{AP}{PD} = \dfrac{5}{6}$. The answer is $\boxed{\dfrac{5}{6}}$.
+
+- id: ge-059
+  topic: geometry
+  lesson: circles
+  title: Incenter to circumcenter
+  level: AMC 12
+  difficulty: 4
+  statement: Triangle $ABC$ has side lengths $13$, $14$ and $15$. What is the distance between the center of its inscribed circle and the center of its circumscribed circle?
+  choices: ['$\tfrac{1}{8}\sqrt{65}$', '$1$', '$\tfrac{1}{2}\sqrt{5}$', '$\frac{9}{8}$', '$\tfrac{1}{4}\sqrt{17}$']
+  answer: A
+  hints:
+    - Find the inradius $r$ and circumradius $R$. The area is $84$.
+    - Euler's formula says $OI^2 = R(R - 2r)$.
+  solution: |
+    The area is $84$ and the semiperimeter is $21$, so $r = \tfrac{84}{21} = 4$ and $R = \dfrac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \dfrac{65}{8}$.
+    By Euler's formula,
+    $$
+    OI^2 = R(R - 2r) = \frac{65}{8} \cdot \frac{1}{8} = \frac{65}{64},
+    $$
+    so $OI = \boxed{\dfrac{\sqrt{65}}{8}}$.
+
+- id: ge-060
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Lattice points inside
+  level: AIME
+  difficulty: 2
+  statement: How many points with integer coordinates lie strictly inside the triangle with vertices $(0, 0)$, $(30, 0)$ and $(0, 40)$?
+  answer: 561
+  hints:
+    - Pick's theorem says $A = I + \tfrac{B}{2} - 1$, where $I$ counts interior lattice points and $B$ counts boundary lattice points.
+    - The hypotenuse from $(30, 0)$ to $(0, 40)$ passes through $\gcd(30, 40) - 1$ lattice points between its ends.
+  solution: |
+    The area is $\tfrac12 \cdot 30 \cdot 40 = 600$. On the boundary, the legs contribute $30$ and $40$ lattice steps and the hypotenuse $\gcd(30, 40) = 10$ steps, so $B = 30 + 40 + 10 = 80$.
+    By Pick's theorem, $I = A - \tfrac{B}{2} + 1 = 600 - 40 + 1 = \boxed{561}$.
+
+- id: ge-061
+  topic: geometry
+  lesson: trigonometry
+  title: Length of an angle bisector
+  level: AIME
+  difficulty: 3
+  statement: In triangle $ABC$, $AB = 12$, $AC = 18$ and $BC = 20$. The bisector of angle $A$ meets $BC$ at $D$. Find $AD^2$.
+  answer: 120
+  hints:
+    - >-
+      The angle bisector theorem gives $BD : DC = 12 : 18$, so $BD = 8$ and $DC = 12$.
+    - Then apply Stewart's theorem, or use the law of cosines twice.
+  solution: |
+    By the angle bisector theorem, $BD = 8$ and $DC = 12$. Stewart's theorem says $b^2 m + c^2 n = a(d^2 + mn)$, where $m = BD$ and $n = DC$:
+    $$
+    18^2 \cdot 8 + 12^2 \cdot 12 = 20\,(AD^2 + 96).
+    $$
+    The left side is $2592 + 1728 = 4320$, so $AD^2 + 96 = 216$ and $AD^2 = \boxed{120}$.
+
+- id: ge-062
+  topic: geometry
+  lesson: three-d-geometry
+  title: A square pyramid
+  level: AIME
+  difficulty: 3
+  statement: A pyramid has a square base with side length $12$, and its four slanted edges each have length $11$. Find the volume of the pyramid.
+  answer: 336
+  hints:
+    - The apex is directly above the center of the square. How far is the center from a corner?
+  solution: |
+    The center of the base is half a diagonal, $6\sqrt2$, from each corner. So the height is $\sqrt{11^2 - 72} = \sqrt{49} = 7$.
+    The volume is $\tfrac13 \cdot 144 \cdot 7 = \boxed{336}$.
+
+- id: ge-063
+  topic: geometry
+  lesson: circles
+  title: Ptolemy on a cyclic quadrilateral
+  level: AIME
+  difficulty: 3
+  statement: Quadrilateral $ABCD$ is inscribed in a circle, with $AB = 25$, $BC = 39$, $CD = 52$ and $DA = 60$. Find $AC$.
+  answer: 56
+  hints:
+    - Check $25^2 + 60^2$ and $39^2 + 52^2$. What does that say about $BD$?
+    - Ptolemy's theorem says $AC \cdot BD = AB \cdot CD + BC \cdot DA$.
+  solution: |
+    Since $25^2 + 60^2 = 65^2$ and $39^2 + 52^2 = 65^2$, triangles $ABD$ and $CBD$ both have a right angle (at $A$ and at $C$), and $BD = 65$ is a diameter.
+    Ptolemy's theorem gives $AC \cdot 65 = 25 \cdot 52 + 39 \cdot 60 = 1300 + 2340 = 3640$, so $AC = \boxed{56}$.

@@ -93,4 +93,26 @@ export default {
   'al-050': () => range(1, 100).filter((n) => { const w = unit(1, 3); const v = cadd(cadd(cpow(w, 2 * n), cpow(w, n)), cx(1)); return cabs(v) < 1e-9; }).length,
   'al-051': () => Math.round(range(0, 7).reduce((s, k) => s + cabs(cadd(cx(1), cmul(cx(-1), unit(k, 8)))) ** 2, 0) * 1e9) / 1e9,
   'al-052': () => range(0, 511).filter((m) => range(0, 8).reduce((s, i) => s + ((m >> i) & 1 ? i + 1 : 0), 0) % 3 === 0).length,
+  'al-053': () => { const [x, y] = realRoots([1, -7, 10]); return Math.round(x ** 3 + y ** 3); },
+  'al-054': () => { for (let k = -100; k <= 100; k++) { const r = realRoots([1, -9, k]); if (r.length === 2 && r.some((a) => r.some((b) => b !== 0 && close(a, 2 * b)))) return k; } },
+  'al-055': () => { for (let a = -100; a <= 100; a++) for (let d = -20; d <= 20; d++) if (a + 2 * d === 11 && a + 9 * d === 39) return a + 19 * d; },
+  'al-056': () => 4 ** (Math.log2(3) + 1),
+  'al-057': () => { let m = Infinity; for (let x = 0.001; x < 100; x += 0.001) m = Math.min(m, ((x + 4) * (x + 9)) / x); return Math.round(m * 1e6) / 1e6; },
+  'al-058': () => { // P(x) = x^3 + a x^2 + b x + c; solve the 3x3 system by brute force over small integers
+    for (let a = -20; a <= 20; a++) for (let b = -40; b <= 40; b++) for (let c = -40; c <= 40; c++) { const P = (x) => x ** 3 + a * x * x + b * x + c; if (P(1) === 1 && P(2) === 2 && P(3) === 3) return P(4); } },
+  'al-059': () => Math.round(realRoots([1, -5, 3]).reduce((s, r) => s + r ** 4, 0) * 1e6) / 1e6,
+  'al-060': () => range(1, 20).reduce((s, k) => s + 1 / (k * (k + 1) * (k + 2)), 0),
+  'al-061': () => { for (let x = 1; x <= 1024; x++) if (close(Math.log2(x) + Math.log(x) / Math.log(4) + Math.log(x) / Math.log(8), 11)) return x; },
+  'al-062': () => { const z = cx(0.5, Math.sqrt(3) / 2); if (cabs(cadd(cadd(cmul(z, z), cx(-z.re, -z.im)), cx(1))) > 1e-12) throw new Error('not a root'); const p = cpow(z, 2026); return Math.round((p.re + p.re) * 1e9) / 1e9; },
+  'al-063': () => { let m = 0; for (let x = 0; x <= 3; x += 1e-5) m = Math.max(m, x * x * (3 - x)); return Math.round(m * 1e6) / 1e6; },
+  'al-064': () => { let poly = [cx(1)]; for (const r of [cx(1, 1), cx(1, -1), cx(2, -1), cx(2, 1)]) { const next = [...poly.map((c) => c), cx(0)]; for (let i = 0; i < poly.length; i++) next[i + 1] = cadd(next[i + 1], cmul(cx(-r.re, -r.im), poly[i])); poly = next; } return Math.round(poly.slice(1).reduce((s, c) => s + c.re, 0)); },
+  'al-065': () => { const a = [37, 100]; while (a.length < 2026) a.push(a.at(-1) - a.at(-2)); return a.reduce((s, x) => s + x, 0); },
+  'al-066': () => { // Durand-Kerner for the three complex roots
+    const f = (z) => cadd(cadd(cadd(cpow(z, 3), cmul(cx(-12), cpow(z, 2))), cmul(cx(20), z)), cx(-7));
+    let r = [cx(0.4, 0.9), cpow(cx(0.4, 0.9), 2), cpow(cx(0.4, 0.9), 3)];
+    const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+    for (let it = 0; it < 500; it++) r = r.map((z, i) => { let den = cx(1); r.forEach((w, j) => { if (j !== i) den = cmul(den, cadd(z, cx(-w.re, -w.im))); }); const q = cdiv(f(z), den); return cx(z.re - q.re, z.im - q.im); });
+    const s = (a, b) => cadd(a, b); return Math.round(cmul(cmul(s(r[0], r[1]), s(r[1], r[2])), s(r[2], r[0])).re * 1e6) / 1e6; },
+  'al-067': () => Math.round(range(0, 6).reduce((p, k) => cmul(p, cadd(unit(k, 7), cx(2))), cx(1)).re),
+  'al-068': () => { let c = 0; for (let a = 2; a <= 100; a++) for (let b = 2; b <= 100; b++) { let x = b; while (x % a === 0) x /= a; if (x === 1) c++; } return c; },
 };

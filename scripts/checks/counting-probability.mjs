@@ -1,4 +1,4 @@
-import { perms, product, range, mPlusN } from './_lib.mjs';
+import { C, perms, product, range, mPlusN } from './_lib.mjs';
 
 export default {
   'cp-001': () => range(1, 999).filter((n) => [...String(n)].reduce((s, d) => s + +d, 0) === 9).length,
@@ -82,4 +82,27 @@ export default {
   'cp-045': () => { let odd = 0; let row = [1]; for (let n = 0; n <= 31; n++) { odd += row.filter((x) => x % 2 === 1).length; row = [1, ...row.slice(1).map((x, i) => (x + row[i]) % 2), 1]; if (n === 0) row = [1, 1]; } return odd; },
   'cp-046': () => { let row = [1]; for (let n = 1; n <= 8; n++) row = [1, ...row.slice(1).map((x, i) => x + row[i]), 1]; return row.reduce((s, x) => s + x * x, 0); },
   'cp-047': () => product(['x', 'y', 'z'], 6).filter((t) => ['x', 'y', 'z'].every((v) => t.filter((u) => u === v).length === 2)).length,
+  'cp-048': () => product([...'ABCDE'], 4).filter((s) => s.includes('A') || s.includes('E')).length,
+  'cp-049': () => product([0, 1], 11).filter((s) => s.filter((x) => x).length === 4 && s.slice(0, 6).filter((x) => x).length >= 2).length,
+  'cp-050': () => product(range(2, 12), 3).filter(([a, b, c]) => 12 - a - b - c >= 2).length,
+  'cp-051': () => range(1, 100).filter((n) => 100 % n === 0 || n % 25 === 0).length / 100,
+  'cp-052': () => { const seqs = new Set(perms([...'RRRGG']).map((p) => p.join(''))); let t = 0; for (const s of seqs) t += s.indexOf('G') + 1; return t / seqs.size; },
+  'cp-053': () => range(1, 1000).filter((n) => n % 4 && n % 6 && n % 9).length,
+  'cp-054': () => product(['A', 'B'], 10).filter((s) => !/AAA|BBB/.test(s.join(''))).length,
+  'cp-055': () => range(10000, 99999).filter((n) => /(\d)\1/.test(String(n))).length,
+  'cp-056': () => range(0, 10).reduce((s, k) => s + k * C(10, k), 0),
+  'cp-057': () => { let g = 0, a = 0; for (let x = 1; x <= 10; x++) for (let y = x + 1; y <= 10; y++) for (let z = y + 1; z <= 10; z++) { a++; if (x + y > z) g++; } return g / a; },
+  'cp-058': () => product(range(1, 8), 3).filter(([a, b, c]) => { const d = 20 - a - b - c; return d >= 1 && d <= 8; }).length,
+  'cp-059': () => { const w = (n) => (n === 5 || n === 9 || n > 12 ? 0 : n === 12 ? 1 : w(n + 1) + w(n + 2)); return w(0); },
+  'cp-060': () => { let good = 0, all = 0; for (const pick of product([0, 1], 10)) { if (pick.filter((x) => x).length !== 6) continue; all++; let pairs = 0; for (let i = 0; i < 5; i++) if (pick[2 * i] && pick[2 * i + 1]) pairs++; if (pairs === 1) good++; } return mPlusN(good, all); },
+  'cp-061': () => perms(range(1, 6)).filter((p) => p.every((x, i) => i === 0 || x !== p[i - 1] + 1)).length,
+  'cp-062': () => { // exact dynamic programming over streak states with rational weights scaled by 2^n
+    let p = { h1: 0.5, t1: 0.5 }, win = 0;
+    for (let n = 0; n < 400; n++) { const q = {}; const add = (k, v) => (q[k] = (q[k] || 0) + v);
+      for (const [s, v] of Object.entries(p)) { const k = +s.slice(1);
+        if (s[0] === 'h') { if (k + 1 === 3) win += v / 2; else add('h' + (k + 1), v / 2); add('t1', v / 2); }
+        else { add('h1', v / 2); if (k + 1 < 4) add('t' + (k + 1), v / 2); } }
+      p = q; }
+    for (let d = 1; d < 200; d++) { const m = Math.round(win * d); if (Math.abs(m / d - win) < 1e-12) return mPlusN(m, d); } },
+  'cp-063': () => { let s = 0n; let c = 1n; for (let k = 0n; k <= 20n; k++) { s += c * c; c = (c * (20n - k)) / (k + 1n); } return Number(s % 1000n); },
 };

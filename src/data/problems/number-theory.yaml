@@ -680,3 +680,253 @@
     - LTE needs $3 \mid a - b$. Rewrite $2^{486}$ as a power of $4$.
   solution: |
     $2^{486} - 1 = 4^{243} - 1$, and $3 \mid 4 - 1$. By LTE, $v_3(4^{243} - 1) = v_3(3) + v_3(243) = 1 + 5 = \boxed{6}$.
+
+- id: nt-047
+  topic: number-theory
+  lesson: primes-divisors
+  title: Divisors of 720
+  level: AMC 10
+  difficulty: 1
+  statement: How many positive divisors does $720$ have?
+  choices: ['$24$', '$28$', '$30$', '$32$', '$36$']
+  answer: C
+  hints:
+    - Factor $720$ into primes first.
+  solution: |
+    $720 = 2^4 \cdot 3^2 \cdot 5$. A divisor picks an exponent of $2$ from $0$ to $4$, of $3$ from $0$ to $2$ and of $5$ from $0$ to $1$.
+    So there are $5 \cdot 3 \cdot 2 = \boxed{30}$ divisors.
+
+- id: nt-048
+  topic: number-theory
+  lesson: gcd-lcm
+  title: The missing number
+  level: AMC 10
+  difficulty: 2
+  statement: Two positive integers have greatest common divisor $12$ and least common multiple $360$. One of them is $72$. What is the other?
+  choices: ['$30$', '$48$', '$60$', '$90$', '$120$']
+  answer: C
+  hints:
+    - For any two positive integers, $\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$.
+  solution: |
+    Since $\gcd(a, b)\operatorname{lcm}(a, b) = ab$, the other number is $\dfrac{12 \cdot 360}{72} = \boxed{60}$.
+    Check: $\gcd(72, 60) = 12$ and $\operatorname{lcm}(72, 60) = 360$.
+
+- id: nt-049
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: A power of three mod seven
+  level: AMC 10
+  difficulty: 2
+  statement: What is the remainder when $3^{100}$ is divided by $7$?
+  choices: ['$1$', '$2$', '$4$', '$5$', '$6$']
+  answer: C
+  hints:
+    - List $3^1, 3^2, 3^3, \ldots$ modulo $7$ until you get back to $1$.
+  solution: |
+    Modulo $7$ the powers of $3$ go $3, 2, 6, 4, 5, 1$, then repeat every $6$.
+    Since $100 = 6 \cdot 16 + 4$, we have $3^{100} \equiv 3^4 \equiv \boxed{4} \pmod 7$.
+
+- id: nt-050
+  topic: number-theory
+  lesson: bases
+  title: 2026 in base seven
+  level: AMC 10
+  difficulty: 2
+  statement: When $2026$ is written in base $7$, what is the sum of its digits?
+  choices: ['$12$', '$14$', '$16$', '$18$', '$20$']
+  answer: C
+  hints:
+    - The powers of $7$ are $1, 7, 49, 343, 2401$. Which is the largest one at most $2026$?
+  solution: |
+    $2026 = 5 \cdot 343 + 311$, then $311 = 6 \cdot 49 + 17$, and $17 = 2 \cdot 7 + 3$.
+    So $2026 = 5623_7$, and the digit sum is $5 + 6 + 2 + 3 = \boxed{16}$.
+
+- id: nt-051
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Threes and fives
+  level: AMC 10
+  difficulty: 2
+  statement: How many ordered pairs $(x, y)$ of positive integers satisfy $3x + 5y = 100$?
+  choices: ['$5$', '$6$', '$7$', '$8$', '$9$']
+  answer: B
+  hints:
+    - Reduce mod $3$ to see which values of $y$ work.
+  solution: |
+    Mod $3$, $5y \equiv 100$ means $2y \equiv 1$, so $y \equiv 2 \pmod 3$. Also $x \ge 1$ forces $5y \le 97$, so $y \le 19$.
+    The allowed values are $y = 2, 5, 8, 11, 14, 17$, each giving a positive integer $x$. That is $\boxed{6}$ pairs.
+
+- id: nt-052
+  topic: number-theory
+  lesson: primes-divisors
+  title: Square divisors
+  level: AMC 12
+  difficulty: 3
+  statement: What is the sum of all positive divisors of $360$ that are perfect squares?
+  choices: ['$46$', '$50$', '$54$', '$60$', '$64$']
+  answer: B
+  hints:
+    - $360 = 2^3 \cdot 3^2 \cdot 5$. In a square divisor, every exponent is even.
+  solution: |
+    Since $360 = 2^3 \cdot 3^2 \cdot 5$, a square divisor is $2^a 3^b$ with $a \in \{0, 2\}$ and $b \in \{0, 2\}$ (the exponent of $5$ must be $0$).
+    These are $1, 4, 9, 36$, with sum $(1 + 4)(1 + 9) = \boxed{50}$.
+
+- id: nt-053
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Last two digits
+  level: AMC 12
+  difficulty: 3
+  statement: What are the last two digits of $7^{2026}$, read as a number from $0$ to $99$?
+  choices: ['$1$', '$7$', '$43$', '$49$', '$57$']
+  answer: D
+  hints:
+    - Compute $7^4$.
+  solution: |
+    $7^4 = 2401 \equiv 1 \pmod{100}$. Since $2026 = 4 \cdot 506 + 2$,
+    $$
+    7^{2026} \equiv 7^2 = 49 \pmod{100}.
+    $$
+    The last two digits are $\boxed{49}$.
+
+- id: nt-054
+  topic: number-theory
+  lesson: fermat-euler
+  title: Fermat with a prime of 101
+  level: AMC 12
+  difficulty: 3
+  statement: What is the remainder when $2^{2026}$ is divided by $101$?
+  choices: ['$14$', '$20$', '$32$', '$64$', '$95$']
+  answer: B
+  hints:
+    - $101$ is prime, so Fermat's little theorem gives $2^{100} \equiv 1 \pmod{101}$.
+    - Then you need $2^{26}$. Start from $2^{10} = 1024$.
+  solution: |
+    By Fermat, $2^{100} \equiv 1 \pmod{101}$, so $2^{2026} \equiv 2^{26}$.
+    Now $2^{10} = 1024 \equiv 14$, so $2^{20} \equiv 196 \equiv -6$, and $2^{26} \equiv -6 \cdot 64 = -384 \equiv -384 + 404 = \boxed{20}$.
+
+- id: nt-055
+  topic: number-theory
+  lesson: gcd-lcm
+  title: A gcd that must divide 14
+  level: AMC 12
+  difficulty: 3
+  statement: For how many integers $n$ with $1 \le n \le 100$ is $\gcd(n + 3, n^2 + 5) = 14$?
+  choices: ['$5$', '$6$', '$7$', '$8$', '$14$']
+  answer: C
+  hints:
+    - Use the Euclidean algorithm. What is $n^2 + 5$ modulo $n + 3$?
+  solution: |
+    Since $n \equiv -3 \pmod{n+3}$, we get $n^2 + 5 \equiv 9 + 5 = 14$. So $\gcd(n + 3, n^2 + 5) = \gcd(n + 3, 14)$.
+    This equals $14$ exactly when $14 \mid n + 3$, that is $n \equiv 11 \pmod{14}$. The values are $11, 25, 39, 53, 67, 81, 95$, which is $\boxed{7}$.
+
+- id: nt-056
+  topic: number-theory
+  lesson: bases
+  title: Three digits ending in zero
+  level: AMC 12
+  difficulty: 3
+  statement: For how many integers $b \ge 2$ does $2025$, written in base $b$, have exactly three digits with last digit $0$?
+  choices: ['$2$', '$3$', '$4$', '$5$', '$6$']
+  answer: C
+  hints:
+    - Last digit $0$ means $b$ divides $2025$. Exactly three digits means $b^2 \le 2025 < b^3$.
+  solution: |
+    We need $b \mid 2025 = 3^4 \cdot 5^2$ and $b^2 \le 2025 < b^3$, so $13 \le b \le 45$.
+    The divisors of $2025$ in that range are $15, 25, 27, 45$, so there are $\boxed{4}$ bases.
+
+- id: nt-057
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Reciprocals adding to one twelfth
+  level: AMC 12
+  difficulty: 4
+  statement: How many ordered pairs $(x, y)$ of positive integers satisfy $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{12}$?
+  choices: ['$8$', '$12$', '$15$', '$16$', '$30$']
+  answer: C
+  hints:
+    - Clear denominators and factor. Simon's favorite factoring trick helps.
+  solution: |
+    Clearing denominators gives $xy - 12x - 12y = 0$, so $(x - 12)(y - 12) = 144$.
+    Both $x$ and $y$ exceed $12$ (each reciprocal is less than $\tfrac{1}{12}$), so both factors are positive. Each positive divisor of $144 = 2^4 \cdot 3^2$ gives one pair, and there are $5 \cdot 3 = \boxed{15}$ divisors.
+
+- id: nt-058
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of two in a difference
+  level: AMC 12
+  difficulty: 4
+  statement: What is the largest integer $k$ such that $2^k$ divides $3^{64} - 1$?
+  choices: ['$6$', '$7$', '$8$', '$9$', '$10$']
+  answer: C
+  hints:
+    - Factor $3^{64} - 1$ repeatedly as a difference of squares.
+    - Each factor $3^{2^j} + 1$ with $j \ge 1$ is $2$ more than a multiple of $4$.
+  solution: |
+    Repeated difference of squares gives
+    $$
+    3^{64} - 1 = (3 - 1)(3 + 1)(3^2 + 1)(3^4 + 1)(3^8 + 1)(3^{16} + 1)(3^{32} + 1).
+    $$
+    The factors contribute $1, 2$, and then $1$ each for the five factors $3^{2^j} + 1$ (each is $2 \bmod 4$). So $k = 1 + 2 + 5 = \boxed{8}$.
+    The lifting the exponent lemma gives the same: $v_2(3 - 1) + v_2(3 + 1) + v_2(64) - 1 = 1 + 2 + 6 - 1 = 8$.
+
+- id: nt-059
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Sum of cubes mod 1000
+  level: AIME
+  difficulty: 2
+  statement: Find the remainder when $1^3 + 2^3 + 3^3 + \cdots + 2026^3$ is divided by $1000$.
+  answer: 201
+  hints:
+    - The sum of the first $n$ cubes is the square of the sum of the first $n$ integers.
+  solution: |
+    The sum equals $\left(\dfrac{2026 \cdot 2027}{2}\right)^2 = 2053351^2$.
+    Mod $1000$ only the last three digits matter: $351^2 = 123201$, so the remainder is $\boxed{201}$.
+
+- id: nt-060
+  topic: number-theory
+  lesson: fermat-euler
+  title: A tower of sevens
+  level: AIME
+  difficulty: 4
+  statement: Find the remainder when $7^{7^7}$ is divided by $1000$.
+  answer: 343
+  hints:
+    - Find the smallest $d$ with $7^d \equiv 1 \pmod{1000}$. Start with $7^4 = 2401$.
+    - Then you only need $7^7$ modulo $d$.
+  solution: |
+    $7^4 = 2401 \equiv 401 \pmod{1000}$. Then $7^{20} = (7^4)^5 \equiv 401^5$. Since $401 = 1 + 400$ and $400^2 \equiv 0 \pmod{1000}$, we get $401^5 \equiv 1 + 5 \cdot 400 = 2001 \equiv 1$. So $7^{20} \equiv 1 \pmod{1000}$.
+    Now we need $7^7 \bmod 20$. Since $7^2 = 49 \equiv 9$ and $7^4 \equiv 81 \equiv 1 \pmod{20}$, we get $7^7 \equiv 7^3 = 343 \equiv 3 \pmod{20}$.
+    So $7^{7^7} \equiv 7^3 = \boxed{343} \pmod{1000}$.
+
+- id: nt-061
+  topic: number-theory
+  lesson: orders-lte
+  title: Order of 7 mod 1000
+  level: AIME
+  difficulty: 4
+  statement: Find the least positive integer $n$ such that $7^n - 1$ is divisible by $1000$.
+  answer: 20
+  hints:
+    - Work mod $8$ and mod $125$ separately, then combine with the least common multiple.
+    - Mod $125$, the order divides $100$. Compute $7^4$, $7^{10}$ and $7^{20}$ mod $125$.
+  solution: |
+    Mod $8$, $7 \equiv -1$, so the order is $2$.
+    Mod $125$, the order divides $\varphi(125) = 100$. We have $7^4 = 2401 \equiv 26$, $7^8 \equiv 26^2 = 676 \equiv 51$, and $7^{10} \equiv 51 \cdot 49 = 2499 \equiv -1$. So $7^{20} \equiv 1$, while $7^{10} \not\equiv 1$ and $7^4 \not\equiv 1$. The divisors of $100$ that divide $20$ but not $10$ or $4$ leave only $20$, so the order mod $125$ is $20$.
+    The order mod $1000$ is $\operatorname{lcm}(2, 20) = \boxed{20}$.
+
+- id: nt-062
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Difference of squares
+  level: AIME
+  difficulty: 3
+  statement: Find the number of ordered pairs $(x, y)$ of positive integers such that $x^2 - y^2 = 4725$.
+  answer: 12
+  hints:
+    - Factor as $(x - y)(x + y)$. Both factors are positive, and the first is smaller.
+    - Since $4725$ is odd, every pair of factors has the same parity automatically.
+  solution: |
+    Write $(x - y)(x + y) = 4725 = 3^3 \cdot 5^2 \cdot 7$. Each factorization $4725 = de$ with $d < e$ gives $x = \tfrac{d + e}{2}$ and $y = \tfrac{e - d}{2}$, which are positive integers because $d$ and $e$ are both odd.
+    $4725$ has $4 \cdot 3 \cdot 2 = 24$ divisors and is not a perfect square, so there are $\tfrac{24}{2} = \boxed{12}$ pairs.

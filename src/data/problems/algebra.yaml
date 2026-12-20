@@ -780,3 +780,271 @@
     P(\omega) = \bigl[(1 + \omega)(1 + \omega^2)(1 + 1)\bigr]^3 = (1 \cdot 2)^3 = 8,
     $$
     and likewise $P(\omega^2) = 8$. The answer is $\frac{512 + 16}{3} = \boxed{176}$.
+
+- id: al-053
+  topic: algebra
+  lesson: factoring-identities
+  title: Sum of cubes from sum and product
+  level: AMC 10
+  difficulty: 1
+  statement: Real numbers $x$ and $y$ satisfy $x + y = 7$ and $xy = 10$. What is $x^3 + y^3$?
+  choices: ['$103$', '$123$', '$133$', '$143$', '$153$']
+  answer: C
+  hints:
+    - Expand $(x + y)^3$ and solve for $x^3 + y^3$.
+  solution: |
+    Since $(x + y)^3 = x^3 + y^3 + 3xy(x + y)$,
+    $$
+    x^3 + y^3 = 7^3 - 3 \cdot 10 \cdot 7 = 343 - 210 = \boxed{133}.
+    $$
+
+- id: al-054
+  topic: algebra
+  lesson: quadratics-vieta
+  title: One root twice the other
+  level: AMC 10
+  difficulty: 2
+  statement: One root of $x^2 - 9x + k = 0$ is twice the other. What is $k$?
+  choices: ['$12$', '$14$', '$16$', '$18$', '$20$']
+  answer: D
+  hints:
+    - Call the roots $r$ and $2r$ and use the sum of the roots.
+  solution: |
+    Let the roots be $r$ and $2r$. Their sum is $3r = 9$, so $r = 3$ and the roots are $3$ and $6$.
+    Their product is $k = 3 \cdot 6 = \boxed{18}$.
+
+- id: al-055
+  topic: algebra
+  lesson: sequences-series
+  title: Twentieth term
+  level: AMC 10
+  difficulty: 2
+  statement: The third term of an arithmetic sequence is $11$ and the tenth term is $39$. What is the twentieth term?
+  choices: ['$75$', '$79$', '$81$', '$83$', '$87$']
+  answer: B
+  hints:
+    - Going from term $3$ to term $10$ adds the common difference seven times.
+  solution: |
+    From term $3$ to term $10$ the sequence grows by $39 - 11 = 28$ in $7$ steps, so the common difference is $4$.
+    Term $20$ is $10$ steps past term $10$, so it is $39 + 10 \cdot 4 = \boxed{79}$.
+
+- id: al-056
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Powers of four
+  level: AMC 10
+  difficulty: 2
+  statement: If $2^x = 3$, what is $4^{x+1}$?
+  choices: ['$12$', '$18$', '$24$', '$36$', '$48$']
+  answer: D
+  hints:
+    - Write $4^{x+1}$ as $4 \cdot (2^x)^2$.
+  solution: |
+    $4^{x+1} = 4 \cdot 4^x = 4 \cdot (2^x)^2 = 4 \cdot 9 = \boxed{36}$.
+
+- id: al-057
+  topic: algebra
+  lesson: inequalities
+  title: Smallest value of a fraction
+  level: AMC 10
+  difficulty: 3
+  statement: What is the smallest value of $\dfrac{(x + 4)(x + 9)}{x}$ for $x > 0$?
+  choices: ['$13$', '$20$', '$24$', '$25$', '$26$']
+  answer: D
+  hints:
+    - Expand the top and divide each term by $x$.
+    - Apply AM-GM to the two terms that depend on $x$.
+  solution: |
+    Expanding, $\dfrac{x^2 + 13x + 36}{x} = x + \dfrac{36}{x} + 13$.
+    By AM-GM, $x + \dfrac{36}{x} \ge 2\sqrt{36} = 12$, with equality at $x = 6$. So the smallest value is $12 + 13 = \boxed{25}$.
+
+- id: al-058
+  topic: algebra
+  lesson: polynomials-functions
+  title: A cubic that almost fixes points
+  level: AMC 12
+  difficulty: 3
+  statement: A cubic polynomial $P(x)$ with leading coefficient $1$ satisfies $P(1) = 1$, $P(2) = 2$ and $P(3) = 3$. What is $P(4)$?
+  choices: ['$4$', '$6$', '$8$', '$10$', '$12$']
+  answer: D
+  hints:
+    - Look at $Q(x) = P(x) - x$. What are its roots?
+  solution: |
+    The polynomial $Q(x) = P(x) - x$ is cubic with leading coefficient $1$ and roots $1, 2, 3$, so $Q(x) = (x - 1)(x - 2)(x - 3)$.
+    Then $P(4) = 4 + 3 \cdot 2 \cdot 1 = \boxed{10}$.
+
+- id: al-059
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Fourth powers of roots
+  level: AMC 12
+  difficulty: 3
+  statement: Let $r$ and $s$ be the roots of $x^2 - 5x + 3 = 0$. What is $r^4 + s^4$?
+  choices: ['$289$', '$325$', '$343$', '$361$', '$379$']
+  answer: C
+  hints:
+    - Find $r^2 + s^2$ first using $r + s$ and $rs$.
+    - Then square again.
+  solution: |
+    By Vieta, $r + s = 5$ and $rs = 3$. So $r^2 + s^2 = 25 - 6 = 19$.
+    Then $r^4 + s^4 = (r^2 + s^2)^2 - 2(rs)^2 = 361 - 18 = \boxed{343}$.
+
+- id: al-060
+  topic: algebra
+  lesson: sequences-series
+  title: A three-factor telescope
+  level: AMC 12
+  difficulty: 3
+  statement: What is $\displaystyle\sum_{k=1}^{20} \frac{1}{k(k+1)(k+2)}$?
+  choices: ['$\frac{5}{22}$', '$\frac{115}{462}$', '$\frac{1}{4}$', '$\frac{57}{231}$', '$\frac{58}{231}$']
+  answer: B
+  hints:
+    - Compare $\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}$ with the term you are summing.
+  solution: |
+    Note that
+    $$
+    \frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)} = \frac{(k+2) - k}{k(k+1)(k+2)} = \frac{2}{k(k+1)(k+2)}.
+    $$
+    So the sum telescopes to
+    $$
+    \frac12\left(\frac{1}{1 \cdot 2} - \frac{1}{21 \cdot 22}\right) = \frac12 \cdot \frac{231 - 1}{462} = \boxed{\frac{115}{462}}.
+    $$
+
+- id: al-061
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Three bases of two
+  level: AMC 12
+  difficulty: 3
+  statement: What is the positive number $x$ for which $\log_2 x + \log_4 x + \log_8 x = 11$?
+  choices: ['$16$', '$32$', '$64$', '$128$', '$256$']
+  answer: C
+  hints:
+    - Rewrite each logarithm in base $2$. For example, $\log_4 x = \tfrac12 \log_2 x$.
+  solution: |
+    Since $\log_4 x = \tfrac12\log_2 x$ and $\log_8 x = \tfrac13 \log_2 x$, the equation becomes
+    $$
+    \left(1 + \tfrac12 + \tfrac13\right)\log_2 x = \tfrac{11}{6}\log_2 x = 11.
+    $$
+    So $\log_2 x = 6$ and $x = \boxed{64}$.
+
+- id: al-062
+  topic: algebra
+  lesson: complex-numbers
+  title: A big power on the unit circle
+  level: AMC 12
+  difficulty: 3
+  statement: A complex number $z$ satisfies $z + \dfrac{1}{z} = 1$. What is $z^{2026} + \dfrac{1}{z^{2026}}$?
+  choices: ['$-2$', '$-1$', '$0$', '$1$', '$2$']
+  answer: B
+  hints:
+    - Multiply by $z$ to get $z^2 - z + 1 = 0$. Multiply that by $z + 1$.
+  solution: |
+    The equation gives $z^2 - z + 1 = 0$. Multiplying by $z + 1$ gives $z^3 + 1 = 0$, so $z^3 = -1$ and $z^6 = 1$.
+    Since $2026 = 6 \cdot 337 + 4$, we get $z^{2026} = z^4 = -z$, and $\dfrac{1}{z^{2026}} = -\dfrac{1}{z}$.
+    So the sum is $-\left(z + \dfrac1z\right) = \boxed{-1}$.
+
+- id: al-063
+  topic: algebra
+  lesson: inequalities
+  title: Weighted AM-GM
+  level: AMC 12
+  difficulty: 4
+  statement: Positive real numbers $x$ and $y$ satisfy $x + y = 3$. What is the largest possible value of $x^2 y$?
+  choices: ['$2$', '$3$', '$4$', '$\frac{9}{2}$', '$\frac{27}{4}$']
+  answer: C
+  hints:
+    - Split $x$ into two equal halves so that AM-GM sees three terms with a fixed sum.
+  solution: |
+    Apply AM-GM to $\tfrac{x}{2}, \tfrac{x}{2}, y$, whose sum is $3$:
+    $$
+    \frac{x}{2} \cdot \frac{x}{2} \cdot y \le \left(\frac{3}{3}\right)^3 = 1.
+    $$
+    So $x^2 y \le 4$, with equality when $\tfrac{x}{2} = y$, that is $x = 2$ and $y = 1$. The answer is $\boxed{4}$.
+
+- id: al-064
+  topic: algebra
+  lesson: complex-numbers
+  title: Coefficients from complex roots
+  level: AMC 12
+  difficulty: 4
+  statement: The polynomial $f(x) = x^4 + ax^3 + bx^2 + cx + d$ has real coefficients, and two of its roots are $1 + i$ and $2 - i$. What is $a + b + c + d$?
+  choices: ['$-1$', '$0$', '$1$', '$2$', '$3$']
+  answer: C
+  hints:
+    - With real coefficients, the other two roots are the conjugates.
+    - The sum $a + b + c + d$ is $f(1) - 1$.
+  solution: |
+    The roots are $1 \pm i$ and $2 \pm i$, so
+    $$
+    f(x) = (x^2 - 2x + 2)(x^2 - 4x + 5).
+    $$
+    Then $f(1) = 1 \cdot 2 = 2$. Since $f(1) = 1 + a + b + c + d$, we get $a + b + c + d = \boxed{1}$.
+
+- id: al-065
+  topic: algebra
+  lesson: sequences-series
+  title: A sequence that repeats
+  level: AIME
+  difficulty: 2
+  statement: A sequence has $a_1 = 37$, $a_2 = 100$, and $a_{n+2} = a_{n+1} - a_n$ for $n \ge 1$. Find $a_1 + a_2 + \cdots + a_{2026}$.
+  answer: 163
+  hints:
+    - Write out the first eight terms. What do you notice?
+  solution: |
+    The terms are $37, 100, 63, -37, -100, -63, 37, 100, \ldots$, so the sequence repeats every $6$ terms and each block of six sums to $0$.
+    Since $2026 = 6 \cdot 337 + 4$, the sum equals the first four terms: $37 + 100 + 63 - 37 = \boxed{163}$.
+
+- id: al-066
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Products of pair sums
+  level: AIME
+  difficulty: 4
+  statement: Let $r_1, r_2, r_3$ be the roots of $x^3 - 12x^2 + 20x - 7 = 0$. Find $(r_1 + r_2)(r_2 + r_3)(r_3 + r_1)$.
+  answer: 233
+  hints:
+    - Since $r_1 + r_2 + r_3 = 12$, each factor is $12$ minus one root.
+    - The product of $(12 - r_i)$ is the polynomial evaluated somewhere.
+  solution: |
+    By Vieta, $r_1 + r_2 + r_3 = 12$, so $r_1 + r_2 = 12 - r_3$ and so on. Writing $p(x) = (x - r_1)(x - r_2)(x - r_3)$, the product is
+    $$
+    (12 - r_1)(12 - r_2)(12 - r_3) = p(12) = 1728 - 1728 + 240 - 7 = \boxed{233}.
+    $$
+
+- id: al-067
+  topic: algebra
+  lesson: roots-of-unity
+  title: Product over seventh roots
+  level: AIME
+  difficulty: 3
+  statement: Let $\omega = \cos\frac{2\pi}{7} + i\sin\frac{2\pi}{7}$. Find $\displaystyle\prod_{k=0}^{6} \left(\omega^k + 2\right)$.
+  answer: 129
+  hints:
+    - The numbers $\omega^k$ are the roots of $x^7 - 1$, so $x^7 - 1 = \prod (x - \omega^k)$.
+    - Plug in $x = -2$.
+  solution: |
+    Since $x^7 - 1 = \prod_{k=0}^{6} (x - \omega^k)$, setting $x = -2$ gives
+    $$
+    -129 = \prod_{k=0}^{6}(-2 - \omega^k) = (-1)^7 \prod_{k=0}^{6}(2 + \omega^k).
+    $$
+    So the product is $\boxed{129}$.
+
+- id: al-068
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Integer logarithms
+  level: AIME
+  difficulty: 3
+  statement: Find the number of ordered pairs $(a, b)$ of integers with $2 \le a \le 100$ and $2 \le b \le 100$ such that $\log_a b$ is an integer.
+  answer: 115
+  hints:
+    - $\log_a b$ is a positive integer $k$ exactly when $b = a^k$.
+    - For each $a$, count the powers of $a$ that are at most $100$.
+  solution: |
+    We need $b = a^k$ for a positive integer $k$, with $b \le 100$. Count the powers for each $a$:
+    - $a = 2$ gives $2, 4, \ldots, 64$, so $6$ values.
+    - $a = 3$ gives $3, 9, 27, 81$, so $4$ values. $a = 4$ gives $4, 16, 64$, so $3$ values.
+    - $a = 5, 6, 7, 8, 9, 10$ each give $2$ values ($a$ and $a^2$), so $12$ values.
+    - $a = 11, \ldots, 100$ give only $b = a$, so $90$ values.
+    The total is $6 + 4 + 3 + 12 + 90 = \boxed{115}$.

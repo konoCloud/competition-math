@@ -743,3 +743,277 @@
     - Use the multinomial coefficient $\frac{n!}{a!\,b!\,c!}$.
   solution: |
     $\dfrac{6!}{2!\,2!\,2!} = \dfrac{720}{8} = \boxed{90}$. This counts the ways to choose which $2$ factors give $x$ and which $2$ give $y$.
+
+- id: cp-048
+  topic: counting-probability
+  lesson: complementary-casework
+  title: At least one vowel
+  level: AMC 10
+  difficulty: 1
+  statement: How many four-letter strings can be made from the letters $\text{A}, \text{B}, \text{C}, \text{D}, \text{E}$, repetition allowed, that contain at least one vowel? (The vowels are $\text{A}$ and $\text{E}$.)
+  choices: ['$369$', '$500$', '$544$', '$576$', '$600$']
+  answer: C
+  hints:
+    - It is easier to count the strings with no vowel at all.
+  solution: |
+    There are $5^4 = 625$ strings in all. A string with no vowel uses only $\text{B}, \text{C}, \text{D}$, so there are $3^4 = 81$ of those.
+    The rest contain at least one vowel, so the answer is $625 - 81 = \boxed{544}$.
+
+- id: cp-049
+  topic: counting-probability
+  lesson: complementary-casework
+  title: A committee with seniors
+  level: AMC 10
+  difficulty: 2
+  statement: A club has $6$ seniors and $5$ juniors. In how many ways can a committee of $4$ members be chosen that includes at least $2$ seniors?
+  choices: ['$200$', '$240$', '$255$', '$265$', '$300$']
+  answer: D
+  hints:
+    - Count all committees, then remove the ones with $0$ seniors and with exactly $1$ senior.
+  solution: |
+    All committees: $\binom{11}{4} = 330$.
+    Committees with no senior: $\binom{5}{4} = 5$. Committees with exactly one senior: $6 \cdot \binom{5}{3} = 60$.
+    So the count is $330 - 5 - 60 = \boxed{265}$.
+
+- id: cp-050
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Cookies for everyone
+  level: AMC 10
+  difficulty: 2
+  statement: In how many ways can $12$ identical cookies be given to $4$ children so that every child gets at least $2$ cookies?
+  choices: ['$20$', '$35$', '$56$', '$84$', '$120$']
+  answer: B
+  hints:
+    - Hand out $2$ cookies to each child first. How many are left, and are there any rules for them?
+  solution: |
+    Give every child $2$ cookies. That uses $8$, leaving $4$ cookies to hand out with no restrictions.
+    The number of ways to split $4$ identical cookies among $4$ children is $\binom{4 + 3}{3} = \binom{7}{3} = \boxed{35}$.
+
+- id: cp-051
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Divisors or multiples
+  level: AMC 10
+  difficulty: 2
+  statement: An integer is chosen at random from $1$ to $100$, inclusive. What is the probability that it is a divisor of $100$ or a multiple of $25$ (or both)?
+  choices: ['$\frac{1}{20}$', '$\frac{9}{100}$', '$\frac{1}{10}$', '$\frac{3}{25}$', '$\frac{13}{100}$']
+  answer: C
+  hints:
+    - List the divisors of $100$ and the multiples of $25$. Which numbers are on both lists?
+  solution: |
+    The divisors of $100$ are $1, 2, 4, 5, 10, 20, 25, 50, 100$, which is $9$ numbers. The multiples of $25$ are $25, 50, 75, 100$, which is $4$ numbers.
+    Three numbers ($25, 50, 100$) are on both lists, so by inclusion-exclusion there are $9 + 4 - 3 = 10$ good numbers.
+    The probability is $\dfrac{10}{100} = \boxed{\dfrac{1}{10}}$.
+
+- id: cp-052
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Waiting for green
+  level: AMC 10
+  difficulty: 3
+  statement: A box holds $3$ red balls and $2$ green balls. Balls are drawn one at a time, without replacement, until a green ball is drawn. What is the expected number of draws?
+  choices: ['$\frac{3}{2}$', '$\frac{5}{3}$', '$2$', '$\frac{9}{4}$', '$\frac{5}{2}$']
+  answer: C
+  hints:
+    - The first green ball is drawn on draw $1$, $2$, $3$ or $4$. Find the probability of each.
+    - For a slicker route, think of the $2$ green balls as cutting the line of $3$ red balls into $3$ groups.
+  solution: |
+    Line up all $5$ balls in the order they would be drawn. The $2$ green balls split the $3$ red balls into three groups (before the first green, between the greens, after the second green). By symmetry each group has the same expected size, $\tfrac{3}{3} = 1$.
+    The number of draws is the number of reds before the first green, plus $1$ for the green itself. So the expected number of draws is $1 + 1 = \boxed{2}$.
+    Check by cases: the first green comes on draw $1, 2, 3, 4$ with probabilities $\tfrac{4}{10}, \tfrac{3}{10}, \tfrac{2}{10}, \tfrac{1}{10}$, and $\tfrac{4 + 6 + 6 + 4}{10} = 2$.
+
+- id: cp-053
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Avoiding 4, 6 and 9
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers from $1$ to $1000$, inclusive, are divisible by none of $4$, $6$ and $9$?
+  choices: ['$589$', '$600$', '$611$', '$622$', '$640$']
+  answer: C
+  hints:
+    - Use inclusion-exclusion. For pairs, you need least common multiples, not products.
+    - $\operatorname{lcm}(4, 9) = 36$ and $\operatorname{lcm}(4, 6, 9) = 36$ as well.
+  solution: |
+    Count the integers divisible by at least one of $4, 6, 9$. Singles give $\lfloor 1000/4 \rfloor + \lfloor 1000/6 \rfloor + \lfloor 1000/9 \rfloor = 250 + 166 + 111 = 527$.
+    Pairs use least common multiples $12, 36, 18$, giving $83 + 27 + 55 = 165$. All three use $\operatorname{lcm} = 36$, giving $27$.
+    So $527 - 165 + 27 = 389$ integers are divisible by at least one, and $1000 - 389 = \boxed{611}$ are divisible by none.
+
+- id: cp-054
+  topic: counting-probability
+  lesson: recursion-states
+  title: No triple letters
+  level: AMC 12
+  difficulty: 3
+  statement: How many strings of $10$ letters, each $\text{A}$ or $\text{B}$, contain no three consecutive identical letters?
+  choices: ['$144$', '$160$', '$178$', '$196$', '$210$']
+  answer: C
+  hints:
+    - Break each string into runs of equal letters. How long can a run be?
+    - Once you know the run lengths and the first letter, the string is determined.
+  solution: |
+    Split the string into maximal runs of equal letters. Each run has length $1$ or $2$, and the runs alternate between $\text{A}$ and $\text{B}$.
+    So a string is fixed by its first letter ($2$ choices) and by an ordered way of writing $10$ as a sum of $1$s and $2$s. If $f(n)$ counts those sums, then $f(n) = f(n-1) + f(n-2)$ with $f(1) = 1$, $f(2) = 2$, giving
+    $$
+    1, 2, 3, 5, 8, 13, 21, 34, 55, 89,
+    $$
+    so $f(10) = 89$. The answer is $2 \cdot 89 = \boxed{178}$.
+
+- id: cp-055
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Repeated neighbors
+  level: AMC 12
+  difficulty: 3
+  statement: How many five-digit positive integers have at least one pair of equal adjacent digits?
+  choices: ['$29520$', '$30951$', '$31049$', '$32805$', '$40951$']
+  answer: B
+  hints:
+    - Count the five-digit numbers in which every digit differs from the one before it.
+  solution: |
+    There are $90000$ five-digit numbers. For a number with no two equal neighbors, the first digit has $9$ choices ($1$ to $9$), and each later digit has $9$ choices (anything except the digit just before it). That gives $9^5 = 59049$.
+    So $90000 - 59049 = \boxed{30951}$ numbers have a pair of equal adjacent digits.
+
+- id: cp-056
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Weighted binomial sum
+  level: AMC 12
+  difficulty: 3
+  statement: What is $\displaystyle\sum_{k=0}^{10} k\binom{10}{k}$?
+  choices: ['$1024$', '$2560$', '$5110$', '$5120$', '$10240$']
+  answer: D
+  hints:
+    - Count pairs (committee, chair) where the committee is any subset of $10$ people and the chair is one of its members.
+    - Or use $k\binom{n}{k} = n\binom{n-1}{k-1}$.
+  solution: |
+    The sum counts pairs (committee, chair) chosen from $10$ people: a committee of size $k$ has $k$ choices of chair.
+    Count the other way. Pick the chair first ($10$ ways), then decide for each of the other $9$ people whether they join ($2^9$ ways).
+    So the sum is $10 \cdot 2^9 = \boxed{5120}$.
+
+- id: cp-057
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Random triangle sides
+  level: AMC 12
+  difficulty: 4
+  statement: Three different integers are chosen at random from $\{1, 2, 3, \ldots, 10\}$. What is the probability that they are the side lengths of a triangle with positive area?
+  choices: ['$\frac{1}{3}$', '$\frac{3}{8}$', '$\frac{5}{12}$', '$\frac{9}{20}$', '$\frac{1}{2}$']
+  answer: C
+  hints:
+    - Call the numbers $a < b < c$. Only one triangle inequality can fail. Which one?
+    - Fix the largest number $c$ and count pairs $a < b < c$ with $a + b > c$.
+  solution: |
+    Write the numbers as $a < b < c$. The only inequality that can fail is $a + b > c$. There are $\binom{10}{3} = 120$ triples in all.
+    For each $c$, count pairs $a < b \le c - 1$ with $a + b \ge c + 1$:
+    $$
+    \begin{array}{c|cccccccc}
+    c & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    \text{pairs} & 0 & 1 & 2 & 4 & 6 & 9 & 12 & 16
+    \end{array}
+    $$
+    The total is $50$, so the probability is $\dfrac{50}{120} = \boxed{\dfrac{5}{12}}$.
+
+- id: cp-058
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Capped sums
+  level: AMC 12
+  difficulty: 4
+  statement: How many ordered quadruples $(a, b, c, d)$ of integers with $1 \le a, b, c, d \le 8$ satisfy $a + b + c + d = 20$?
+  choices: ['$285$', '$300$', '$315$', '$330$', '$969$']
+  answer: C
+  hints:
+    - Substitute $x = a - 1$ and so on, so each new variable is between $0$ and $7$ and they sum to $16$.
+    - Count without the upper limit, then subtract the solutions where some variable is $8$ or more. Can two variables both be $8$ or more?
+  solution: |
+    Let $x_i = a_i - 1$, so $x_1 + x_2 + x_3 + x_4 = 16$ with $0 \le x_i \le 7$.
+    With no upper limit there are $\binom{19}{3} = 969$ solutions. If $x_1 \ge 8$, write $x_1 = 8 + y$ to get $\binom{11}{3} = 165$ solutions, and the same for each variable, so subtract $4 \cdot 165 = 660$.
+    Two variables can both be at least $8$ only if they are both exactly $8$ and the others are $0$. There are $\binom{4}{2} = 6$ such solutions, which were subtracted twice, so add them back.
+    The count is $969 - 660 + 6 = \boxed{315}$.
+
+- id: cp-059
+  topic: counting-probability
+  lesson: recursion-states
+  title: Frog with lily pads missing
+  level: AMC 12
+  difficulty: 3
+  statement: A frog starts at $0$ on the number line and wants to reach $12$. Each jump moves it forward $1$ or $2$. The points $5$ and $9$ are under water, so the frog may not land on them. In how many ways can the frog reach $12$?
+  choices: ['$16$', '$20$', '$24$', '$30$', '$40$']
+  answer: B
+  hints:
+    - To get past $5$ without landing on it, where must the frog be just before?
+  solution: |
+    To pass $5$ the frog must jump from $4$ to $6$, and to pass $9$ it must jump from $8$ to $10$. So every route goes $0 \to 4$, then $4 \to 6$, then $6 \to 8$, then $8 \to 10$, then $10 \to 12$.
+    Going a distance of $n$ with jumps of $1$ and $2$ can be done in $1, 2, 3, 5$ ways for $n = 1, 2, 3, 4$. So $0 \to 4$ has $5$ ways, $6 \to 8$ has $2$ ways and $10 \to 12$ has $2$ ways.
+    The total is $5 \cdot 2 \cdot 2 = \boxed{20}$.
+
+- id: cp-060
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Exactly one pair of socks
+  level: AIME
+  difficulty: 3
+  statement: A drawer holds $5$ pairs of socks, and no two pairs look alike. Six socks are pulled out at random. The probability that the six socks contain exactly one matching pair is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 29
+  hints:
+    - After choosing the matching pair, the other four socks must all come from different pairs. How many pairs are left?
+  solution: |
+    There are $\binom{10}{6} = 210$ equally likely sets of six socks.
+    For exactly one pair, choose which pair is complete ($5$ ways). The other four socks come from the remaining four pairs with no two from the same pair, so they take one sock from each of those four pairs, in $2^4 = 16$ ways.
+    The probability is $\dfrac{80}{210} = \dfrac{8}{21}$, so $m + n = \boxed{29}$.
+
+- id: cp-061
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: No step up
+  level: AIME
+  difficulty: 4
+  statement: Find the number of permutations $(a_1, a_2, \ldots, a_6)$ of $(1, 2, 3, 4, 5, 6)$ in which no number $i$ is immediately followed by $i + 1$.
+  answer: 309
+  hints:
+    - Let $A_i$ be the set of permutations in which $i$ is immediately followed by $i + 1$, for $i = 1, \ldots, 5$. How big is an intersection of $k$ of these sets?
+    - Glue each forced pair into a single block. The blocks can chain together.
+  solution: |
+    For $i = 1, \ldots, 5$ let $A_i$ be the permutations where $i$ is immediately followed by $i + 1$. If we require $k$ of these, gluing each forced pair leaves $6 - k$ blocks (chains like $3, 4, 5$ become one block), so any intersection of $k$ sets has $(6 - k)!$ permutations.
+    By inclusion-exclusion the count is
+    $$
+    \sum_{k=0}^{5} (-1)^k \binom{5}{k} (6 - k)! = 720 - 600 + 240 - 60 + 10 - 1 = \boxed{309}.
+    $$
+
+- id: cp-062
+  topic: counting-probability
+  lesson: recursion-states
+  title: Heads streak or tails streak
+  level: AIME
+  difficulty: 4
+  statement: A fair coin is flipped repeatedly. The probability that three heads in a row appear before four tails in a row is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 37
+  hints:
+    - Track the current streak. Let $h_k$ be the chance of winning when the last $k$ flips were heads, and $t_k$ the same for tails.
+    - Every tails streak resets to $h_1$ after a head, so write each $t_k$ in terms of $h_1$.
+  solution: |
+    Let $h_k$ be the probability of winning when the current streak is $k$ heads, and $t_k$ the same for $k$ tails. Then
+    $$
+    h_1 = \tfrac12 h_2 + \tfrac12 t_1,\quad h_2 = \tfrac12 + \tfrac12 t_1,\quad t_1 = \tfrac12 h_1 + \tfrac12 t_2,\quad t_2 = \tfrac12 h_1 + \tfrac12 t_3,\quad t_3 = \tfrac12 h_1.
+    $$
+    Working up from $t_3$: $t_2 = \tfrac34 h_1$ and $t_1 = \tfrac78 h_1$. Then $h_2 = \tfrac12 + \tfrac{7}{16} h_1$ and
+    $$
+    h_1 = \tfrac14 + \tfrac{7}{32} h_1 + \tfrac{7}{16} h_1 \implies \tfrac{11}{32} h_1 = \tfrac14 \implies h_1 = \tfrac{8}{11}.
+    $$
+    So $t_1 = \tfrac{7}{11}$, and the first flip starts either streak with equal chance, giving $\tfrac12\left(\tfrac{8}{11} + \tfrac{7}{11}\right) = \tfrac{15}{22}$. The answer is $15 + 22 = \boxed{37}$.
+
+- id: cp-063
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Sum of squared binomials
+  level: AIME
+  difficulty: 3
+  statement: Find the remainder when $\displaystyle\sum_{k=0}^{20} \binom{20}{k}^2$ is divided by $1000$.
+  answer: 820
+  hints:
+    - Write $\binom{20}{k}^2 = \binom{20}{k}\binom{20}{20-k}$. What does that count?
+  solution: |
+    Since $\binom{20}{k} = \binom{20}{20-k}$, the sum is $\sum_k \binom{20}{k}\binom{20}{20-k}$. This counts the ways to pick $20$ people from a group of $20$ boys and $20$ girls, split by how many boys are chosen. So the sum equals $\binom{40}{20} = 137{,}846{,}528{,}820$.
+    The remainder on division by $1000$ is $\boxed{820}$.
