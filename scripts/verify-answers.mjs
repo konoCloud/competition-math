@@ -33,7 +33,8 @@ for (const f of readdirSync('src/data/problems').filter((f) => f.endsWith('.yaml
     total++;
     const check = checks[p.id];
     if (!check) { console.log(`MISSING  ${p.id}: no checker`); missing++; continue; }
-    const truth = Number(check());
+    let truth;
+    try { truth = Number(check()); } catch (e) { console.log(`FAIL     ${p.id}: checker crashed: ${e.message}`); failed++; continue; }
     let stored;
     if (p.choices) {
       const values = p.choices.map(toNumber);

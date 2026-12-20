@@ -51,6 +51,7 @@
 
 - id: cp-004
   topic: counting-probability
+  lesson: recursion-states
   title: No neighbors allowed
   level: AIME
   difficulty: 3
@@ -223,3 +224,226 @@
     2, 3, 5, 8, 13, 21, 34, 55.
     $$
     So $a_8 = 55$, and the probability is $\frac{55}{256}$. Since $55$ is odd, the fraction is in lowest terms, and $m + n = 55 + 256 = \boxed{311}$.
+
+- id: cp-014
+  topic: counting-probability
+  lesson: counting-basics
+  title: Friends at a round table
+  level: AMC 10
+  difficulty: 2
+  statement: In how many ways can $8$ people sit around a round table if Alice and Bob insist on sitting next to each other? (Seatings that are rotations of each other count as the same.)
+  choices: ['$720$', '$1440$', '$2520$', '$5040$', '$10080$']
+  answer: B
+  hints:
+    - Glue Alice and Bob together into one block. How many units are around the table now?
+  solution: |
+    Treat Alice and Bob as one block. Then $7$ units sit around the table, in $(7-1)! = 720$ ways. Inside the block, Alice can be on Bob's left or right, so multiply by $2$.
+    The total is $2 \cdot 720 = \boxed{1440}$.
+
+- id: cp-015
+  topic: counting-probability
+  lesson: counting-basics
+  title: Even with distinct digits
+  level: AMC 10
+  difficulty: 3
+  statement: How many four-digit positive integers are even and have four different digits?
+  choices: ['$2016$', '$2240$', '$2296$', '$2520$', '$4536$']
+  answer: C
+  hints:
+    - Fill the last digit first, since it has to be even. Split on whether it is $0$.
+  solution: |
+    **Last digit $0$.** The first digit has $9$ choices, then $8$ and $7$ for the middle digits: $504$.
+
+    **Last digit $2, 4, 6$ or $8$.** The first digit can't be $0$ or the last digit, so it has $8$ choices. The middle digits then have $8$ and $7$ choices: $4 \cdot 8 \cdot 8 \cdot 7 = 1792$.
+
+    The total is $504 + 1792 = \boxed{2296}$.
+
+- id: cp-016
+  topic: counting-probability
+  lesson: complementary-casework
+  title: At least one odd
+  level: AMC 10
+  difficulty: 1
+  statement: How many subsets of $\{1, 2, 3, \ldots, 10\}$ contain at least one odd number?
+  choices: ['$512$', '$992$', '$1000$', '$1008$', '$1023$']
+  answer: B
+  hints:
+    - Count the subsets with no odd numbers at all.
+  solution: |
+    There are $2^{10} = 1024$ subsets. Those with no odd numbers are the subsets of $\{2, 4, 6, 8, 10\}$, of which there are $2^5 = 32$. So $1024 - 32 = \boxed{992}$ subsets contain an odd number.
+
+- id: cp-017
+  topic: counting-probability
+  lesson: complementary-casework
+  title: A repeated digit
+  level: AMC 10
+  difficulty: 2
+  statement: How many four-digit positive integers have at least two digits that are the same?
+  choices: ['$4464$', '$4536$', '$4500$', '$5040$', '$5400$']
+  answer: A
+  hints:
+    - Count the four-digit numbers whose digits are all different.
+  solution: |
+    There are $9000$ four-digit numbers. With all digits different, there are $9$ choices for the first digit (not $0$), then $9$, $8$ and $7$: $9 \cdot 9 \cdot 8 \cdot 7 = 4536$.
+    So $9000 - 4536 = \boxed{4464}$ have a repeated digit.
+
+- id: cp-018
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Mountain numbers
+  level: AMC 12
+  difficulty: 3
+  statement: How many three-digit numbers have a middle digit that is strictly larger than both the first digit and the last digit?
+  choices: ['$204$', '$220$', '$240$', '$256$', '$285$']
+  answer: C
+  hints:
+    - Do casework on the middle digit $m$.
+  solution: |
+    If the middle digit is $m$, the first digit can be $1, \dots, m-1$ ($m - 1$ choices, since it can't be $0$) and the last digit can be $0, \dots, m-1$ ($m$ choices). So each $m$ gives $m(m-1)$ numbers:
+    $$
+    \sum_{m=2}^{9} m(m-1) = 2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 = \boxed{240}.
+    $$
+
+- id: cp-019
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Odd parts
+  level: AMC 12
+  difficulty: 3
+  statement: How many ordered quadruples $(a, b, c, d)$ of positive **odd** integers satisfy $a + b + c + d = 20$?
+  choices: ['$84$', '$120$', '$165$', '$220$', '$286$']
+  answer: C
+  hints:
+    - Write each odd number as $2x + 1$ with $x \ge 0$.
+  solution: |
+    Write $a = 2a' + 1$ and so on, with $a', b', c', d' \ge 0$. Then $2(a' + b' + c' + d') + 4 = 20$, so $a' + b' + c' + d' = 8$.
+    By stars and bars, there are $\binom{8 + 3}{3} = \binom{11}{3} = \boxed{165}$ solutions.
+
+- id: cp-020
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Never going down
+  level: AIME
+  difficulty: 3
+  statement: Find the number of sequences $(a_1, a_2, a_3, a_4)$ of integers with $1 \le a_1 \le a_2 \le a_3 \le a_4 \le 10$.
+  answer: 715
+  hints:
+    - A non-decreasing sequence is determined by how many times each value from $1$ to $10$ appears.
+  solution: |
+    Let $x_k$ be the number of terms equal to $k$. Then $x_1 + x_2 + \cdots + x_{10} = 4$ with each $x_k \ge 0$, and each solution gives exactly one sequence.
+    By stars and bars, the count is $\binom{4 + 9}{9} = \binom{13}{4} = \boxed{715}$.
+
+- id: cp-021
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Use every letter
+  level: AMC 12
+  difficulty: 2
+  statement: How many $5$-letter strings made from the letters A, B and C use each of the three letters at least once?
+  choices: ['$120$', '$150$', '$180$', '$210$', '$243$']
+  answer: B
+  hints:
+    - Subtract the strings that miss at least one letter, using inclusion-exclusion.
+  solution: |
+    There are $3^5 = 243$ strings. Strings missing a particular letter: $2^5 = 32$, for each of $3$ letters. Strings missing two particular letters: $1$, for each of $3$ pairs. By inclusion-exclusion,
+    $$
+    243 - 3 \cdot 32 + 3 \cdot 1 = \boxed{150}.
+    $$
+
+- id: cp-022
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Perfect powers
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers from $1$ to $1000$ are perfect squares, perfect cubes, or perfect fifth powers?
+  choices: ['$38$', '$39$', '$40$', '$41$', '$44$']
+  answer: C
+  hints:
+    - A number that is both a square and a cube is a sixth power.
+  solution: |
+    Squares: $31$ (since $31^2 = 961$). Cubes: $10$. Fifth powers: $3$ ($1, 32, 243$).
+    Overlaps: sixth powers $1, 64, 729$ ($3$); tenth powers $1$ ($1$); fifteenth powers $1$ ($1$); thirtieth powers $1$ ($1$).
+    $$
+    31 + 10 + 3 - 3 - 1 - 1 + 1 = \boxed{40}.
+    $$
+
+- id: cp-023
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Couples apart
+  level: AIME
+  difficulty: 5
+  statement: Four married couples sit in a row of $8$ chairs. Let $N$ be the number of seatings in which no one sits next to their own spouse. Find the remainder when $N$ is divided by $1000$.
+  answer: 824
+  hints:
+    - Let $A_i$ be the seatings where couple $i$ sits together. Glue a couple into a block to count $|A_i|$.
+    - If $k$ particular couples sit together, there are $8 - k$ units, and each glued couple can be in $2$ orders.
+  solution: |
+    If $k$ specific couples are each glued together, there are $(8-k)!$ arrangements of the units and $2^k$ orders inside the blocks. By inclusion-exclusion,
+    $$
+    N = \sum_{k=0}^{4} (-1)^k \binom{4}{k} 2^k (8-k)! = 40320 - 40320 + 17280 - 3840 + 384 = 13824.
+    $$
+    The remainder when divided by $1000$ is $\boxed{824}$.
+
+- id: cp-024
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Prime sum
+  level: AMC 10
+  difficulty: 1
+  statement: Two fair six-sided dice are rolled. What is the probability that the sum is a prime number?
+  choices: ['$\frac{1}{3}$', '$\frac{7}{18}$', '$\frac{5}{12}$', '$\frac{4}{9}$', '$\frac{1}{2}$']
+  answer: C
+  hints:
+    - The possible prime sums are $2, 3, 5, 7, 11$.
+  solution: |
+    The number of ways to roll each prime sum: $2$: $1$, $3$: $2$, $5$: $4$, $7$: $6$, $11$: $2$. That's $15$ of the $36$ outcomes, so the probability is $\frac{15}{36} = \boxed{\frac{5}{12}}$.
+
+- id: cp-025
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: The bigger die
+  level: AMC 12
+  difficulty: 3
+  statement: Two fair six-sided dice are rolled. What is the expected value of the larger of the two numbers? (If they are equal, use that number.)
+  choices: ['$\frac{7}{2}$', '$4$', '$\frac{161}{36}$', '$\frac{9}{2}$', '$\frac{175}{36}$']
+  answer: C
+  hints:
+    - Find $P(\max = k)$ using $P(\max \le k) = \left(\frac{k}{6}\right)^2$.
+  solution: |
+    $P(\max \le k) = \frac{k^2}{36}$, so $P(\max = k) = \frac{k^2 - (k-1)^2}{36} = \frac{2k - 1}{36}$. Then
+    $$
+    E = \sum_{k=1}^{6} k \cdot \frac{2k-1}{36} = \frac{1 + 6 + 15 + 28 + 45 + 66}{36} = \boxed{\frac{161}{36}}.
+    $$
+
+- id: cp-026
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Right triangle in a 12-gon
+  level: AIME
+  difficulty: 3
+  statement: Three different vertices of a regular $12$-gon are chosen at random. The probability that they form a right triangle is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 14
+  hints:
+    - A triangle inscribed in a circle is a right triangle exactly when one of its sides is a diameter.
+  solution: |
+    A right triangle inscribed in a circle must have a diameter as its hypotenuse. The $12$-gon has $6$ diameters (pairs of opposite vertices), and each pairs with any of the other $10$ vertices: $60$ right triangles. No triangle contains two diameters, so none is counted twice.
+    There are $\binom{12}{3} = 220$ triangles in all, so the probability is $\frac{60}{220} = \frac{3}{11}$ and $m + n = \boxed{14}$.
+
+- id: cp-027
+  topic: counting-probability
+  lesson: recursion-states
+  title: Dominoes and squares
+  level: AIME
+  difficulty: 3
+  statement: In how many ways can a $2 \times 10$ rectangle be tiled using $1 \times 2$ dominoes (in either direction) and $2 \times 2$ squares?
+  answer: 683
+  hints:
+    - Look at the left end of the strip. What can cover the leftmost column?
+  solution: |
+    Let $t_n$ be the number of tilings of a $2 \times n$ strip. The left end is covered by one vertical domino (leaving $2 \times (n-1)$), by two horizontal dominoes stacked (leaving $2 \times (n-2)$), or by a $2 \times 2$ square (also leaving $2 \times (n-2)$). So
+    $$
+    t_n = t_{n-1} + 2t_{n-2}, \qquad t_1 = 1, \; t_2 = 3.
+    $$
+    The terms are $1, 3, 5, 11, 21, 43, 85, 171, 341, 683$, so $t_{10} = \boxed{683}$.
