@@ -198,3 +198,195 @@
     - A positive integer $N$ has $\lfloor \log_{10} N \rfloor + 1$ digits.
   solution: |
     $\log_{10} 6^{30} = 30(\log_{10} 2 + \log_{10} 3) \approx 30 \cdot 0.77815 = 23.3445$. So $6^{30}$ has $\lfloor 23.3445 \rfloor + 1 = \boxed{24}$ digits.
+
+- id: al-013
+  topic: algebra
+  lesson: factoring-identities
+  title: Difference of big squares
+  level: AMC 10
+  difficulty: 1
+  statement: What is $2027^2 - 2023^2$?
+  choices: ['$8100$', '$16000$', '$16200$', '$16400$', '$32400$']
+  answer: C
+  hints:
+    - Use $a^2 - b^2 = (a-b)(a+b)$.
+  solution: |
+    $2027^2 - 2023^2 = (2027 - 2023)(2027 + 2023) = 4 \cdot 4050 = \boxed{16200}$.
+
+- id: al-014
+  topic: algebra
+  lesson: factoring-identities
+  title: Reciprocal cubes
+  level: AMC 10
+  difficulty: 2
+  statement: If $x + \dfrac{1}{x} = 5$, what is $x^3 + \dfrac{1}{x^3}$?
+  choices: ['$100$', '$110$', '$115$', '$120$', '$125$']
+  answer: B
+  hints:
+    - Cube both sides of $x + \frac{1}{x} = 5$.
+  solution: |
+    Cubing, $\left(x + \frac{1}{x}\right)^3 = x^3 + \frac{1}{x^3} + 3\left(x + \frac{1}{x}\right)$. So $125 = x^3 + \frac{1}{x^3} + 15$, and $x^3 + \frac{1}{x^3} = \boxed{110}$.
+
+- id: al-015
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Integer roots
+  level: AMC 10
+  difficulty: 2
+  statement: For how many integers $b$ does $x^2 + bx + 24 = 0$ have two integer roots (not necessarily different)?
+  choices: ['$4$', '$6$', '$8$', '$10$', '$12$']
+  answer: C
+  hints:
+    - By Vieta, the roots multiply to $24$ and add to $-b$.
+  solution: |
+    The roots $r, s$ are integers with $rs = 24$ and $r + s = -b$. The unordered factor pairs are $(1, 24), (2, 12), (3, 8), (4, 6)$ and their negatives, giving sums $\pm 25, \pm 14, \pm 11, \pm 10$. That's $\boxed{8}$ values of $b$.
+
+- id: al-016
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Fourth powers of roots
+  level: AMC 12
+  difficulty: 2
+  statement: Let $r$ and $s$ be the roots of $x^2 - 4x + 1 = 0$. What is $r^4 + s^4$?
+  choices: ['$176$', '$190$', '$194$', '$196$', '$198$']
+  answer: C
+  hints:
+    - Find $r^2 + s^2$ first, then square it.
+  solution: |
+    Vieta gives $r + s = 4$ and $rs = 1$. Then $r^2 + s^2 = 16 - 2 = 14$, and
+    $$
+    r^4 + s^4 = (r^2 + s^2)^2 - 2(rs)^2 = 196 - 2 = \boxed{194}.
+    $$
+
+- id: al-017
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Reciprocal squares of roots
+  level: AIME
+  difficulty: 3
+  statement: Let $a$, $b$ and $c$ be the roots of $x^3 - 6x^2 + 5x - 1 = 0$. Find $\dfrac{1}{a^2} + \dfrac{1}{b^2} + \dfrac{1}{c^2}$.
+  answer: 13
+  hints:
+    - The numbers $\frac{1}{a}, \frac{1}{b}, \frac{1}{c}$ have sum $\frac{ab + bc + ca}{abc}$.
+  solution: |
+    By Vieta, $a + b + c = 6$, $ab + bc + ca = 5$ and $abc = 1$. The reciprocals have
+    $$
+    \sum \frac{1}{a} = \frac{ab + bc + ca}{abc} = 5, \qquad \sum \frac{1}{ab} = \frac{a + b + c}{abc} = 6.
+    $$
+    So $\sum \frac{1}{a^2} = \left(\sum \frac{1}{a}\right)^2 - 2\sum \frac{1}{ab} = 25 - 12 = \boxed{13}$.
+
+- id: al-018
+  topic: algebra
+  lesson: sequences-series
+  title: Squared geometric series
+  level: AMC 10
+  difficulty: 3
+  statement: An infinite geometric series has first term $3$ and sum $12$. What is the sum of the squares of its terms?
+  choices: ['$36$', '$\frac{144}{7}$', '$\frac{48}{7}$', '$24$', '$\frac{96}{7}$']
+  answer: B
+  hints:
+    - Find the ratio first. The squares also form a geometric series.
+  solution: |
+    From $\frac{3}{1 - r} = 12$, the ratio is $r = \frac{3}{4}$. The squares form a geometric series with first term $9$ and ratio $\frac{9}{16}$, so their sum is
+    $$
+    \frac{9}{1 - \frac{9}{16}} = \frac{9 \cdot 16}{7} = \boxed{\frac{144}{7}}.
+    $$
+
+- id: al-019
+  topic: algebra
+  lesson: sequences-series
+  title: Term from the sums
+  level: AIME
+  difficulty: 2
+  statement: The sum of the first $n$ terms of a sequence is $3n^2 + 5n$ for every positive integer $n$. Find the $100$th term.
+  answer: 602
+  hints:
+    - The $n$th term is the sum of the first $n$ terms minus the sum of the first $n - 1$.
+  solution: |
+    $a_{100} = S_{100} - S_{99} = 3(100^2 - 99^2) + 5(100 - 99) = 3 \cdot 199 + 5 = \boxed{602}$.
+
+- id: al-020
+  topic: algebra
+  lesson: exponents-logarithms
+  title: A chain of logs
+  level: AMC 12
+  difficulty: 2
+  statement: What is the value of $\log_2 3 \cdot \log_3 4 \cdot \log_4 5 \cdots \log_{63} 64$?
+  choices: ['$5$', '$6$', '$7$', '$8$', '$9$']
+  answer: B
+  hints:
+    - Write each factor as $\frac{\log k+1}{\log k}$ using change of base.
+  solution: |
+    By change of base, $\log_k (k+1) = \frac{\log(k+1)}{\log k}$. The product telescopes to $\frac{\log 64}{\log 2} = \log_2 64 = \boxed{6}$.
+
+- id: al-021
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Product of logs
+  level: AIME
+  difficulty: 3
+  statement: Positive real numbers $x$ and $y$, both greater than $1$, satisfy $xy = 2^{20}$. Find the largest possible value of $(\log_2 x)(\log_2 y)$.
+  answer: 100
+  hints:
+    - Let $a = \log_2 x$ and $b = \log_2 y$. What is $a + b$?
+  solution: |
+    Let $a = \log_2 x$ and $b = \log_2 y$, both positive. Then $a + b = \log_2(xy) = 20$. For a fixed sum, the product $ab$ is largest when $a = b = 10$, giving $\boxed{100}$. (This happens at $x = y = 2^{10}$.)
+
+- id: al-022
+  topic: algebra
+  lesson: inequalities
+  title: Biggest product
+  level: AMC 10
+  difficulty: 2
+  statement: Positive real numbers $x$ and $y$ satisfy $x + 2y = 12$. What is the largest possible value of $xy$?
+  choices: ['$12$', '$16$', '$18$', '$24$', '$36$']
+  answer: C
+  hints:
+    - Apply AM-GM to $x$ and $2y$, whose sum is fixed.
+  solution: |
+    By AM-GM on $x$ and $2y$, $x \cdot 2y \le \left(\frac{x + 2y}{2}\right)^2 = 36$, so $xy \le 18$. Equality holds when $x = 2y = 6$, so $x = 6, y = 3$. The maximum is $\boxed{18}$.
+
+- id: al-023
+  topic: algebra
+  lesson: inequalities
+  title: Sum of squared distances
+  level: AMC 12
+  difficulty: 2
+  statement: What is the minimum value of $(x - 1)^2 + (x - 3)^2 + (x - 8)^2$ over all real $x$?
+  choices: ['$24$', '$26$', '$28$', '$30$', '$34$']
+  answer: B
+  hints:
+    - Expand it into one quadratic and complete the square. Where is the vertex?
+  solution: |
+    Expanding gives $3x^2 - 24x + 74 = 3(x - 4)^2 + 26$. The minimum is $\boxed{26}$, at $x = 4$, the average of $1, 3, 8$.
+
+- id: al-024
+  topic: algebra
+  lesson: inequalities
+  title: Cauchy-Schwarz minimum
+  level: AIME
+  difficulty: 3
+  statement: Find the minimum value of $(a + b + c)\left(\dfrac{1}{a} + \dfrac{4}{b} + \dfrac{9}{c}\right)$ over all positive real numbers $a$, $b$, $c$.
+  answer: 36
+  hints:
+    - Write the second factor as $\left(\frac{1}{\sqrt a}\right)^2 + \left(\frac{2}{\sqrt b}\right)^2 + \left(\frac{3}{\sqrt c}\right)^2$ and use Cauchy-Schwarz.
+  solution: |
+    By Cauchy-Schwarz with vectors $(\sqrt a, \sqrt b, \sqrt c)$ and $\left(\frac{1}{\sqrt a}, \frac{2}{\sqrt b}, \frac{3}{\sqrt c}\right)$,
+    $$
+    (a + b + c)\left(\frac{1}{a} + \frac{4}{b} + \frac{9}{c}\right) \ge (1 + 2 + 3)^2 = 36.
+    $$
+    Equality holds when $a : b : c = 1 : 2 : 3$, so the minimum is $\boxed{36}$.
+
+- id: al-025
+  topic: algebra
+  lesson: polynomials-functions
+  title: Even coefficients
+  level: AMC 12
+  difficulty: 3
+  statement: When $(x^2 - 3x + 1)^5$ is expanded, what is the sum of the coefficients of the even powers of $x$ (including the constant term)?
+  choices: ['$1561$', '$1562$', '$1563$', '$3124$', '$3125$']
+  answer: B
+  hints:
+    - Compare $P(1)$ and $P(-1)$.
+  solution: |
+    Let $P(x) = (x^2 - 3x + 1)^5$. Then $P(1) = (-1)^5 = -1$ and $P(-1) = 5^5 = 3125$. Adding them cancels the odd powers and doubles the even ones, so the answer is $\frac{-1 + 3125}{2} = \boxed{1562}$.
