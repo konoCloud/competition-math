@@ -3,7 +3,13 @@ import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import TopicProgress from '../components/TopicProgress.astro';
 import { topics } from '../data/topics';
-import { problemsForTopic } from '../lib/problems';
+import { problemsForTopic, allProblems } from '../lib/problems';
+const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
+// A fixed shuffled order of every problem; the day of the year picks one.
+const daily = allProblems()
+  .map((p, i) => ({ id: p.id, t: p.title, l: p.level, c: names[p.topic], k: (i * 2654435761) % 4294967296 }))
+  .sort((a, b) => a.k - b.k)
+  .map(({ k, ...rest }) => rest);
 ---
 <Base title="Home">
   <section class="hero">
@@ -15,6 +21,18 @@ import { problemsForTopic } from '../lib/problems';
       <a class="btn" href={u('/contests/')}>Past AMC and AIME tests</a>
     </div>
   </section>
+
+  <section class="potd card" id="potd">
+    <div class="potd-head">
+      <p class="eyebrow">Problem of the day · <span id="potd-date"></span></p>
+      <span class="muted" id="potd-meta"></span>
+    </div>
+    <h3 id="potd-title">Loading today's problem…</h3>
+    <div class="prose" id="potd-statement"></div>
+    <p><a class="btn primary" id="potd-link" href={u('/topics/')}>Solve it</a> <span class="muted small">A new problem every day, with hints and a full solution.</span></p>
+  </section>
+  <script is:inline type="application/json" id="potd-data" set:html={JSON.stringify(daily)} />
+  <p id="potd-base" data-base={u('/problems/')} hidden></p>
 
   <h2>Topics</h2>
   <div class="grid">
@@ -51,4 +69,25 @@ import { problemsForTopic } from '../lib/problems';
   .cta .btn { padding: 0.6rem 1.1rem; font-size: 1rem; }
   h2 { margin-top: 2.5rem; }
   .steps li { margin: 0.4rem 0; }
+  .potd { margin-top: 1.5rem; border-color: var(--accent); }
+  .potd-head { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; align-items: baseline; }
+  .potd h3 { margin: 0.2rem 0 0.4rem; }
+  .small { font-size: 0.85rem; }
 </style>
+<script>
+  const list: { id: string; t: string; l: string; c: string }[] = JSON.parse(document.getElementById('potd-data')!.textContent!);
+  const base = document.getElementById('potd-base')!.dataset.base!;
+  const now = new Date();
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const p = list[day % list.length];
+  const href = `${base}${p.id}/`;
+  document.getElementById('potd-date')!.textContent = now.toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+  document.getElementById('potd-title')!.textContent = p.t;
+  document.getElementById('potd-meta')!.textContent = `${p.c} · ${p.l}`;
+  (document.getElementById('potd-link') as HTMLAnchorElement).href = href;
+  fetch(href).then((r) => r.text()).then((html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const st = doc.querySelector('.problem .statement');
+    if (st) document.getElementById('potd-statement')!.innerHTML = st.innerHTML;
+  }).catch(() => {});
+</script>

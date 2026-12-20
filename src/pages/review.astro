@@ -1,0 +1,63 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import { allProblems } from '../lib/problems';
+import { topics } from '../data/topics';
+const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
+const index = Object.fromEntries(allProblems().map((p) => [p.id, { t: p.title, l: p.level, c: names[p.topic] }]));
+---
+<Base title="Review" description="Go back over the problems you missed, the ones you needed the solution for, and the ones you solved a while ago.">
+  <h1>Review</h1>
+  <p class="lead muted">Strong contest scores come from going back to what you got wrong. This page collects, from your progress in this browser:</p>
+  <ul class="muted">
+    <li><strong>Missed</strong>: problems you answered wrong and haven't solved yet.</li>
+    <li><strong>Needed the solution</strong>: problems where you opened the solution first. Try them again from memory after a day.</li>
+    <li><strong>Due for a refresh</strong>: problems you solved more than two weeks ago.</li>
+  </ul>
+  <div id="empty" class="card" hidden>
+    <p><strong>Nothing to review yet.</strong> Work through some practice problems or a mock contest, and anything you miss shows up here.</p>
+    <p><a class="btn primary" href={u('/topics/')}>Go to topics</a></p>
+  </div>
+  <div id="full" hidden>
+    <p><a class="btn primary" id="start" href="#">Start review session</a> <span class="muted" id="count"></span></p>
+    <section data-reason="missed"><h2>Missed <span class="n"></span></h2><ul class="list"></ul></section>
+    <section data-reason="revealed"><h2>Needed the solution <span class="n"></span></h2><ul class="list"></ul></section>
+    <section data-reason="stale"><h2>Due for a refresh <span class="n"></span></h2><ul class="list"></ul></section>
+  </div>
+  <script is:inline type="application/json" id="index" set:html={JSON.stringify(index)} />
+  <p id="base" data-base={u('/problems/')} hidden></p>
+</Base>
+<style>
+  .lead { font-size: 1.05rem; }
+  .list { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+  .list li a { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
+  .list li a:hover { border-color: var(--accent); }
+  .list .meta { margin-left: auto; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  h2 .n { color: var(--muted); font-weight: 400; font-size: 1rem; }
+</style>
+<script>
+  import { reviewQueue } from '../lib/review';
+  const index: Record<string, { t: string; l: string; c: string }> = JSON.parse(document.getElementById('index')!.textContent!);
+  const base = document.getElementById('base')!.dataset.base!;
+  const queue = reviewQueue().filter((q) => index[q.id]);
+  if (!queue.length) document.getElementById('empty')!.hidden = false;
+  else {
+    document.getElementById('full')!.hidden = false;
+    (document.getElementById('start') as HTMLAnchorElement).href = `${base}${queue[0].id}/?review`;
+    document.getElementById('count')!.textContent = `${queue.length} problem${queue.length === 1 ? '' : 's'} to review`;
+    document.querySelectorAll<HTMLElement>('section[data-reason]').forEach((sec) => {
+      const items = queue.filter((q) => q.reason === sec.dataset.reason);
+      if (!items.length) { sec.hidden = true; return; }
+      sec.querySelector('.n')!.textContent = `(${items.length})`;
+      const ul = sec.querySelector('ul')!;
+      for (const q of items) {
+        const p = index[q.id];
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = `${base}${q.id}/?review`;
+        const title = document.createElement('span'); title.textContent = p.t;
+        const meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = `${p.c} · ${p.l}`;
+        a.append(title, meta); li.append(a); ul.append(li);
+      }
+    });
+  }
+</script>

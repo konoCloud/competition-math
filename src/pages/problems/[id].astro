@@ -1,0 +1,60 @@
+---
+import { u } from '../../lib/url';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProblemCard from '../../components/ProblemCard.astro';
+import { allProblems, problemsForTopic, renderProblem } from '../../lib/problems';
+import { getTopic } from '../../data/topics';
+
+export function getStaticPaths() {
+  return allProblems().map((p) => ({ params: { id: p.id } }));
+}
+const { id } = Astro.params;
+const base = allProblems().find((p) => p.id === id)!;
+const p = await renderProblem(base);
+const topic = getTopic(p.topic)!;
+const inTopic = problemsForTopic(p.topic);
+const idx = inTopic.findIndex((q) => q.id === p.id);
+const prev = inTopic[idx - 1], next = inTopic[idx + 1];
+const lesson = p.lesson ? (await getCollection('lessons')).find((l) => l.id === `${p.topic}/${p.lesson}`) : undefined;
+const plain = p.statement.replace(/\$\$?/g, '').replace(/\\[a-z]+/g, ' ').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+const description = `${p.level} practice problem: ${plain.slice(0, 140)}${plain.length > 140 ? '…' : ''} Free hints and a full solution.`;
+---
+<Base title={`${p.title} (${p.level})`} description={description}>
+  <p class="eyebrow">
+    <a href={u(`/topics/${topic.slug}/`)}>{topic.name}</a>
+    {lesson && <> · <a href={u(`/topics/${lesson.id}/`)}>Lesson: {lesson.data.title}</a></>}
+  </p>
+  <div id="review-banner" class="review-banner" hidden>
+    <span>Review session · <span id="review-left"></span></span>
+    <a class="btn" id="review-next" href={u('/review/')} data-problems={u('/problems/')} data-review={u('/review/')}>Next review problem</a>
+  </div>
+  <ProblemCard p={p} n={idx + 1} />
+  <nav class="pnav">
+    {prev ? <a class="btn" href={u(`/problems/${prev.id}/`)}>← {prev.title}</a> : <span />}
+    {next && <a class="btn" href={u(`/problems/${next.id}/`)}>{next.title} →</a>}
+  </nav>
+  <p class="muted small">Problem {idx + 1} of {inTopic.length} in {topic.name}. <a href={u(`/topics/${topic.slug}/#practice`)}>See all of them</a>.</p>
+</Base>
+<style>
+  .pnav { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+  .small { font-size: 0.88rem; }
+  .review-banner { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.6rem 0.9rem; margin: 0.8rem 0; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 10px; font-weight: 600; }
+</style>
+<script>
+  import { reviewQueue } from '../../lib/review';
+  const params = new URLSearchParams(location.search);
+  if (params.has('review')) {
+    const banner = document.getElementById('review-banner')!;
+    const here = location.pathname.split('/').filter(Boolean).pop()!;
+    const update = () => {
+      const queue = reviewQueue().filter((q) => q.id !== here);
+      document.getElementById('review-left')!.textContent = queue.length ? `${queue.length} more after this one` : 'last one';
+      const next = document.getElementById('review-next') as HTMLAnchorElement;
+      if (queue.length) { next.href = `${next.dataset.problems}${queue[0].id}/?review`; next.textContent = 'Next review problem'; }
+      else { next.href = next.dataset.review!; next.textContent = 'Finish review'; }
+    };
+    banner.hidden = false; update();
+    window.addEventListener('cm-progress', update);
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import type { RenderedProblem } from '../lib/problems';
+import { u } from '../lib/url';
 interface Props { p: RenderedProblem; n: number }
 const { p, n } = Astro.props;
 const levelClass = p.level.toLowerCase().replace(' ', '-');
@@ -14,7 +15,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     <span class="diff" title={`Difficulty ${p.difficulty} of 5`} aria-label={`Difficulty ${p.difficulty} of 5`}>
       {[1, 2, 3, 4, 5].map((i) => <i class={i <= p.difficulty ? 'on' : ''}></i>)}
     </span>
-    <span class="title">{p.title}</span>
+    <a class="title" href={u(`/problems/${p.id}/`)}>{p.title}</a>
     <span class="status" aria-live="polite"></span>
   </header>
 
@@ -65,7 +66,8 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
   .problem.solved { border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
   header { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-size: 0.9rem; }
   .num { font-family: var(--mono); color: var(--muted); }
-  .title { font-weight: 600; }
+  .title { font-weight: 600; color: inherit; text-decoration: none; }
+  a.title:hover { text-decoration: underline; }
   .diff { display: inline-flex; gap: 2px; }
   .diff i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
   .diff i.on { background: var(--accent); }
@@ -76,8 +78,8 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
   .choices { border: 0; padding: 0; margin: 0 0 0.6rem; display: grid; gap: 0.35rem; }
   .choice { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
   .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-  .choice.right { border-color: var(--good); background: var(--good-soft); }
-  .choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .choice.right, .choice.right:has(input:checked) { border-color: var(--good); background: var(--good-soft); }
+  .choice.wrong, .choice.wrong:has(input:checked) { border-color: var(--bad); background: var(--bad-soft); }
   .letter { font-weight: 600; min-width: 2em; }
   .aime-input { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.6rem; }
   .aime-input input { font: inherit; font-family: var(--mono); font-size: 1.2rem; width: 6ch; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); letter-spacing: 0.1em; }
@@ -131,10 +133,15 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
       const right = given === String(answer);
       const prev = getProgress()[id];
       const attempts = (prev?.attempts ?? 0) + (prev?.status === 'solved' ? 0 : 1);
+      // A problem only counts as solved if the solution wasn't opened first,
+      // or was last opened more than 12 hours ago (solving it again from memory later counts).
+      const recentlyRevealed = !!prev?.revealed && Date.now() - (prev.revealedAt ?? 0) < 12 * 3600000;
       if (prev?.status !== 'solved') {
-        // A problem only counts as solved if the solution wasn't opened first.
-        const solved = right && !prev?.revealed;
-        setEntry(id, { status: solved ? 'solved' : 'attempted', attempts, revealed: prev?.revealed, solvedAt: solved ? Date.now() : undefined });
+        const solved = right && !recentlyRevealed;
+        setEntry(id, { ...prev, status: solved ? 'solved' : 'attempted', attempts, solvedAt: solved ? Date.now() : undefined });
+      } else if (right) {
+        // Re-solving an old problem resets its review clock.
+        setEntry(id, { ...prev, solvedAt: Date.now() });
       }
       card.querySelectorAll('.choice').forEach((c) => c.classList.remove('right', 'wrong'));
       if (card.dataset.kind === 'mc') {
@@ -143,7 +150,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
       }
       fb.className = `feedback ${right ? 'right' : 'wrong'}`;
       fb.textContent = right
-        ? prev?.revealed && prev.status !== 'solved' ? 'Correct, but the solution was opened first, so this one is not counted as solved.' : 'Correct! Read the solution to compare methods.'
+        ? recentlyRevealed && prev?.status !== 'solved' ? 'Correct, but the solution was opened in the last 12 hours, so this one is not counted as solved yet. Come back tomorrow and try it from memory.' : 'Correct! Read the solution to compare methods.'
         : 'Not quite. Try again, or open a hint.';
       showStatus(card);
     });
@@ -152,7 +159,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
       const d = ev.currentTarget as HTMLDetailsElement;
       const prev = getProgress()[id];
       if (d.open && prev?.status !== 'solved') {
-        setEntry(id, { status: 'attempted', attempts: prev?.attempts ?? 0, revealed: true });
+        setEntry(id, { status: 'attempted', attempts: prev?.attempts ?? 0, revealed: true, revealedAt: Date.now() });
         showStatus(card);
       }
     });

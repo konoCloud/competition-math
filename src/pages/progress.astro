@@ -8,7 +8,7 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
 ---
 <Base title="My progress">
   <h1>My progress</h1>
-  <p class="muted">Your progress is saved in this browser only. Clearing site data or switching devices starts fresh.</p>
+  <p class="muted">Your progress is saved in this browser only. Clearing site data or switching devices starts fresh. Missed something? The <a href={u("/review/")}>review page</a> collects every problem worth another look.</p>
   <div class="stats">
     <div class="card"><p class="eyebrow">Solved</p><p class="big" id="n-solved">0</p></div>
     <div class="card"><p class="eyebrow">Attempted</p><p class="big" id="n-tried">0</p></div>
@@ -19,7 +19,7 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
     <tbody>
       {problems.map((p) => (
         <tr data-id={p.id}>
-          <td><a href={u(`/topics/${p.topic}/#${p.id}`)}>{p.title}</a></td>
+          <td><a href={u(`/problems/${p.id}/`)}>{p.title}</a></td>
           <td>{names[p.topic]}</td><td>{p.level}</td><td class="st muted">Not started</td>
         </tr>
       ))}
