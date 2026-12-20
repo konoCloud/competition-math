@@ -34,6 +34,15 @@
   level: AMC 10
   difficulty: 2
   statement: Chords $\overline{AB}$ and $\overline{CD}$ of a circle meet at a point $P$ inside the circle. If $AP = 4$, $PB = 9$ and $CP = 3$, what is $CD$?
+  figure:
+    points:
+      P: [0, 0]
+      A: [-4, 0]
+      B: [9, 0]
+      C: circ P 3 63
+      D: circ P 12 243
+    draw: [circle3 A B C, A-B, C-D]
+    labels: {P: se}
   choices: ['$12$', '$13$', '$14$', '$15$', '$16$']
   answer: D
   hints:
@@ -48,6 +57,14 @@
   level: AMC 10
   difficulty: 2
   statement: In triangle $ABC$, points $D$ and $E$ lie on sides $\overline{AB}$ and $\overline{AC}$ with $\overline{DE} \parallel \overline{BC}$. If $AD = 4$, $DB = 6$ and the area of triangle $ADE$ is $8$, what is the area of quadrilateral $DBCE$?
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: on A B 0.4
+      E: on A C 0.4
+    draw: [fill D B C E, A-B-C-A, D-E]
   choices: ['$12$', '$20$', '$32$', '$42$', '$50$']
   answer: D
   hints:
@@ -94,6 +111,16 @@
   level: AMC 12
   difficulty: 2
   statement: Circles of radius $4$ and $9$ are externally tangent. A line is tangent to both circles at points $P$ and $Q$, and does not pass between them. What is $PQ$?
+  figure:
+    points:
+      _O1: [0, 4]
+      _O2: [12, 9]
+      P: [0, 0]
+      Q: [12, 0]
+      _L: [-5, 0]
+      _R: [23, 0]
+    draw: [circle _O1 4, circle _O2 9, _L-_R, ~_O1-P, ~_O2-Q]
+    labels: {P: s, Q: s}
   choices: ['$10$', '$11$', '$12$', '$13$', '$6\sqrt{5}$']
   answer: C
   hints:
@@ -111,6 +138,10 @@
   level: AIME
   difficulty: 3
   statement: In triangle $ABC$, $AB = 13$, $BC = 14$ and $CA = 15$. The bisector of angle $A$ meets $\overline{BC}$ at $D$. Find $4 \cdot AD^2$.
+  figure:
+    triangle: [14, 15, 13]
+    points: {D: on B C 0.4642857}
+    draw: [A-B-C-A, A-D]
   answer: 585
   hints:
     - The angle bisector theorem gives $BD$ and $DC$.
@@ -218,6 +249,14 @@
   difficulty: 2
   statement: >-
     Triangle $ABC$ has area $60$. Point $D$ lies on $\overline{BC}$ with $BD : DC = 2 : 3$, and $E$ is the midpoint of $\overline{AD}$. What is the area of triangle $BED$?
+  figure:
+    points:
+      A: [2, 7]
+      B: [0, 0]
+      C: [10, 0]
+      D: on B C 0.4
+      E: mid A D
+    draw: [fill B E D, A-B-C-A, A-D, B-E]
   choices: ['$10$', '$12$', '$15$', '$18$', '$24$']
   answer: B
   hints:
@@ -246,6 +285,14 @@
   level: AMC 10
   difficulty: 2
   statement: From a point $P$ outside a circle, a line meets the circle at $A$ and then at $B$, with $PA = 4$ and $AB = 12$. A second line from $P$ is tangent to the circle at $T$. What is $PT$?
+  figure:
+    points:
+      P: [0, 0]
+      A: [4, 0]
+      B: [16, 0]
+      _O: [10, 5]
+      T: circ P 8 70.8774
+    draw: [circle _O 7.81025, P-B, P-T]
   choices: ['$6$', '$4\sqrt{3}$', '$8$', '$4\sqrt{5}$', '$10$']
   answer: C
   hints:
@@ -260,6 +307,14 @@
   level: AIME
   difficulty: 4
   statement: A right triangle has legs of length $20$ and $21$. A circle with its center on the hypotenuse is tangent to both legs. Its radius is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  figure:
+    points:
+      C: [0, 0]
+      A: [20, 0]
+      B: [0, 21]
+      O: [10.2439, 10.2439]
+    draw: [circle O 10.2439, C-A-B-C, right A C B]
+    labels: {O: ne}
   answer: 461
   hints:
     - Connect the center to the right-angle vertex. That splits the triangle into two triangles whose heights are both the radius.
@@ -305,6 +360,12 @@
   level: AMC 12
   difficulty: 2
   statement: In triangle $ABC$, $\angle A = 45^\circ$, $\angle B = 60^\circ$ and $BC = 6\sqrt{2}$. What is $AC$?
+  figure:
+    points:
+      A: [0, 0]
+      B: [11.5911, 0]
+      C: [7.3485, 7.3485]
+    draw: [A-B-C-A]
   choices: ['$6$', '$6\sqrt{2}$', '$6\sqrt{3}$', '$12$', '$4\sqrt{6}$']
   answer: C
   hints:
@@ -363,6 +424,14 @@
   level: AIME
   difficulty: 4
   statement: A right circular cone has base radius $6$ and height $8$. A sphere sits inside the cone, tangent to the base and to the cone's side all the way around. The volume of the sphere is $k\pi$. Find $k$.
+  figure:
+    points:
+      _A: [0, 8]
+      _B: [-6, 0]
+      _C: [6, 0]
+      _O: [0, 3]
+    draw: [_B-_C-_A-_B, circle _O 3, ~_A-_O]
+    caption: Cross-section through the cone's axis
   answer: 36
   hints:
     - Slice the cone through its axis. The sphere becomes the inscribed circle of a triangle.
@@ -406,6 +475,14 @@
   level: AMC 12
   difficulty: 2
   statement: In a right triangle, the altitude to the hypotenuse divides the hypotenuse into segments of length $4$ and $9$. What is the area of the triangle?
+  figure:
+    points:
+      A: [0, 0]
+      B: [13, 0]
+      H: [4, 0]
+      C: [4, 6]
+    draw: [A-B-C-A, C-H, right C H B, right A C B]
+    labels: {H: s}
   choices: ['$26$', '$36$', '$39$', '$52$', '$78$']
   answer: C
   hints:
@@ -451,6 +528,13 @@
   level: AMC 10
   difficulty: 2
   statement: An isosceles trapezoid has parallel sides of length $8$ and $20$ and legs of length $10$. What is its area?
+  figure:
+    points:
+      A: [0, 0]
+      B: [20, 0]
+      C: [14, 8]
+      D: [6, 8]
+    draw: [A-B-C-D-A]
   choices: ['$96$', '$104$', '$112$', '$120$', '$140$']
   answer: C
   hints:
@@ -465,6 +549,15 @@
   level: AIME
   difficulty: 3
   statement: Triangle $ABC$ has area $120$. Points $D$, $E$, $F$ lie on sides $\overline{BC}$, $\overline{CA}$, $\overline{AB}$ with $\frac{BD}{DC} = \frac{CE}{EA} = \frac{AF}{FB} = \frac{1}{2}$. Find the area of triangle $DEF$.
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: on B C 0.33333
+      E: on C A 0.33333
+      F: on A B 0.33333
+    draw: [fill D E F, A-B-C-A, D-E-F-D]
   answer: 40
   hints:
     - Subtract the three corner triangles $AFE$, $BDF$, $CED$ from the whole.
@@ -621,6 +714,15 @@
   difficulty: 2
   statement: >-
     In triangle $ABC$, point $D$ lies on $\overline{BC}$ with $BD : DC = 2 : 1$, and $E$ is the midpoint of $\overline{AC}$. Segments $\overline{AD}$ and $\overline{BE}$ meet at $P$. What is $\dfrac{AP}{PD}$?
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: on B C 0.66667
+      E: mid A C
+      P: meet A D B E
+    draw: [A-B-C-A, A-D, B-E]
   choices: ['$\frac{1}{2}$', '$1$', '$\frac{3}{2}$', '$2$', '$3$']
   answer: C
   hints:
@@ -635,6 +737,16 @@
   level: AMC 12
   difficulty: 2
   statement: Cevians $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ of triangle $ABC$ meet at one point. If $\frac{BD}{DC} = 2$ and $\frac{CE}{EA} = 3$, what is $\frac{AF}{FB}$?
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: on B C 0.66667
+      E: on C A 0.75
+      P: meet A D B E
+      F: meet C P A B
+    draw: [A-B-C-A, A-D, B-E, C-F]
   choices: ['$\frac{1}{6}$', '$\frac{1}{3}$', '$\frac{2}{3}$', '$\frac{3}{2}$', '$6$']
   answer: A
   hints:
@@ -650,6 +762,16 @@
   difficulty: 3
   statement: >-
     Triangle $ABC$ has area $120$. Point $D$ is on $\overline{BC}$ with $BD : DC = 1 : 2$, and $E$ is the midpoint of $\overline{AC}$. Segments $\overline{AD}$ and $\overline{BE}$ meet at $P$. Find the area of triangle $APB$.
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: on B C 0.33333
+      E: mid A C
+      P: meet A D B E
+    labels: {P: w}
+    draw: [fill A P B, A-B-C-A, A-D, B-E]
   answer: 30
   hints:
     - >-
@@ -667,6 +789,15 @@
   difficulty: 4
   statement: >-
     In triangle $ABC$ with $AB = 150$, $D$ is the midpoint of $\overline{BC}$ and $E$ is the point on $\overline{AC}$ with $AE : EC = 2 : 1$. Line $DE$ meets line $AB$ at a point $F$. Find $BF$.
+  figure:
+    points:
+      A: [0, 0]
+      B: [6, 0]
+      C: [2, 5]
+      D: mid B C
+      E: on A C 0.66667
+      F: meet D E A B
+    draw: [A-B-C-A, ~B-F, E-F]
   answer: 150
   hints:
     - $F$ lies on the extension of $\overline{AB}$. Apply Menelaus to triangle $ABC$ and line $DEF$.
@@ -682,6 +813,15 @@
   difficulty: 3
   statement: >-
     In triangle $ABC$, $D$ is the midpoint of $\overline{BC}$, and $E$ is on $\overline{AC}$ with $AE : EC = 1 : 2$. Segments $\overline{AD}$ and $\overline{BE}$ meet at $P$. What is $\dfrac{AP}{PD}$?
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: mid B C
+      E: on A C 0.33333
+      P: meet A D B E
+    draw: [A-B-C-A, A-D, B-E]
   choices: ['$\frac{1}{2}$', '$\frac{2}{3}$', '$1$', '$\frac{3}{2}$', '$2$']
   answer: C
   hints:
@@ -698,6 +838,15 @@
   difficulty: 3
   statement: >-
     In triangle $ABC$, $F$ is on $\overline{AB}$ with $AF : FB = 1 : 3$ and $E$ is the midpoint of $\overline{AC}$. Segments $\overline{BE}$ and $\overline{CF}$ meet at $P$. If $\frac{CP}{PF} = \frac{m}{n}$ in lowest terms, find $m + n$.
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      F: on A B 0.25
+      E: mid A C
+      P: meet B E C F
+    draw: [A-B-C-A, B-E, C-F]
   answer: 7
   hints:
     - >-
@@ -809,6 +958,16 @@
   level: AMC 12
   difficulty: 3
   statement: Two circles have radii $5$ and $3$, and their centers are $10$ apart. A line is tangent to both circles, and both circles are on the same side of it. How far apart are the two points of tangency?
+  figure:
+    points:
+      _O1: [0, 5]
+      _O2: [9.79796, 3]
+      P: [0, 0]
+      Q: [9.79796, 0]
+      _L: [-6, 0]
+      _R: [14, 0]
+    draw: [circle _O1 5, circle _O2 3, _L-_R, ~_O1-P, ~_O2-Q]
+    labels: {P: s, Q: s}
   choices: ['$6$', '$4\sqrt{6}$', '$8$', '$2\sqrt{26}$', '$10$']
   answer: B
   hints:
@@ -825,6 +984,16 @@
   level: AMC 12
   difficulty: 3
   statement: Triangle $ABC$ has $A = (0, 0)$, $B = (14, 0)$ and $C = (5, 12)$. Let $H$ be the point where the three altitudes meet. What is $CH$?
+  figure:
+    points:
+      A: [0, 0]
+      B: [14, 0]
+      C: [5, 12]
+      _D: foot A B C
+      _F: foot C A B
+      H: meet A _D C _F
+    draw: [A-B-C-A, ~A-_D, ~C-_F, right C _F B]
+    labels: {H: e}
   choices: ['$7$', '$\frac{15}{2}$', '$\frac{33}{4}$', '$\frac{17}{2}$', '$9$']
   answer: C
   hints:
@@ -842,6 +1011,15 @@
   difficulty: 3
   statement: >-
     Triangle $ABC$ has area $120$. Point $D$ lies on $BC$ with $BD : DC = 1 : 2$, point $F$ lies on $AC$ with $AF : FC = 1 : 3$, and $E$ is the midpoint of $AD$. What is the area of triangle $DEF$?
+  figure:
+    points:
+      A: [1, 7]
+      B: [0, 0]
+      C: [9, 0]
+      D: on B C 0.33333
+      F: on A C 0.25
+      E: mid A D
+    draw: [fill D E F, A-B-C-A, A-D, D-F-E]
   choices: ['$8$', '$10$', '$12$', '$15$', '$20$']
   answer: B
   hints:
@@ -876,6 +1054,15 @@
   difficulty: 4
   statement: >-
     In triangle $ABC$, point $D$ lies on $BC$ with $BD : DC = 3 : 2$, and point $E$ lies on $AC$ with $AE : EC = 1 : 2$. Segments $AD$ and $BE$ meet at $P$. What is $\dfrac{AP}{PD}$?
+  figure:
+    points:
+      A: [3, 8]
+      B: [0, 0]
+      C: [11, 0]
+      D: on B C 0.6
+      E: on A C 0.33333
+      P: meet A D B E
+    draw: [A-B-C-A, A-D, B-E]
   choices: ['$\frac{2}{3}$', '$\frac{3}{4}$', '$\frac{5}{6}$', '$\frac{6}{5}$', '$\frac{3}{2}$']
   answer: C
   hints:
@@ -926,6 +1113,10 @@
   level: AIME
   difficulty: 3
   statement: In triangle $ABC$, $AB = 12$, $AC = 18$ and $BC = 20$. The bisector of angle $A$ meets $BC$ at $D$. Find $AD^2$.
+  figure:
+    triangle: [20, 18, 12]
+    points: {D: on B C 0.4}
+    draw: [A-B-C-A, A-D]
   answer: 120
   hints:
     - >-
@@ -959,6 +1150,13 @@
   level: AIME
   difficulty: 3
   statement: Quadrilateral $ABCD$ is inscribed in a circle, with $AB = 25$, $BC = 39$, $CD = 52$ and $DA = 60$. Find $AC$.
+  figure:
+    points:
+      A: [32.5, 0]
+      B: [22.8846, 23.0769]
+      C: [-15.7462, 28.4308]
+      D: [-22.8846, -23.0769]
+    draw: [circle3 A B C, A-B-C-D-A, ~A-C, ~B-D]
   answer: 56
   hints:
     - Check $25^2 + 60^2$ and $39^2 + 52^2$. What does that say about $BD$?

@@ -121,3 +121,13 @@ a.card:hover { border-color: var(--accent); }
 .prose th { background: var(--paper); }
 
 [hidden] { display: none !important; }
+
+/* Diagrams drawn by src/lib/figure.ts */
+.fig { margin: 0.9rem 0 0.4rem; text-align: center; color: var(--ink); }
+.fig svg { max-width: 100%; height: auto; overflow: visible; }
+.fig polyline, .fig circle { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.fig .fig-thin { stroke-width: 1.1; }
+.fig .fig-dot { fill: currentColor; stroke: none; }
+.fig .fig-fill { fill: var(--accent-soft); stroke: none; }
+.fig text { font-family: var(--serif); font-style: italic; font-size: 15px; fill: currentColor; }
+.fig figcaption { font-size: 0.82rem; color: var(--muted); }

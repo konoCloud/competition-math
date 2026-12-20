@@ -1,5 +1,6 @@
 import { parse } from 'yaml';
 import { md, mdInline } from './markdown';
+import { renderFigure, type FigureSpec } from './figure';
 
 export type Level = 'AMC 10' | 'AMC 12' | 'AIME';
 export const LEVELS: Level[] = ['AMC 10', 'AMC 12', 'AIME'];
@@ -20,6 +21,8 @@ export interface Problem {
   hints: string[];
   solution: string;
   source: string;
+  /** Optional diagram, drawn to scale at build time (see src/lib/figure.ts). */
+  figure?: FigureSpec;
 }
 
 export interface RenderedProblem extends Problem {
@@ -74,7 +77,7 @@ export const problemsForTopic = (topic: string) => allProblems().filter((p) => p
 export async function renderProblem(p: Problem): Promise<RenderedProblem> {
   return {
     ...p,
-    statementHtml: await md(p.statement),
+    statementHtml: (await md(p.statement)) + (p.figure ? renderFigure(p.figure, p.id) : ''),
     choicesHtml: p.choices ? await Promise.all(p.choices.map(mdInline)) : undefined,
     hintsHtml: await Promise.all(p.hints.map(md)),
     solutionHtml: await md(p.solution),
