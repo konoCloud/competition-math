@@ -1,0 +1,70 @@
+---
+import { u } from '../lib/url';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Adaptive practice" description="Practice that adapts to you: each new problem is chosen from your results so far, right at the edge of what you can do.">
+  <h1>Adaptive practice</h1>
+  <p class="practice-lead muted">Each problem is picked from your results so far, in practice, review and mock contests. Problems are chosen right at the edge of your current level, where you solve about half of them. That is where learning is fastest.</p>
+
+  <div class="card picker">
+    <p class="eyebrow">What to practice</p>
+    <div class="topics" role="radiogroup" aria-label="Topic">
+      <label><input type="radio" name="topic" value="all" checked /> Mix, focused on my weakest topic</label>
+      <label><input type="radio" name="topic" value="counting-probability" /> Counting & Probability</label>
+      <label><input type="radio" name="topic" value="algebra" /> Algebra</label>
+      <label><input type="radio" name="topic" value="number-theory" /> Number Theory</label>
+      <label><input type="radio" name="topic" value="geometry" /> Geometry</label>
+    </div>
+    <p><button type="button" class="primary" id="go" disabled>Loading…</button></p>
+  </div>
+
+  <h2>Your level by topic</h2>
+  <p class="muted small" id="note"></p>
+  <div id="skills" class="skills"></div>
+  <div class="scale muted small"><span>AMC 10</span><span>AMC 12</span><span>AIME</span></div>
+  <p class="muted small">Estimated from problems you have answered in this browser. A new student starts around a harder AMC 10 problem, and the estimate sharpens with every answer.</p>
+  <p id="data" data-index={u('/problem-index.json')} data-problems={u('/problems/')} hidden></p>
+</Base>
+<style is:global>
+  .practice-lead { font-size: 1.05rem; max-width: 65ch; }
+  .picker.card { margin: 1.2rem 0 2rem; }
+  .picker .topics { display: grid; gap: 0.4rem; margin: 0.6rem 0 1rem; }
+  .picker .topics label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+  .skills { display: grid; gap: 0.9rem; margin-top: 0.8rem; }
+  .skills .row { display: grid; grid-template-columns: 16rem 1fr; gap: 0.8rem; align-items: center; }
+  .skills .row .name { font-weight: 600; }
+  .skills .row .desc { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+  .skills .track { position: relative; height: 12px; border-radius: 99px; background: linear-gradient(90deg, var(--line) 0 33.3%, color-mix(in srgb, var(--line) 70%, var(--paper)) 33.3% 66.6%, var(--line) 66.6%); }
+  .skills .fill { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--accent); }
+  .scale { display: grid; grid-template-columns: 16rem 1fr 1fr 1fr; gap: 0 0.8rem; margin-top: 0.3rem; }
+  .scale span:first-child { grid-column: 2; }
+  .small { font-size: 0.85rem; }
+  @media (max-width: 640px) { .skills .row { grid-template-columns: 1fr; gap: 0.3rem; } .scale { grid-template-columns: 1fr 1fr 1fr; } .scale span:first-child { grid-column: 1; } }
+</style>
+<script>
+  import { estimateSkills, describe, pickNext, TOPIC_NAMES, type IndexItem } from '../lib/adaptive';
+  const data = document.getElementById('data')!.dataset;
+  const go = document.getElementById('go') as HTMLButtonElement;
+  const saved = localStorage.getItem('cm-adaptive-topic');
+  if (saved) document.querySelector<HTMLInputElement>(`input[name=topic][value="${saved}"]`)?.click();
+
+  fetch(data.index!).then((r) => r.json()).then((index: IndexItem[]) => {
+    const skills = estimateSkills(index);
+    const total = skills.reduce((s, x) => s + x.seen, 0);
+    document.getElementById('note')!.textContent = total ? `Based on ${total} problem${total === 1 ? '' : 's'} you have answered.` : 'No answers yet, so these are starting guesses.';
+    document.getElementById('skills')!.innerHTML = skills.map((s) => `
+      <div class="row">
+        <div class="name">${TOPIC_NAMES[s.topic]}<br><span class="desc">${describe(s.skill)} · ${s.seen ? `${s.solved} of ${s.seen} solved` : 'no answers yet'}</span></div>
+        <div class="track" role="img" aria-label="${TOPIC_NAMES[s.topic]} level: ${describe(s.skill)}"><div class="fill" style="width:${Math.min(100, Math.max(3, (s.skill / 15) * 100)).toFixed(1)}%"></div></div>
+      </div>`).join('');
+    go.disabled = false; go.textContent = 'Start practicing';
+    go.addEventListener('click', () => {
+      const topic = document.querySelector<HTMLInputElement>('input[name=topic]:checked')!.value;
+      localStorage.setItem('cm-adaptive-topic', topic);
+      const next = pickNext(index, topic);
+      if (!next) { go.textContent = 'You have solved every problem here!'; return; }
+      sessionStorage.setItem('cm-adaptive-reason', next.reason);
+      location.href = `${data.problems}${next.item.id}/?adaptive=${topic}`;
+    });
+  });
+</script>

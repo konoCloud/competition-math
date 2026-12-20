@@ -29,6 +29,10 @@ const description = `${p.level} practice problem: ${plain.slice(0, 140)}${plain.
     <span>Review session · <span id="review-left"></span></span>
     <a class="btn" id="review-next" href={u('/review/')} data-problems={u('/problems/')} data-review={u('/review/')}>Next review problem</a>
   </div>
+  <div id="adaptive-banner" class="review-banner adaptive" hidden data-index={u('/problem-index.json')} data-problems={u('/problems/')}>
+    <span><span class="tag">Adaptive practice</span> <span id="adaptive-reason"></span></span>
+    <button type="button" id="adaptive-next">Skip this one</button>
+  </div>
   <ProblemCard p={p} n={idx + 1} />
   <nav class="pnav">
     {prev ? <a class="btn" href={u(`/problems/${prev.id}/`)}>← {prev.title}</a> : <span />}
@@ -39,10 +43,35 @@ const description = `${p.level} practice problem: ${plain.slice(0, 140)}${plain.
 <style>
   .pnav { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
   .small { font-size: 0.88rem; }
+  .adaptive { font-weight: 400; }
+  .adaptive .tag { font-weight: 700; }
   .review-banner { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.6rem 0.9rem; margin: 0.8rem 0; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 10px; font-weight: 600; }
 </style>
 <script>
   import { reviewQueue } from '../../lib/review';
+  import { pickNext, type IndexItem } from '../../lib/adaptive';
+  import { getProgress } from '../../lib/progress';
+  const adaptiveTopic = new URLSearchParams(location.search).get('adaptive');
+  if (adaptiveTopic) {
+    const banner = document.getElementById('adaptive-banner')!;
+    const btn = document.getElementById('adaptive-next') as HTMLButtonElement;
+    const here = location.pathname.split('/').filter(Boolean).pop()!;
+    document.getElementById('adaptive-reason')!.textContent = sessionStorage.getItem('cm-adaptive-reason') ?? '';
+    banner.hidden = false;
+    const refresh = () => { const e = getProgress()[here]; btn.textContent = e ? 'Next problem' : 'Skip this one'; if (e) btn.classList.add('primary'); };
+    refresh(); window.addEventListener('cm-progress', refresh);
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const index: IndexItem[] = await (await fetch(banner.dataset.index!)).json();
+      const recent: string[] = JSON.parse(sessionStorage.getItem('cm-adaptive-recent') || '[]');
+      const avoid = [...new Set([here, ...recent])].slice(0, 20);
+      sessionStorage.setItem('cm-adaptive-recent', JSON.stringify(avoid));
+      const next = pickNext(index, adaptiveTopic, avoid);
+      if (!next) { btn.textContent = 'You have done every problem in this topic!'; return; }
+      sessionStorage.setItem('cm-adaptive-reason', next.reason);
+      location.href = `${banner.dataset.problems}${next.item.id}/?adaptive=${adaptiveTopic}`;
+    });
+  }
   const params = new URLSearchParams(location.search);
   if (params.has('review')) {
     const banner = document.getElementById('review-banner')!;

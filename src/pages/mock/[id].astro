@@ -44,7 +44,7 @@ const key = Buffer.from(JSON.stringify(problems.map((p) => String(p.answer)))).t
 
     <ol class="questions" id="questions" hidden>
       {problems.map((p, i) => (
-        <li class="q" data-i={i} data-topic={p.topic} id={`q${i + 1}`}>
+        <li class="q" data-i={i} data-topic={p.topic} data-pid={p.id} id={`q${i + 1}`}>
           <div class="q-head"><span class="qn">Problem {i + 1}</span><span class="mark"></span></div>
           <div class="prose" set:html={p.statementHtml} />
           {p.choicesHtml ? (
@@ -106,6 +106,7 @@ const key = Buffer.from(JSON.stringify(problems.map((p) => String(p.answer)))).t
 </style>
 
 <script>
+  import { getProgress, setEntry } from '../../lib/progress';
   const exam = document.getElementById('exam')!;
   const id = exam.dataset.id!, minutes = Number(exam.dataset.minutes), isAime = !!exam.dataset.aime, max = Number(exam.dataset.max);
   const answers: string[] = JSON.parse(atob(exam.dataset.key!));
@@ -192,6 +193,14 @@ const key = Buffer.from(JSON.stringify(problems.map((p) => String(p.answer)))).t
     fill();
     if (store && !s.submitted) {
       s.submitted = true; save();
+      // Count answered mock problems in overall progress, so review and adaptive practice can use them.
+      const prog = getProgress();
+      qs.forEach((q, i) => {
+        const pid = q.dataset.pid!, given = s.answers[i];
+        if (given === undefined || prog[pid]) return;
+        const right = given === answers[i];
+        setEntry(pid, { status: right ? 'solved' : 'attempted', attempts: 1, solvedAt: right ? Date.now() : undefined });
+      });
       const all = JSON.parse(localStorage.getItem('cm-mock-results') || '{}');
       const prev = all[id] ?? { best: 0, attempts: 0, max };
       all[id] = { best: Math.max(prev.best, score), attempts: prev.attempts + 1, max, last: score, at: Date.now() };
