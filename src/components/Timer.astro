@@ -98,6 +98,10 @@
     }),
   );
   window.addEventListener('storage', (e) => { if (e.key === KEY) { s = load(); paint(); } });
+  // Other parts of the page (like the past contests list) can start a countdown.
+  window.addEventListener('cm-timer-start', (e) => {
+    s = { duration: (e as CustomEvent<number>).detail, elapsed: 0, startedAt: Date.now() }; save(); paint();
+  });
   document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) root.open = false; });
   paint();
   setInterval(paint, 500);

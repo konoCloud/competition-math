@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import { pastTests, wikiLinks, type Contest } from '../data/contests';
+const tabs: Contest[] = ['AMC 10', 'AMC 12', 'AIME'];
+const slug = (c: string) => c.toLowerCase().replace(' ', '');
+---
+<Base title="Past contests" description="Every past AMC 10, AMC 12 and AIME, with a timer and a score tracker.">
+  <h1>Past contests</h1>
+  <p class="muted">Every AMC 10, AMC 12 and AIME since each contest began. Open a test, start the real time limit with one click, and log your score to track progress. The official problems belong to the MAA and are hosted with solutions on the AoPS Wiki.</p>
+
+  <div class="tabs" role="tablist">
+    {tabs.map((c, i) => (
+      <button type="button" role="tab" class={i === 0 ? 'primary' : ''} data-tab={slug(c)} aria-selected={i === 0 ? 'true' : 'false'}>
+        {c} <span class="n">({pastTests[c].length})</span>
+      </button>
+    ))}
+  </div>
+
+  {tabs.map((c, i) => (
+    <section class="panel" data-panel={slug(c)} hidden={i !== 0}>
+      <div class="summary card">
+        <div><p class="eyebrow">Tests taken</p><p class="big" data-stat="done">0</p></div>
+        <div><p class="eyebrow">Best score</p><p class="big" data-stat="best">–</p></div>
+        <div><p class="eyebrow">Average score</p><p class="big" data-stat="avg">–</p></div>
+        <div class="about-test">
+          <p class="eyebrow">Format</p>
+          <p>{c === 'AIME' ? '15 problems, 3 hours. Answers are integers 000 to 999. Score = number correct.' : '25 problems, 75 minutes. 6 points per correct answer, 1.5 per blank, 0 per wrong answer (max 150).'}</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Test</th><th>Open</th><th>Timer</th><th>Your score</th></tr></thead>
+        <tbody>
+          {pastTests[c].map((t) => {
+            const l = wikiLinks(t);
+            return (
+              <tr data-id={t.id} data-max={t.maxScore}>
+                <td class="name">{t.name}</td>
+                <td class="links">
+                  <a href={l.problems} target="_blank" rel="noopener" class="start-link" data-minutes={t.minutes}>Problems</a>
+                  <a href={l.answers} target="_blank" rel="noopener">Answers</a>
+                  <a href={l.solutions} target="_blank" rel="noopener">Solutions</a>
+                </td>
+                <td><button type="button" class="timed" data-minutes={t.minutes} data-href={l.problems}>Start {t.minutes === 75 ? '75 min' : '3 hr'}</button></td>
+                <td><input type="number" class="score" min="0" max={t.maxScore} step={t.contest === 'AIME' ? 1 : 1.5} placeholder={`/ ${t.maxScore}`} aria-label={`Score on ${t.name}`} /></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1.2rem 0; }
+  .tabs .n { opacity: 0.7; font-size: 0.8em; }
+  .summary { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 1.5rem; align-items: start; margin-bottom: 1rem; }
+  .summary p { margin: 0; }
+  .big { font-family: var(--serif); font-size: 1.7rem; color: var(--ink) !important; }
+  .about-test p:last-child { font-size: 0.85rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); }
+  th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  td.name { font-weight: 600; white-space: nowrap; }
+  .links a { margin-right: 0.7rem; }
+  .timed { font-size: 0.8rem; padding: 0.25rem 0.6rem; }
+  .score { width: 6.5em; font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+  tr.done td.name::after { content: ' ✓'; color: var(--good); }
+  @media (max-width: 640px) {
+    .summary { grid-template-columns: repeat(3, 1fr); }
+    .about-test { grid-column: 1 / -1; }
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+    td { border: 0; padding: 0; }
+  }
+</style>
+
+<script>
+  const KEY = 'cm-contest-scores';
+  const load = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  let scores = load();
+
+  function stats() {
+    document.querySelectorAll<HTMLElement>('.panel').forEach((panel) => {
+      const vals: number[] = [];
+      panel.querySelectorAll<HTMLElement>('tr[data-id]').forEach((tr) => {
+        const v = scores[tr.dataset.id!];
+        tr.classList.toggle('done', v !== undefined);
+        if (v !== undefined) vals.push(v);
+      });
+      const set = (k: string, v: string) => (panel.querySelector(`[data-stat="${k}"]`)!.textContent = v);
+      set('done', String(vals.length));
+      set('best', vals.length ? String(Math.max(...vals)) : '–');
+      set('avg', vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : '–');
+    });
+  }
+
+  document.querySelectorAll<HTMLTableRowElement>('tr[data-id]').forEach((tr) => {
+    const id = tr.dataset.id!, max = Number(tr.dataset.max);
+    const input = tr.querySelector<HTMLInputElement>('.score')!;
+    if (scores[id] !== undefined) input.value = String(scores[id]);
+    input.addEventListener('change', () => {
+      const v = input.value.trim() === '' ? NaN : Number(input.value);
+      if (Number.isNaN(v)) delete scores[id];
+      else scores[id] = Math.min(max, Math.max(0, v));
+      if (!Number.isNaN(v)) input.value = String(scores[id]);
+      localStorage.setItem(KEY, JSON.stringify(scores));
+      stats();
+    });
+    tr.querySelector<HTMLButtonElement>('.timed')!.addEventListener('click', (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      window.dispatchEvent(new CustomEvent('cm-timer-start', { detail: Number(b.dataset.minutes) * 60 }));
+      window.open(b.dataset.href, '_blank', 'noopener');
+    });
+  });
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => { x.classList.toggle('primary', x === t); x.setAttribute('aria-selected', String(x === t)); });
+    document.querySelectorAll<HTMLElement>('.panel').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.tab));
+    history.replaceState(null, '', `#${t.dataset.tab}`);
+  }));
+  const fromHash = location.hash.slice(1);
+  [...tabs].find((t) => t.dataset.tab === fromHash)?.click();
+  stats();
+</script>
