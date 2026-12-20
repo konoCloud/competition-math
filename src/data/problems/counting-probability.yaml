@@ -84,3 +84,142 @@
     Exactly two equal: the pattern $(x, x, y)$ with $2x + y = 60$, $y \ge 1$, $y \ne x$ gives $x = 1, \ldots, 29$ except $x = 20$, so $28$ choices. Each can be ordered in $3$ ways, giving $84$ ordered triples.
 
     That leaves $1711 - 1 - 84 = 1626$ ordered triples with three different values. Each set $\{a, b, c\}$ appears $6$ times, so the answer is $\dfrac{1626}{6} = \boxed{271}$.
+
+- id: cp-006
+  topic: counting-probability
+  lesson: counting-basics
+  title: Committee of letters
+  level: AMC 10
+  difficulty: 1
+  statement: How many distinct arrangements of the letters in $\text{COMMITTEE}$ are there?
+  choices: ['$5040$', '$22680$', '$45360$', '$90720$', '$362880$']
+  answer: C
+  hints:
+    - Which letters repeat, and how many times each?
+  solution: |
+    $\text{COMMITTEE}$ has $9$ letters, with $\text{M}$, $\text{T}$ and $\text{E}$ each appearing twice. Swapping two identical letters gives the same word, so divide by $2!$ for each pair:
+    $$
+    \frac{9!}{2!\,2!\,2!} = \frac{362880}{8} = \boxed{45360}.
+    $$
+
+- id: cp-007
+  topic: counting-probability
+  lesson: complementary-casework
+  title: At least one five
+  level: AMC 10
+  difficulty: 1
+  statement: How many three-digit positive integers have at least one digit equal to $5$?
+  choices: ['$225$', '$243$', '$252$', '$271$', '$300$']
+  answer: C
+  hints:
+    - Count the three-digit numbers with no $5$ at all.
+  solution: |
+    There are $900$ three-digit numbers. With no digit equal to $5$, the first digit has $8$ choices (not $0$ or $5$), and each of the other two digits has $9$. That gives $8 \cdot 9 \cdot 9 = 648$.
+    So $900 - 648 = \boxed{252}$ numbers have at least one $5$.
+
+- id: cp-008
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Avoiding 2, 3 and 7
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers from $1$ to $2026$, inclusive, are divisible by none of $2$, $3$ and $7$?
+  choices: ['$576$', '$578$', '$580$', '$584$', '$675$']
+  answer: B
+  hints:
+    - Count the integers divisible by at least one of $2$, $3$, $7$ with inclusion-exclusion, using $\lfloor 2026/d \rfloor$.
+  solution: |
+    Let $N(d) = \lfloor 2026 / d \rfloor$. The numbers divisible by at least one of $2, 3, 7$ number
+    $$
+    N(2) + N(3) + N(7) - N(6) - N(14) - N(21) + N(42) = 1013 + 675 + 289 - 337 - 144 - 96 + 48 = 1448.
+    $$
+    So $2026 - 1448 = \boxed{578}$ numbers avoid all three.
+
+- id: cp-009
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: The largest die
+  level: AMC 12
+  difficulty: 2
+  statement: Three fair six-sided dice are rolled. What is the probability that the largest number rolled is exactly $4$?
+  choices: ['$\frac{1}{8}$', '$\frac{37}{216}$', '$\frac{1}{6}$', '$\frac{43}{216}$', '$\frac{61}{216}$']
+  answer: B
+  hints:
+    - '"Largest is exactly $4$" means "all at most $4$" but not "all at most $3$".'
+  solution: |
+    All three dice are at most $4$ in $4^3 = 64$ of the $216$ outcomes, and all are at most $3$ in $3^3 = 27$. The largest is exactly $4$ in the difference, $64 - 27 = 37$ outcomes.
+    The probability is $\boxed{\dfrac{37}{216}}$.
+
+- id: cp-010
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Counting HT
+  level: AMC 10
+  difficulty: 3
+  statement: A fair coin is flipped $10$ times. What is the expected number of times that a head is immediately followed by a tail?
+  choices: ['$2$', '$\frac{9}{4}$', '$\frac{5}{2}$', '$\frac{11}{4}$', '$3$']
+  answer: B
+  hints:
+    - Look at each of the $9$ pairs of consecutive flips separately. Use linearity of expectation.
+  solution: |
+    There are $9$ pairs of consecutive flips: $(1,2), (2,3), \dots, (9,10)$. Each pair is HT with probability $\frac{1}{4}$.
+    By linearity of expectation, the expected count is $9 \cdot \frac{1}{4} = \boxed{\dfrac{9}{4}}$, even though the pairs overlap and aren't independent.
+
+- id: cp-011
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Exactly two in place
+  level: AIME
+  difficulty: 3
+  statement: Find the number of permutations of $1, 2, 3, 4, 5, 6, 7$ in which exactly two numbers are in their original positions.
+  answer: 924
+  hints:
+    - Choose the two fixed numbers first. What must happen to the other five?
+    - The other five must form a derangement. Compute $D_5$ with inclusion-exclusion.
+  solution: |
+    Choose which $2$ numbers stay fixed: $\binom{7}{2} = 21$ ways. The remaining $5$ numbers must all move, which is a derangement:
+    $$
+    D_5 = 5!\left(1 - 1 + \tfrac{1}{2} - \tfrac{1}{6} + \tfrac{1}{24} - \tfrac{1}{120}\right) = 60 - 20 + 5 - 1 = 44.
+    $$
+    The answer is $21 \cdot 44 = \boxed{924}$.
+
+- id: cp-012
+  topic: counting-probability
+  lesson: recursion-states
+  title: No double triples
+  level: AIME
+  difficulty: 4
+  statement: Kai climbs a staircase of $12$ steps, taking $1$, $2$ or $3$ steps at a time, but never takes two $3$-step moves in a row. In how many ways can Kai reach the top?
+  answer: 821
+  hints:
+    - Track two quantities for each height $n$, the number of ways that end with a $3$-step move and the number that don't.
+  solution: |
+    Let $x_n$ be the number of ways to reach step $n$ with the last move **not** a $3$, and $y_n$ the number whose last move **is** a $3$. A $1$- or $2$-step move can follow anything, but a $3$-step move must follow a non-$3$ move (or start the climb):
+    $$
+    x_n = (x_{n-1} + y_{n-1}) + (x_{n-2} + y_{n-2}), \qquad y_n = x_{n-3},
+    $$
+    with $x_0 = 1$, $y_0 = 0$, and terms with negative index equal to $0$.
+
+    | $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+    | $x_n$ | 1 | 1 | 2 | 3 | 6 | 11 | 20 | 36 | 65 | 118 | 214 | 388 | 703 |
+    | $y_n$ | 0 | 0 | 0 | 1 | 1 | 2 | 3 | 6 | 11 | 20 | 36 | 65 | 118 |
+
+    The answer is $x_{12} + y_{12} = 703 + 118 = \boxed{821}$.
+
+- id: cp-013
+  topic: counting-probability
+  lesson: recursion-states
+  title: No two heads
+  level: AIME
+  difficulty: 3
+  statement: A fair coin is flipped $8$ times. The probability that no two heads appear in a row is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 311
+  hints:
+    - Let $a_n$ count the length-$n$ strings with no HH. Split on whether the string ends in T or H.
+  solution: |
+    A valid string of length $n$ either ends in T (any valid string of length $n-1$, then T) or ends in TH (any valid string of length $n-2$, then TH). So $a_n = a_{n-1} + a_{n-2}$ with $a_1 = 2$ and $a_2 = 3$:
+    $$
+    2, 3, 5, 8, 13, 21, 34, 55.
+    $$
+    So $a_8 = 55$, and the probability is $\frac{55}{256}$. Since $55$ is odd, the fraction is in lowest terms, and $m + n = 55 + 256 = \boxed{311}$.

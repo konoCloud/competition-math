@@ -1,0 +1,54 @@
+---
+title: Counting Basics
+topic: counting-probability
+order: 1
+level: Foundations
+summary: The multiplication principle, permutations and combinations, the three tools every other counting idea is built on.
+---
+
+## The multiplication principle
+
+If a task happens in stages, with $a$ choices for the first stage and $b$ choices for the second no matter what happened first, then there are $a \cdot b$ ways to do the whole task.
+
+> **Example.** A license plate is $2$ letters followed by $3$ digits. There are $26 \cdot 26 \cdot 10 \cdot 10 \cdot 10 = 676{,}000$ plates.
+
+The key words are *no matter what happened first*. If earlier choices change how many options come later, you need casework instead.
+
+## Permutations: order matters
+
+The number of ways to line up $n$ different objects is $n! = n(n-1)\cdots 2 \cdot 1$. The number of ways to fill $k$ ordered slots from $n$ objects is
+
+$$
+P(n, k) = \frac{n!}{(n-k)!}.
+$$
+
+**Repeated letters.** The arrangements of a word with repeats is $n!$ divided by the factorial of each letter's count. For $\text{MISSISSIPPI}$:
+
+$$
+\frac{11!}{1! \, 4! \, 4! \, 2!} = 34{,}650.
+$$
+
+## Combinations: order doesn't matter
+
+Choosing a group of $k$ from $n$, where order doesn't matter, gives
+
+$$
+\binom{n}{k} = \frac{n!}{k!\,(n-k)!}.
+$$
+
+Each group of $k$ shows up $k!$ times among the $P(n,k)$ ordered choices, which is why we divide by $k!$.
+
+## Facts worth memorizing
+
+- $\binom{n}{k} = \binom{n}{n-k}$: choosing who's *in* is the same as choosing who's *out*.
+- **Pascal's rule:** $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$. Split on whether one particular object is chosen.
+- $\binom{n}{0} + \binom{n}{1} + \cdots + \binom{n}{n} = 2^n$, the number of subsets of an $n$-element set.
+
+## Circular arrangements
+
+Seating $n$ people around a round table, where rotations count as the same, gives $(n-1)!$. Fix one person's seat to remove the rotations, then arrange the rest in a line.
+
+## Common traps
+
+1. **Overcounting groups.** "Choose a president and a vice president" is ordered ($n(n-1)$). "Choose a committee of two" is not ($\binom{n}{2}$).
+2. **Identical objects.** Dividing by the repeats only works when the repeated objects truly can't be told apart.

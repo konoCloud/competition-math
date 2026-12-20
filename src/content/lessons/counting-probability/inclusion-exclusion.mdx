@@ -1,0 +1,49 @@
+---
+title: Inclusion-Exclusion
+topic: counting-probability
+order: 4
+level: AMC 12
+summary: Count a union of overlapping sets by adding, subtracting the overlaps, and adding back.
+---
+
+## Two and three sets
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B|
+$$
+
+$$
+|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |B \cap C| - |C \cap A| + |A \cap B \cap C|.
+$$
+
+Every element is counted exactly once: something in all three sets is added $3$ times, subtracted $3$ times, and added back once.
+
+> **Example.** How many integers from $1$ to $1000$ are divisible by $2$, $3$ or $5$?
+>
+> $$
+> 500 + 333 + 200 - 166 - 66 - 100 + 33 = 734.
+> $$
+
+## The general rule
+
+For sets $A_1, \dots, A_n$: add the sizes of single sets, subtract the sizes of all pairwise intersections, add all triple intersections, and keep alternating signs.
+
+## Derangements
+
+A **derangement** is an arrangement where nobody ends up in their own spot. Let $A_i$ be the arrangements where person $i$ *is* in place, and subtract the union from $n!$:
+
+$$
+D_n = n!\left(1 - \frac{1}{1!} + \frac{1}{2!} - \cdots + \frac{(-1)^n}{n!}\right).
+$$
+
+So $D_3 = 2$, $D_4 = 9$, $D_5 = 44$. A useful recursion is $D_n = (n-1)(D_{n-1} + D_{n-2})$.
+
+## Stars and bars with upper limits
+
+How many solutions does $a + b + c = 10$ have with $0 \le a, b, c \le 4$? Let $A$ be the solutions with $a \ge 5$, and so on.
+
+- All solutions: $\binom{12}{2} = 66$.
+- $a \ge 5$: set $a' = a - 5$, so $a' + b + c = 5$, giving $\binom{7}{2} = 21$. The same goes for $b$ and $c$.
+- Two variables $\ge 5$: the remaining total is $0$, so $1$ way. There are $3$ such pairs.
+
+The answer is $66 - 3 \cdot 21 + 3 \cdot 1 = 6$.

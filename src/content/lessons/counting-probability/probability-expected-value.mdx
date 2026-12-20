@@ -1,0 +1,48 @@
+---
+title: Probability and Expected Value
+topic: counting-probability
+order: 5
+level: AMC 12
+summary: Turn counts into probabilities, multiply along a path, and use linearity of expectation to skip hard work.
+---
+
+## Probability as counting
+
+When every outcome is equally likely,
+
+$$
+P(\text{event}) = \frac{\#\text{favorable outcomes}}{\#\text{total outcomes}}.
+$$
+
+Make sure the outcomes you count really *are* equally likely. When rolling two dice, the sums $2$ through $12$ are not equally likely, but the $36$ ordered pairs are.
+
+## Multiplying along a path
+
+For events in sequence, $P(A \text{ and } B) = P(A) \cdot P(B \mid A)$.
+
+> **Example.** Draw two cards from a standard deck. The chance both are hearts is $\frac{13}{52} \cdot \frac{12}{51} = \frac{1}{17}$.
+
+## Expected value
+
+The expected value of a random quantity $X$ is the probability-weighted average: $E[X] = \sum x \cdot P(X = x)$. A fair die has $E = \frac{1 + 2 + \cdots + 6}{6} = 3.5$.
+
+## Linearity of expectation
+
+This is the most powerful idea on the page:
+
+> $E[X + Y] = E[X] + E[Y]$, **even when $X$ and $Y$ depend on each other.**
+
+So you can split a complicated count into simple yes-or-no pieces (called indicators) and add their probabilities.
+
+> **Example.** $10$ people throw their hats in a pile and each grabs one at random. What is the expected number who get their own hat?
+>
+> Person $i$ gets their own hat with probability $\frac{1}{10}$. Adding over all $10$ people, the expected number is $10 \cdot \frac{1}{10} = 1$. We never had to count derangements.
+
+## Geometric waiting times
+
+If each try succeeds with probability $p$, the expected number of tries until the first success is $\frac{1}{p}$. You need $6$ rolls on average to see a six.
+
+## Common traps
+
+1. **Counting unordered outcomes as equally likely** when they aren't.
+2. **Assuming independence.** Drawing without replacement changes the odds for the next draw.

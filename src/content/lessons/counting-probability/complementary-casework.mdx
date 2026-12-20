@@ -1,0 +1,42 @@
+---
+title: Casework and Complementary Counting
+topic: counting-probability
+order: 2
+level: AMC 10
+summary: Split a hard count into easy pieces, or count what you don't want and subtract.
+---
+
+## Casework
+
+When the number of choices at one stage depends on an earlier choice, split into cases where it doesn't. The cases must not overlap and must cover everything.
+
+> **Example.** How many three-digit numbers have digits that add up to $5$?
+>
+> Split on the first digit $a \in \{1, \dots, 5\}$. The other two digits add to $5 - a$, which can happen in $6 - a$ ways. The total is $5 + 4 + 3 + 2 + 1 = 15$.
+
+Choose the variable that makes each case simplest, often the most restricted position.
+
+## Complementary counting
+
+If the condition contains *at least one*, *not all* or *some*, the opposite is often much easier:
+
+$$
+\#\text{(wanted)} = \#\text{(total)} - \#\text{(unwanted)}.
+$$
+
+> **Example.** How many $4$-digit numbers have at least one digit equal to $7$?
+>
+> There are $9000$ four-digit numbers. Those with *no* $7$ have $8$ choices for the first digit (not $0$ or $7$) and $9$ for each other digit, giving $8 \cdot 9^3 = 5832$. The answer is $9000 - 5832 = 3168$.
+
+## Which to use?
+
+| The question says... | Try |
+| --- | --- |
+| "at least one", "not all" | Complement |
+| a few clearly different situations | Casework |
+| "exactly $k$" | Casework, or count by choosing the $k$ positions first |
+
+## Common traps
+
+1. **Overlapping cases.** If an object fits two cases, it gets counted twice. Check that your cases really split things apart.
+2. **Leading zeros.** A "$4$-digit number" can't start with $0$. Count the first digit separately.
