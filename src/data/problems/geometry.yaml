@@ -904,19 +904,16 @@
 - id: ge-051
   topic: geometry
   lesson: coordinate-geometry
-  title: Point to line
+  title: Midpoint distance
   level: AMC 10
   difficulty: 2
-  statement: What is the distance from the point $(3, 4)$ to the line $3x + 4y = 50$?
-  choices: ['$3$', '$4$', '$5$', '$6$', '$7$']
+  statement: Let $M$ be the midpoint of the segment from $(-3, 5)$ to $(7, -1)$. How far is $M$ from the origin?
+  choices: ['$\sqrt{2}$', '$2$', '$2\sqrt{2}$', '$3$', '$4$']
   answer: C
   hints:
-    - The distance from $(x_0, y_0)$ to $ax + by = c$ is $\dfrac{|ax_0 + by_0 - c|}{\sqrt{a^2 + b^2}}$.
+    - Average the coordinates to get $M$.
   solution: |
-    By the point-to-line formula, the distance is
-    $$
-    \frac{|3 \cdot 3 + 4 \cdot 4 - 50|}{\sqrt{3^2 + 4^2}} = \frac{25}{5} = \boxed{5}.
-    $$
+    $M = \left(\tfrac{-3 + 7}{2}, \tfrac{5 - 1}{2}\right) = (2, 2)$, which is $\sqrt{4 + 4} = \boxed{2\sqrt2}$ from the origin.
 
 - id: ge-052
   topic: geometry
@@ -1033,18 +1030,16 @@
 - id: ge-057
   topic: geometry
   lesson: three-d-geometry
-  title: Volume of a regular tetrahedron
+  title: Longest rod in a can
   level: AMC 12
-  difficulty: 4
-  statement: What is the volume of a regular tetrahedron whose edges all have length $6$?
-  choices: ['$12\sqrt{2}$', '$18\sqrt{2}$', '$24\sqrt{2}$', '$27\sqrt{2}$', '$36$']
-  answer: B
+  difficulty: 3
+  statement: A closed cylindrical can has radius $3$ and height $8$. What is the length of the longest straight rod that fits inside it?
+  choices: ['$8$', '$\sqrt{73}$', '$10$', '$11$', '$14$']
+  answer: C
   hints:
-    - The base is an equilateral triangle with area $9\sqrt{3}$. The top vertex sits above the center of the base.
-    - The center of the base is $\tfrac{6}{\sqrt3} = 2\sqrt{3}$ from each base vertex.
+    - The longest rod runs from a point on the bottom rim to the opposite point on the top rim.
   solution: |
-    The base has area $\tfrac{\sqrt3}{4} \cdot 36 = 9\sqrt3$. The apex is above the centroid of the base, which is $2\sqrt3$ from each base vertex, so the height is $\sqrt{36 - 12} = 2\sqrt6$.
-    The volume is $\tfrac13 \cdot 9\sqrt3 \cdot 2\sqrt6 = 6\sqrt{18} = \boxed{18\sqrt2}$.
+    Slice the can through its axis to get a $6 \times 8$ rectangle. The longest segment inside is its diagonal, $\sqrt{6^2 + 8^2} = \boxed{10}$.
 
 - id: ge-058
   topic: geometry
@@ -1164,3 +1159,437 @@
   solution: |
     Since $25^2 + 60^2 = 65^2$ and $39^2 + 52^2 = 65^2$, triangles $ABD$ and $CBD$ both have a right angle (at $A$ and at $C$), and $BD = 65$ is a diameter.
     Ptolemy's theorem gives $AC \cdot 65 = 25 \cdot 52 + 39 \cdot 60 = 1300 + 2340 = 3640$, so $AC = \boxed{56}$.
+
+- id: ge-064
+  topic: geometry
+  lesson: triangle-basics
+  title: Equilateral area from perimeter
+  level: AMC 10
+  difficulty: 1
+  statement: An equilateral triangle has perimeter $18$. What is its area?
+  choices: ['$6\sqrt{3}$', '$9\sqrt{3}$', '$12\sqrt{3}$', '$18$', '$36$']
+  answer: B
+  hints:
+    - An equilateral triangle with side $s$ has area $\tfrac{\sqrt3}{4}s^2$.
+  solution: |
+    The side is $6$, so the area is $\tfrac{\sqrt3}{4} \cdot 36 = \boxed{9\sqrt3}$.
+
+- id: ge-065
+  topic: geometry
+  lesson: triangle-basics
+  title: A parallel segment
+  level: AMC 10
+  difficulty: 2
+  statement: In triangle $ABC$, points $D$ and $E$ lie on $\overline{AB}$ and $\overline{AC}$ with $\overline{DE} \parallel \overline{BC}$. If $AD = 3$, $DB = 5$ and $BC = 16$, what is $DE$?
+  figure:
+    points: {A: [3, 8], B: [0, 0], C: [11, 0], D: on A B 0.375, E: on A C 0.375}
+    draw: [A-B-C-A, D-E]
+  choices: ['$4$', '$5$', '$6$', '$8$', '$10$']
+  answer: C
+  hints:
+    - Triangles $ADE$ and $ABC$ are similar. What is the ratio?
+  solution: |
+    Since $DE \parallel BC$, triangle $ADE$ is similar to triangle $ABC$ with ratio $\tfrac{AD}{AB} = \tfrac{3}{8}$. So $DE = \tfrac38 \cdot 16 = \boxed{6}$.
+
+- id: ge-066
+  topic: geometry
+  lesson: triangle-basics
+  title: Bisecting the right angle
+  level: AMC 12
+  difficulty: 3
+  statement: A right triangle has legs $5$ and $12$. The bisector of the right angle meets the hypotenuse at $D$, splitting it into two pieces. How long is the shorter piece?
+  figure:
+    points: {C: [0, 0], A: [0, 5], B: [12, 0], D: on A B 0.2941176}
+    draw: [A-B-C-A, C-D, right A C B]
+  choices: ['$3$', '$\frac{65}{17}$', '$4$', '$\frac{13}{3}$', '$5$']
+  answer: B
+  hints:
+    - The angle bisector theorem splits the hypotenuse in the ratio of the legs.
+  solution: |
+    The hypotenuse is $13$, and the bisector divides it in the ratio $5 : 12$. The shorter piece is $\tfrac{5}{17} \cdot 13 = \boxed{\tfrac{65}{17}}$.
+
+- id: ge-067
+  topic: geometry
+  lesson: triangle-basics
+  title: A median of the 13-14-15 triangle
+  level: AIME
+  difficulty: 3
+  statement: Triangle $ABC$ has $AB = 13$, $BC = 14$ and $CA = 15$. Let $M$ be the midpoint of $\overline{BC}$. Find $AM^2$.
+  answer: 148
+  hints:
+    - Apollonius's theorem - $AB^2 + AC^2 = 2AM^2 + 2BM^2$.
+  solution: |
+    By Apollonius's theorem, $13^2 + 15^2 = 2AM^2 + 2 \cdot 7^2$, so $394 = 2AM^2 + 98$ and $AM^2 = \boxed{148}$.
+
+- id: ge-068
+  topic: geometry
+  lesson: area-techniques
+  title: A triangle inside a square
+  level: AMC 10
+  difficulty: 2
+  statement: Square $ABCD$ has side length $10$. Points $M$ and $N$ are the midpoints of $\overline{BC}$ and $\overline{CD}$. What is the area of triangle $AMN$?
+  figure:
+    points: {A: [0, 0], B: [10, 0], C: [10, 10], D: [0, 10], M: mid B C, N: mid C D}
+    draw: [fill A M N, A-B-C-D-A, A-M-N-A]
+  choices: ['$25$', '$30$', '$\frac{75}{2}$', '$40$', '$50$']
+  answer: C
+  hints:
+    - Subtract the three corner triangles from the square.
+  solution: |
+    The corner triangles $ABM$, $MCN$ and $NDA$ have areas $25$, $\tfrac{25}{2}$ and $25$. So $[AMN] = 100 - 25 - \tfrac{25}{2} - 25 = \boxed{\tfrac{75}{2}}$.
+
+- id: ge-069
+  topic: geometry
+  lesson: area-techniques
+  title: Any point in a rectangle
+  level: AMC 10
+  difficulty: 2
+  statement: Rectangle $ABCD$ has $AB = 8$ and $BC = 6$. Point $P$ is anywhere inside it. What is the sum of the areas of triangles $PAB$ and $PCD$?
+  figure:
+    points: {A: [0, 0], B: [8, 0], C: [8, 6], D: [0, 6], P: [3, 2.2]}
+    draw: [fill P A B, fill P C D, A-B-C-D-A, A-P-B, C-P-D]
+  choices: ['$12$', '$20$', '$24$', '$28$', '$48$']
+  answer: C
+  hints:
+    - Both triangles have a base of length $8$. What do their heights add up to?
+  solution: |
+    Both triangles have base $8$, and their heights (the distances from $P$ to $AB$ and to $CD$) add up to $6$. So the areas add to $\tfrac12 \cdot 8 \cdot 6 = \boxed{24}$, wherever $P$ is.
+
+- id: ge-070
+  topic: geometry
+  lesson: area-techniques
+  title: Ratios on two sides
+  level: AMC 12
+  difficulty: 2
+  statement: >-
+    Triangle $ABC$ has area $90$. Point $D$ is the midpoint of $\overline{AB}$, and point $E$ is on $\overline{BC}$ with $BE : EC = 2 : 1$. What is the area of triangle $DBE$?
+  figure:
+    points: {A: [2, 7], B: [0, 0], C: [10, 0], D: mid A B, E: on B C 0.66667}
+    draw: [fill D B E, A-B-C-A, D-E]
+  choices: ['$15$', '$20$', '$30$', '$45$', '$60$']
+  answer: C
+  hints:
+    - Triangles $DBE$ and $ABC$ share angle $B$. Their area ratio is $\tfrac{BD}{BA} \cdot \tfrac{BE}{BC}$.
+  solution: |
+    Since the triangles share angle $B$, $\dfrac{[DBE]}{[ABC]} = \dfrac{BD}{BA} \cdot \dfrac{BE}{BC} = \dfrac12 \cdot \dfrac23 = \dfrac13$. So $[DBE] = \boxed{30}$.
+
+- id: ge-071
+  topic: geometry
+  lesson: area-techniques
+  title: Area of a hexagon
+  level: AIME
+  difficulty: 2
+  statement: Find the area of the hexagon with vertices $(0, 0)$, $(4, 0)$, $(7, 3)$, $(5, 8)$, $(1, 8)$ and $(-2, 3)$, in that order.
+  answer: 52
+  hints:
+    - Use the shoelace formula, going around the vertices in order.
+  solution: |
+    The shoelace terms $x_i y_{i+1} - x_{i+1} y_i$ are $0, 12, 41, 32, 19, 0$, which add to $104$. The area is $\tfrac{104}{2} = \boxed{52}$.
+
+- id: ge-072
+  topic: geometry
+  lesson: circles
+  title: Tangent length
+  level: AMC 10
+  difficulty: 2
+  statement: A circle has center $O$ and radius $5$. Point $P$ is $13$ units from $O$. A line through $P$ is tangent to the circle at $T$. What is $PT$?
+  figure:
+    points: {O: [0, 0], P: [13, 0], T: [1.923077, 4.615385]}
+    draw: [circle O 5, O-P, P-T, O-T, right O T P]
+  choices: ['$8$', '$10$', '$12$', '$13$', '$\sqrt{194}$']
+  answer: C
+  hints:
+    - A radius drawn to the point of tangency is perpendicular to the tangent.
+  solution: |
+    Triangle $OTP$ has a right angle at $T$, so $PT = \sqrt{13^2 - 5^2} = \boxed{12}$.
+
+- id: ge-073
+  topic: geometry
+  lesson: circles
+  title: Arc length
+  level: AMC 10
+  difficulty: 1
+  statement: In a circle of radius $9$, what is the length of an arc cut off by a central angle of $80^\circ$?
+  choices: ['$2\pi$', '$3\pi$', '$4\pi$', '$6\pi$', '$8\pi$']
+  answer: C
+  hints:
+    - The arc is $\tfrac{80}{360}$ of the circumference.
+  solution: |
+    The circumference is $18\pi$, and the arc is $\tfrac{80}{360} = \tfrac29$ of it, so its length is $\boxed{4\pi}$.
+
+- id: ge-074
+  topic: geometry
+  lesson: circles
+  title: A circle in the corner
+  level: AMC 12
+  difficulty: 4
+  statement: A circle is inscribed in a square of side length $10$. A smaller circle sits in one corner of the square, tangent to the two sides at that corner and to the big circle. What is the radius of the smaller circle?
+  figure:
+    points: {_A: [0, 0], _B: [10, 0], _C: [10, 10], _D: [0, 10], _O: [5, 5], _Q: [0.857864, 0.857864]}
+    draw: [_A-_B-_C-_D-_A, circle _O 5, circle _Q 0.857864, ~_A-_O]
+  choices: ['$\sqrt{2} - 1$', '$15 - 10\sqrt{2}$', '$1$', '$5 - 2\sqrt{2}$', '$10 - 5\sqrt{2}$']
+  answer: B
+  hints:
+    - Both centers lie on the diagonal from the corner. Measure distances along it.
+  solution: |
+    Put the corner at the origin. The small center is $(r, r)$, at distance $r\sqrt2$ from the corner, and the big center $(5, 5)$ is $5\sqrt2$ from the corner. The circles are tangent, so the distance between centers is $5 + r$:
+    $$
+    5\sqrt2 - r\sqrt2 = 5 + r \implies r = \frac{5(\sqrt2 - 1)}{\sqrt2 + 1} = 5(\sqrt2 - 1)^2 = \boxed{15 - 10\sqrt2}.
+    $$
+
+- id: ge-075
+  topic: geometry
+  lesson: circles
+  title: Perpendicular chords
+  level: AIME
+  difficulty: 3
+  statement: Two chords $\overline{AB}$ and $\overline{CD}$ of a circle are perpendicular and meet at $P$, with $AP = 2$, $PB = 6$, $CP = 3$ and $PD = 4$. If the circle has radius $R$, find $4R^2$.
+  figure:
+    points: {P: [0, 0], A: [-2, 0], B: [6, 0], C: [0, 3], D: [0, -4]}
+    draw: [circle3 A B C, A-B, C-D, right B P C]
+    labels: {P: sw}
+  answer: 65
+  hints:
+    - Place $P$ at the origin with the chords along the axes. The center lies on the perpendicular bisector of each chord.
+  solution: |
+    Put $P$ at the origin, $A = (-2, 0)$, $B = (6, 0)$, $C = (0, 3)$, $D = (0, -4)$. The center is above the midpoint of $AB$ and beside the midpoint of $CD$, so it is $\left(2, -\tfrac12\right)$.
+    Then $R^2 = (2 + 2)^2 + \left(\tfrac12\right)^2 = \tfrac{65}{4}$, so $4R^2 = \boxed{65}$.
+
+- id: ge-076
+  topic: geometry
+  lesson: coordinate-geometry
+  title: A perpendicular slope
+  level: AMC 10
+  difficulty: 1
+  statement: What is the slope of a line perpendicular to $3x - 4y = 7$?
+  choices: ['$-\frac{4}{3}$', '$-\frac{3}{4}$', '$\frac{3}{4}$', '$\frac{4}{3}$', '$3$']
+  answer: A
+  hints:
+    - Find the slope of the given line, then take the negative reciprocal.
+  solution: |
+    The line is $y = \tfrac34 x - \tfrac74$, with slope $\tfrac34$. A perpendicular line has slope $\boxed{-\tfrac43}$.
+
+- id: ge-077
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Equidistant point on the axis
+  level: AMC 10
+  difficulty: 2
+  statement: A point on the $x$-axis is the same distance from $(1, 4)$ as from $(7, 2)$. What is its $x$-coordinate?
+  choices: ['$2$', '$3$', '$4$', '$5$', '$6$']
+  answer: B
+  hints:
+    - Set the squared distances equal.
+  solution: |
+    For the point $(x, 0)$, $(x - 1)^2 + 16 = (x - 7)^2 + 4$. Expanding, $-2x + 17 = -14x + 53$, so $x = \boxed{3}$.
+
+- id: ge-078
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Reflecting across a slanted line
+  level: AMC 12
+  difficulty: 3
+  statement: The point $(6, 1)$ is reflected across the line $y = 2x$. What is the sum of the coordinates of its image?
+  choices: ['$2$', '$\frac{13}{5}$', '$3$', '$\frac{17}{5}$', '$4$']
+  answer: B
+  hints:
+    - Project $(6, 1)$ onto the direction $(1, 2)$ of the line. The image is twice the projection minus the point.
+  solution: |
+    The projection of $(6, 1)$ onto the line is $\tfrac{6 + 2}{5}(1, 2) = \left(\tfrac85, \tfrac{16}5\right)$. The reflection is $2\left(\tfrac85, \tfrac{16}5\right) - (6, 1) = \left(-\tfrac{14}{5}, \tfrac{27}{5}\right)$.
+    The sum of coordinates is $\boxed{\tfrac{13}{5}}$.
+
+- id: ge-079
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Triangle cut out by three lines
+  level: AIME
+  difficulty: 2
+  statement: Find the area of the triangle bounded by the lines $y = 2x$, $y = \tfrac12 x$ and $x + y = 30$.
+  answer: 150
+  hints:
+    - Find the three intersection points, then use the shoelace formula.
+  solution: |
+    The lines meet at $(0, 0)$, at $(10, 20)$ (from $y = 2x$ and $x + y = 30$) and at $(20, 10)$ (from $y = \tfrac12 x$ and $x + y = 30$).
+    The area is $\tfrac12 |10 \cdot 10 - 20 \cdot 20| = \boxed{150}$.
+
+- id: ge-080
+  topic: geometry
+  lesson: trigonometry
+  title: Tangent from sine
+  level: AMC 10
+  difficulty: 1
+  statement: An acute angle $\theta$ has $\sin\theta = \frac{5}{13}$. What is $\tan\theta$?
+  choices: ['$\frac{5}{13}$', '$\frac{5}{12}$', '$\frac{12}{13}$', '$\frac{12}{5}$', '$\frac{13}{12}$']
+  answer: B
+  hints:
+    - Draw a right triangle with opposite side $5$ and hypotenuse $13$.
+  solution: |
+    The adjacent side is $\sqrt{169 - 25} = 12$, so $\tan\theta = \boxed{\tfrac{5}{12}}$.
+
+- id: ge-081
+  topic: geometry
+  lesson: trigonometry
+  title: Law of cosines with 60 degrees
+  level: AMC 12
+  difficulty: 2
+  statement: Triangle $ABC$ has $BC = 7$, $CA = 8$ and $\angle C = 60^\circ$. What is $AB$?
+  choices: ['$7$', '$\sqrt{57}$', '$8$', '$\sqrt{61}$', '$\sqrt{113}$']
+  answer: B
+  hints:
+    - $c^2 = a^2 + b^2 - 2ab\cos C$.
+  solution: |
+    $AB^2 = 49 + 64 - 2 \cdot 7 \cdot 8 \cdot \tfrac12 = 57$, so $AB = \boxed{\sqrt{57}}$.
+
+- id: ge-082
+  topic: geometry
+  lesson: trigonometry
+  title: Cosines of complementary angles
+  level: AMC 12
+  difficulty: 3
+  statement: What is $\cos 15^\circ \cdot \cos 75^\circ$?
+  choices: ['$\frac{1}{8}$', '$\frac{1}{4}$', '$\tfrac{1}{4}\sqrt{2}$', '$\tfrac{1}{4}\sqrt{3}$', '$\frac{1}{2}$']
+  answer: B
+  hints:
+    - $\cos 75^\circ = \sin 15^\circ$. Then use the double angle formula.
+  solution: |
+    $\cos 15^\circ \cos 75^\circ = \cos 15^\circ \sin 15^\circ = \tfrac12 \sin 30^\circ = \boxed{\tfrac14}$.
+
+- id: ge-083
+  topic: geometry
+  lesson: trigonometry
+  title: Circumradius from one angle
+  level: AIME
+  difficulty: 3
+  statement: Triangle $ABC$ has $AB = 5$, $BC = 7$ and $CA = 8$. Its circumscribed circle has radius $R$. Find $3R^2$.
+  answer: 49
+  hints:
+    - Find the angle opposite the side of length $7$ with the law of cosines.
+    - The extended law of sines - $\dfrac{a}{\sin A} = 2R$.
+  solution: |
+    By the law of cosines, $\cos A = \dfrac{25 + 64 - 49}{2 \cdot 5 \cdot 8} = \dfrac12$, so $A = 60^\circ$.
+    Then $2R = \dfrac{7}{\sin 60^\circ} = \dfrac{14}{\sqrt3}$, so $R^2 = \dfrac{49}{3}$ and $3R^2 = \boxed{49}$.
+
+- id: ge-084
+  topic: geometry
+  lesson: three-d-geometry
+  title: Painted cube pieces
+  level: AMC 10
+  difficulty: 2
+  statement: A $4 \times 4 \times 4$ cube is painted on the outside and then cut into $64$ unit cubes. How many unit cubes have paint on exactly two faces?
+  choices: ['$8$', '$16$', '$24$', '$32$', '$48$']
+  answer: C
+  hints:
+    - Two painted faces means the little cube sits on an edge of the big cube, but not at a corner.
+  solution: |
+    Each of the $12$ edges has $4$ unit cubes, of which $2$ are corners (three painted faces). That leaves $2$ per edge with exactly two painted faces, so $12 \cdot 2 = \boxed{24}$.
+
+- id: ge-085
+  topic: geometry
+  lesson: three-d-geometry
+  title: Volume of a cone
+  level: AMC 12
+  difficulty: 2
+  statement: A right circular cone has base radius $3$ and slant height $5$. What is its volume?
+  choices: ['$9\pi$', '$12\pi$', '$15\pi$', '$36\pi$', '$45\pi$']
+  answer: B
+  hints:
+    - The height, radius and slant height form a right triangle.
+  solution: |
+    The height is $\sqrt{25 - 9} = 4$, so the volume is $\tfrac13 \pi \cdot 9 \cdot 4 = \boxed{12\pi}$.
+
+- id: ge-086
+  topic: geometry
+  lesson: three-d-geometry
+  title: Two spheres and a cube
+  level: AMC 12
+  difficulty: 3
+  statement: One sphere is inscribed in a cube, touching all six faces. Another sphere passes through all eight vertices of the same cube. What is the ratio of the larger sphere's volume to the smaller sphere's volume?
+  choices: ['$3$', '$2\sqrt{3}$', '$3\sqrt{3}$', '$9$', '$27$']
+  answer: C
+  hints:
+    - For a cube with edge $s$, the radii are half the edge and half the space diagonal.
+  solution: |
+    With edge $s$, the radii are $\tfrac{s}{2}$ and $\tfrac{s\sqrt3}{2}$, a ratio of $\sqrt3$. Volumes scale as the cube of the ratio, so the answer is $(\sqrt3)^3 = \boxed{3\sqrt3}$.
+
+- id: ge-087
+  topic: geometry
+  lesson: three-d-geometry
+  title: Slicing off a corner
+  level: AIME
+  difficulty: 2
+  statement: A cube has edge length $6$. A plane passes through the three vertices that share an edge with vertex $V$, cutting off a small pyramid that contains $V$. Find the volume of that pyramid.
+  answer: 36
+  hints:
+    - The pyramid has three mutually perpendicular edges of length $6$ meeting at $V$.
+  solution: |
+    Take the right triangle with legs $6, 6$ on one face as the base (area $18$). The third edge at $V$, of length $6$, is perpendicular to it and is the height. The volume is $\tfrac13 \cdot 18 \cdot 6 = \boxed{36}$.
+
+- id: ge-088
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Masses on a cevian and a median
+  level: AMC 10
+  difficulty: 3
+  statement: >-
+    In triangle $ABC$, point $D$ is on $\overline{BC}$ with $BD : DC = 1 : 3$, and $F$ is the midpoint of $\overline{AB}$. Segments $\overline{AD}$ and $\overline{CF}$ meet at $P$. What is $\dfrac{CP}{PF}$?
+  figure:
+    points: {A: [3, 8], B: [0, 0], C: [12, 0], D: on B C 0.25, F: mid A B, P: meet A D C F}
+    draw: [A-B-C-A, A-D, C-F]
+  choices: ['$3$', '$4$', '$5$', '$6$', '$8$']
+  answer: D
+  hints:
+    - Choose masses at $B$ and $C$ so that $D$ balances them, then make $F$ balance $A$ and $B$.
+  solution: |
+    For $BD : DC = 1 : 3$, put mass $3$ at $B$ and $1$ at $C$. For $F$ to be the midpoint of $AB$, $A$ also gets mass $3$, so $F$ has mass $6$.
+    On segment $CF$, $\dfrac{CP}{PF} = \dfrac{\text{mass at } F}{\text{mass at } C} = \dfrac{6}{1} = \boxed{6}$.
+
+- id: ge-089
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Ceva's theorem
+  level: AMC 12
+  difficulty: 3
+  statement: Cevians $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ of triangle $ABC$ meet at a single point, with $\dfrac{BD}{DC} = \dfrac{3}{2}$ and $\dfrac{CE}{EA} = \dfrac{4}{3}$. What is $\dfrac{AF}{FB}$?
+  choices: ['$\frac{1}{3}$', '$\frac{1}{2}$', '$\frac{2}{3}$', '$\frac{3}{2}$', '$2$']
+  answer: B
+  hints:
+    - Ceva's theorem says $\dfrac{AF}{FB} \cdot \dfrac{BD}{DC} \cdot \dfrac{CE}{EA} = 1$.
+  solution: |
+    By Ceva, $\dfrac{AF}{FB} \cdot \dfrac32 \cdot \dfrac43 = 1$, so $\dfrac{AF}{FB} = \boxed{\dfrac12}$.
+
+- id: ge-090
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Menelaus on an extended side
+  level: AMC 12
+  difficulty: 4
+  statement: >-
+    In triangle $ABC$, point $D$ is on $\overline{AB}$ with $AD : DB = 2 : 1$, and $E$ is the midpoint of $\overline{BC}$. Line $DE$ meets line $CA$ at a point $F$ beyond $C$. What is $\dfrac{FC}{CA}$?
+  figure:
+    points: {A: [2, 7], B: [0, 0], C: [9, 0], D: on A B 0.66667, E: mid B C, F: meet D E A C}
+    draw: [A-B-C-A, D-F, ~C-F]
+  choices: ['$\frac{1}{2}$', '$\frac{2}{3}$', '$1$', '$\frac{3}{2}$', '$2$']
+  answer: C
+  hints:
+    - Menelaus's theorem for the line through $D$, $E$, $F$ - $\dfrac{AD}{DB} \cdot \dfrac{BE}{EC} \cdot \dfrac{CF}{FA} = 1$.
+  solution: |
+    By Menelaus, $\dfrac{AD}{DB} \cdot \dfrac{BE}{EC} \cdot \dfrac{CF}{FA} = 2 \cdot 1 \cdot \dfrac{CF}{FA} = 1$, so $FA = 2\,CF$. Since $C$ lies between $A$ and $F$, $CA = FA - FC = FC$. So $\dfrac{FC}{CA} = \boxed{1}$.
+
+- id: ge-091
+  topic: geometry
+  lesson: mass-points-ceva
+  title: The triangle in the middle
+  level: AIME
+  difficulty: 4
+  statement: Triangle $ABC$ has area $700$. Points $D$, $E$, $F$ lie on $\overline{BC}$, $\overline{CA}$, $\overline{AB}$ with $\dfrac{BD}{DC} = \dfrac{CE}{EA} = \dfrac{AF}{FB} = 2$. Segments $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ bound a small triangle in the middle. Find its area.
+  figure:
+    points: {A: [3, 8], B: [0, 0], C: [11, 0], D: on B C 0.66667, E: on C A 0.66667, F: on A B 0.66667, _P: meet A D B E, _Q: meet B E C F, _R: meet C F A D}
+    draw: [fill _P _Q _R, A-B-C-A, A-D, B-E, C-F]
+  answer: 100
+  hints:
+    - Use mass points on cevians $AD$ and $BE$ to find where they cross, as fractions of each cevian.
+    - By symmetry the three corner regions next to the inner triangle all have the same area.
+  solution: |
+    Put masses so $D$ balances $B, C$ with $BD : DC = 2 : 1$ and $E$ balances $C, A$ with $CE : EA = 2 : 1$: take $B = 1$, $C = 2$, $A = 4$. Then cevians $AD$ and $BE$ meet at $P$ with $AP : PD = 3 : 4$ and $BP : PE = 6 : 1$.
+    So $[ABP] = \tfrac{3}{7}[ABD] = \tfrac37 \cdot \tfrac23 \cdot 700 = 200$. By symmetry, $[BCQ] = [CAR] = 200$ as well, where $Q$ and $R$ are the other two crossing points.
+    The three triangles $ABP$, $BCQ$ and $CAR$ cover everything except the middle triangle, so its area is $700 - 600 = \boxed{100}$.
