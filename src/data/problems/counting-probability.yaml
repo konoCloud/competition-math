@@ -1017,3 +1017,433 @@
   solution: |
     Since $\binom{20}{k} = \binom{20}{20-k}$, the sum is $\sum_k \binom{20}{k}\binom{20}{20-k}$. This counts the ways to pick $20$ people from a group of $20$ boys and $20$ girls, split by how many boys are chosen. So the sum equals $\binom{40}{20} = 137{,}846{,}528{,}820$.
     The remainder on division by $1000$ is $\boxed{820}$.
+
+- id: cp-064
+  topic: counting-probability
+  lesson: counting-basics
+  title: Three officers
+  level: AMC 10
+  difficulty: 1
+  statement: A club of $10$ people chooses a president, a vice president and a treasurer. No person can hold two jobs. In how many ways can this be done?
+  choices: ['$30$', '$120$', '$360$', '$720$', '$1000$']
+  answer: D
+  hints:
+    - The jobs are different, so order matters. Fill the jobs one at a time.
+  solution: |
+    There are $10$ choices for president, then $9$ for vice president, then $8$ for treasurer. That gives $10 \cdot 9 \cdot 8 = \boxed{720}$ ways.
+
+- id: cp-065
+  topic: counting-probability
+  lesson: counting-basics
+  title: Arranging LEVEL
+  level: AMC 10
+  difficulty: 2
+  statement: How many different arrangements of the letters in $\text{LEVEL}$ are there?
+  choices: ['$20$', '$24$', '$30$', '$60$', '$120$']
+  answer: C
+  hints:
+    - Arrange $5$ letters, then divide out the swaps of identical letters.
+  solution: |
+    $\text{LEVEL}$ has two L's and two E's. The number of arrangements is $\dfrac{5!}{2!\,2!} = \dfrac{120}{4} = \boxed{30}$.
+
+- id: cp-066
+  topic: counting-probability
+  lesson: counting-basics
+  title: Palindromes divisible by five
+  level: AMC 12
+  difficulty: 3
+  statement: A palindrome reads the same forward and backward, like $12321$. How many five-digit palindromes are divisible by $5$?
+  choices: ['$90$', '$100$', '$180$', '$200$', '$900$']
+  answer: B
+  hints:
+    - A five-digit palindrome looks like $\overline{abcba}$. Its last digit is its first digit.
+  solution: |
+    The palindrome is $\overline{abcba}$. Divisibility by $5$ needs the last digit $a$ to be $0$ or $5$, and $a \neq 0$ because it is also the first digit. So $a = 5$.
+    Then $b$ and $c$ are any digits, giving $10 \cdot 10 = \boxed{100}$ palindromes.
+
+- id: cp-067
+  topic: counting-probability
+  lesson: counting-basics
+  title: Through one point, avoiding another
+  level: AIME
+  difficulty: 3
+  statement: A path from $(0, 0)$ to $(6, 6)$ uses unit steps that go either right or up. How many such paths pass through $(2, 3)$ but do not pass through $(4, 4)$?
+  answer: 170
+  hints:
+    - The number of paths from $(0,0)$ to $(a, b)$ is $\binom{a + b}{a}$.
+    - Count the paths through $(2, 3)$, then subtract those that also pass through $(4, 4)$.
+  solution: |
+    Paths through $(2, 3)$: $\binom{5}{2}$ ways to get there and $\binom{7}{4}$ ways to finish, so $10 \cdot 35 = 350$.
+    Paths through both $(2, 3)$ and $(4, 4)$: $\binom{5}{2} \cdot \binom{3}{2} \cdot \binom{4}{2} = 10 \cdot 3 \cdot 6 = 180$.
+    The answer is $350 - 180 = \boxed{170}$.
+
+- id: cp-068
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Not all different
+  level: AMC 10
+  difficulty: 2
+  statement: How many three-digit positive integers have at least two equal digits?
+  choices: ['$248$', '$252$', '$260$', '$270$', '$300$']
+  answer: B
+  hints:
+    - Count the three-digit numbers whose digits are all different.
+  solution: |
+    There are $900$ three-digit numbers. Those with three different digits number $9 \cdot 9 \cdot 8 = 648$ (the first digit cannot be $0$).
+    So $900 - 648 = \boxed{252}$ have a repeated digit.
+
+- id: cp-069
+  topic: counting-probability
+  lesson: complementary-casework
+  title: At least one six
+  level: AMC 10
+  difficulty: 2
+  statement: Three fair six-sided dice are rolled. What is the probability that at least one of them shows a $6$?
+  choices: ['$\frac{1}{6}$', '$\frac{25}{72}$', '$\frac{91}{216}$', '$\frac{1}{2}$', '$\frac{125}{216}$']
+  answer: C
+  hints:
+    - Find the probability that no die shows a $6$.
+  solution: |
+    The chance that no die shows a $6$ is $\left(\tfrac56\right)^3 = \tfrac{125}{216}$. So the chance of at least one $6$ is $1 - \tfrac{125}{216} = \boxed{\tfrac{91}{216}}$.
+
+- id: cp-070
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Some neighbors
+  level: AMC 12
+  difficulty: 3
+  statement: How many $4$-element subsets of $\{1, 2, 3, \ldots, 10\}$ contain at least two consecutive integers?
+  choices: ['$140$', '$155$', '$165$', '$175$', '$185$']
+  answer: D
+  hints:
+    - Count the subsets with no two consecutive integers. If $a < b < c < d$ have gaps, what happens to $a, b - 1, c - 2, d - 3$?
+  solution: |
+    There are $\binom{10}{4} = 210$ subsets in all. For a subset $a < b < c < d$ with no two consecutive, the numbers $a, b - 1, c - 2, d - 3$ are distinct and lie in $\{1, \ldots, 7\}$, and every such choice works. So there are $\binom{7}{4} = 35$ of them.
+    The answer is $210 - 35 = \boxed{175}$.
+
+- id: cp-071
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Strings containing AB
+  level: AIME
+  difficulty: 3
+  statement: How many strings of $5$ letters, each chosen from $\text{A}, \text{B}, \text{C}, \text{D}$, contain the two-letter block $\text{AB}$ somewhere?
+  answer: 244
+  hints:
+    - Count strings that avoid $\text{AB}$. Let $a_n$ be that count for length $n$.
+    - Any letter can follow any letter except that B cannot follow A. Show $a_n = 4a_{n-1} - a_{n-2}$.
+  solution: |
+    Let $a_n$ count length-$n$ strings with no $\text{AB}$. Appending any of $4$ letters to a good string of length $n - 1$ gives $4a_{n-1}$ strings, but those ending in $\text{AB}$ are bad. Those are exactly a good string of length $n - 2$ followed by $\text{AB}$, so $a_n = 4a_{n-1} - a_{n-2}$.
+    With $a_0 = 1$ and $a_1 = 4$: $a_2 = 15$, $a_3 = 56$, $a_4 = 209$, $a_5 = 780$.
+    So $4^5 - 780 = 1024 - 780 = \boxed{244}$ strings contain $\text{AB}$.
+
+- id: cp-072
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Four nonnegative parts
+  level: AMC 10
+  difficulty: 2
+  statement: How many ordered quadruples $(a, b, c, d)$ of nonnegative integers satisfy $a + b + c + d = 8$?
+  choices: ['$120$', '$126$', '$165$', '$210$', '$330$']
+  answer: C
+  hints:
+    - Line up $8$ stars and $3$ bars.
+  solution: |
+    Each solution is an arrangement of $8$ stars and $3$ bars, so the count is $\binom{11}{3} = \boxed{165}$.
+
+- id: cp-073
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: At least three per box
+  level: AMC 10
+  difficulty: 3
+  statement: In how many ways can $15$ identical balls be placed into $3$ different boxes so that every box gets at least $3$ balls?
+  choices: ['$21$', '$28$', '$36$', '$45$', '$56$']
+  answer: B
+  hints:
+    - Put $3$ balls in each box first.
+  solution: |
+    Put $3$ balls in each box, using $9$. The other $6$ go anywhere, in $\binom{6 + 2}{2} = \binom{8}{2} = \boxed{28}$ ways.
+
+- id: cp-074
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: A box of donuts
+  level: AMC 12
+  difficulty: 2
+  statement: A shop sells $4$ kinds of donuts. In how many ways can you choose a box of $6$ donuts? (Donuts of the same kind are identical, and you may choose several of one kind.)
+  choices: ['$56$', '$84$', '$120$', '$126$', '$210$']
+  answer: B
+  hints:
+    - Let $x_i$ be how many donuts of kind $i$ you pick. What equation do they satisfy?
+  solution: |
+    We need nonnegative integers with $x_1 + x_2 + x_3 + x_4 = 6$. By stars and bars there are $\binom{9}{3} = \boxed{84}$ boxes.
+
+- id: cp-075
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Three different parts
+  level: AIME
+  difficulty: 4
+  statement: Find the number of ordered triples $(a, b, c)$ of positive integers with $a + b + c = 30$ such that $a$, $b$ and $c$ are all different.
+  answer: 366
+  hints:
+    - Count all ordered triples, then remove those with a repeated value.
+    - How many triples have $a = b$? Be careful with $a = b = c$.
+  solution: |
+    All ordered triples: $\binom{29}{2} = 406$.
+    If $a = b$, then $c = 30 - 2a \ge 1$, so $a = 1, \ldots, 14$: $14$ triples, one of which is $(10, 10, 10)$. The same holds for $b = c$ and $a = c$. So exactly two equal values happens $3 \cdot 13 = 39$ times, and all three equal once.
+    The answer is $406 - 39 - 1 = \boxed{366}$.
+
+- id: cp-076
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Neither sport
+  level: AMC 10
+  difficulty: 1
+  statement: In a class of $40$ students, $22$ play soccer, $18$ play basketball and $7$ play both. How many students play neither sport?
+  choices: ['$3$', '$5$', '$7$', '$9$', '$11$']
+  answer: C
+  hints:
+    - Adding $22 + 18$ counts the students who play both twice.
+  solution: |
+    The number who play at least one sport is $22 + 18 - 7 = 33$. So $40 - 33 = \boxed{7}$ play neither.
+
+- id: cp-077
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Sharing no factor with 600
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers from $1$ to $600$ share no common factor greater than $1$ with $600$?
+  choices: ['$120$', '$144$', '$160$', '$180$', '$200$']
+  answer: C
+  hints:
+    - $600 = 2^3 \cdot 3 \cdot 5^2$. Count the numbers divisible by none of $2$, $3$, $5$.
+  solution: |
+    We want numbers divisible by none of $2, 3, 5$. By inclusion-exclusion,
+    $$
+    600 - (300 + 200 + 120) + (100 + 60 + 40) - 20 = 160.
+    $$
+    The answer is $\boxed{160}$. (This is Euler's $\varphi(600) = 600 \cdot \tfrac12 \cdot \tfrac23 \cdot \tfrac45$.)
+
+- id: cp-078
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: All letters in the wrong envelopes
+  level: AMC 12
+  difficulty: 4
+  statement: Five letters are written to five different people, and envelopes are addressed. In how many ways can the letters be put into the envelopes, one per envelope, so that no letter is in its correct envelope?
+  choices: ['$40$', '$44$', '$45$', '$53$', '$60$']
+  answer: B
+  hints:
+    - Use inclusion-exclusion on the sets "letter $i$ is in the right envelope".
+  solution: |
+    By inclusion-exclusion the count is
+    $$
+    5! - \binom51 4! + \binom52 3! - \binom53 2! + \binom54 1! - \binom55 0! = 120 - 120 + 60 - 20 + 5 - 1 = \boxed{44}.
+    $$
+
+- id: cp-079
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Avoiding the first four primes
+  level: AIME
+  difficulty: 4
+  statement: Find the number of integers from $1$ to $1000$, inclusive, that are divisible by none of $2$, $3$, $5$ and $7$.
+  answer: 228
+  hints:
+    - Count the numbers divisible by at least one of the four primes, using all $15$ nonempty groups of primes.
+    - Floors matter, since $1000$ is not a multiple of $210$.
+  solution: |
+    Let $N(d) = \lfloor 1000/d \rfloor$, the count of multiples of $d$. By inclusion-exclusion over the primes $2, 3, 5, 7$:
+    - Single primes: $500 + 333 + 200 + 142 = 1175$.
+    - Pairs ($6, 10, 14, 15, 21, 35$): $166 + 100 + 71 + 66 + 47 + 28 = 478$.
+    - Triples ($30, 42, 70, 105$): $33 + 23 + 14 + 9 = 79$.
+    - All four ($210$): $4$.
+
+    So $1175 - 478 + 79 - 4 = 772$ numbers are divisible by at least one of the primes, and $1000 - 772 = \boxed{228}$ are divisible by none.
+
+- id: cp-080
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Expected product of two dice
+  level: AMC 10
+  difficulty: 2
+  statement: Two fair six-sided dice are rolled. What is the expected value of the product of the two numbers?
+  choices: ['$\frac{21}{2}$', '$12$', '$\frac{49}{4}$', '$\frac{25}{2}$', '$13$']
+  answer: C
+  hints:
+    - For independent random variables, the expected value of a product is the product of the expected values.
+  solution: |
+    Each die has expected value $\tfrac{1 + 2 + \cdots + 6}{6} = \tfrac72$. The dice are independent, so the expected product is $\tfrac72 \cdot \tfrac72 = \boxed{\tfrac{49}{4}}$.
+
+- id: cp-081
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Prime or multiple of five
+  level: AMC 10
+  difficulty: 2
+  statement: A card is drawn at random from cards numbered $1$ to $20$. What is the probability that its number is prime or a multiple of $5$?
+  choices: ['$\frac{9}{20}$', '$\frac{1}{2}$', '$\frac{11}{20}$', '$\frac{3}{5}$', '$\frac{13}{20}$']
+  answer: C
+  hints:
+    - One number is both prime and a multiple of $5$.
+  solution: |
+    The primes are $2, 3, 5, 7, 11, 13, 17, 19$ ($8$ numbers) and the multiples of $5$ are $5, 10, 15, 20$ ($4$ numbers). Only $5$ is on both lists, so $8 + 4 - 1 = 11$ cards work.
+    The probability is $\boxed{\tfrac{11}{20}}$.
+
+- id: cp-082
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Two close numbers
+  level: AMC 12
+  difficulty: 3
+  statement: Two real numbers $x$ and $y$ are chosen independently and uniformly at random from the interval $[0, 1]$. What is the probability that $|x - y| < \frac{1}{3}$?
+  choices: ['$\frac{1}{3}$', '$\frac{4}{9}$', '$\frac{5}{9}$', '$\frac{2}{3}$', '$\frac{7}{9}$']
+  answer: C
+  hints:
+    - Draw the unit square. The region where $|x - y| \ge \tfrac13$ is two triangles in the corners.
+  solution: |
+    In the unit square, $|x - y| \ge \tfrac13$ is two right triangles with legs $\tfrac23$, each of area $\tfrac12 \cdot \tfrac49 = \tfrac29$.
+    So the probability is $1 - \tfrac49 = \boxed{\tfrac59}$.
+
+- id: cp-083
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Waiting for 1, 2 and 3
+  level: AIME
+  difficulty: 4
+  statement: A fair six-sided die is rolled until each of the numbers $1$, $2$ and $3$ has appeared at least once. Find the expected number of rolls.
+  answer: 11
+  hints:
+    - Split the wait into stages - waiting for the first new target number, then the second, then the third.
+    - When $k$ target numbers are still missing, each roll hits one with probability $\tfrac{k}{6}$.
+  solution: |
+    While $k$ of the three numbers are still missing, each roll succeeds with probability $\tfrac{k}{6}$, so that stage takes $\tfrac{6}{k}$ rolls on average.
+    The total is $\tfrac63 + \tfrac62 + \tfrac61 = 2 + 3 + 6 = \boxed{11}$.
+
+- id: cp-084
+  topic: counting-probability
+  lesson: recursion-states
+  title: Tiling a strip
+  level: AMC 10
+  difficulty: 2
+  statement: In how many ways can a $1 \times 8$ strip be tiled using $1 \times 1$ and $1 \times 2$ tiles?
+  choices: ['$21$', '$34$', '$55$', '$64$', '$89$']
+  answer: B
+  hints:
+    - Look at the tile covering the last square. Let $t_n$ count tilings of a $1 \times n$ strip.
+  solution: |
+    The last tile is a $1 \times 1$ (leaving a $1 \times (n-1)$ strip) or a $1 \times 2$ (leaving $1 \times (n-2)$). So $t_n = t_{n-1} + t_{n-2}$ with $t_1 = 1$, $t_2 = 2$:
+    $$
+    1, 2, 3, 5, 8, 13, 21, 34.
+    $$
+    So $t_8 = \boxed{34}$.
+
+- id: cp-085
+  topic: counting-probability
+  lesson: recursion-states
+  title: No double A
+  level: AMC 12
+  difficulty: 3
+  statement: How many strings of $6$ letters, each $\text{A}$, $\text{B}$ or $\text{C}$, never have two $\text{A}$'s in a row?
+  choices: ['$384$', '$412$', '$448$', '$486$', '$512$']
+  answer: C
+  hints:
+    - Split by the last letter. A string can end in $\text{B}$ or $\text{C}$ after any good string, or in $\text{A}$ only after a string that ends in $\text{B}$ or $\text{C}$.
+  solution: |
+    Let $a_n$ count good strings of length $n$. A good string ends in B or C ($2a_{n-1}$ ways) or ends in A, in which case the letter before is B or C ($2a_{n-2}$ ways). So $a_n = 2a_{n-1} + 2a_{n-2}$.
+    With $a_0 = 1$, $a_1 = 3$: $a_2 = 8$, $a_3 = 22$, $a_4 = 60$, $a_5 = 164$, $a_6 = \boxed{448}$.
+
+- id: cp-086
+  topic: counting-probability
+  lesson: recursion-states
+  title: A fair gamble
+  level: AMC 12
+  difficulty: 3
+  statement: Lena has $\$3$. She repeatedly bets $\$1$ on a fair coin flip, winning or losing $\$1$ each time, and stops when she has $\$0$ or $\$7$. What is the probability that she ends with $\$7$?
+  choices: ['$\frac{1}{3}$', '$\frac{3}{7}$', '$\frac{1}{2}$', '$\frac{4}{7}$', '$\frac{3}{5}$']
+  answer: B
+  hints:
+    - Let $p_k$ be the chance of reaching $\$7$ from $\$k$. Then $p_k$ is the average of $p_{k-1}$ and $p_{k+1}$.
+  solution: |
+    Since $p_k = \tfrac12(p_{k-1} + p_{k+1})$, the values $p_0, p_1, \ldots, p_7$ form an arithmetic sequence. With $p_0 = 0$ and $p_7 = 1$, we get $p_k = \tfrac{k}{7}$, so $p_3 = \boxed{\tfrac37}$.
+
+- id: cp-087
+  topic: counting-probability
+  lesson: recursion-states
+  title: A gamble in your favor
+  level: AIME
+  difficulty: 4
+  statement: Lena has $\$3$. She repeatedly bets $\$1$ on a game she wins with probability $\frac{2}{3}$, gaining or losing $\$1$ each time, and stops when she has $\$0$ or $\$7$. The probability that she ends with $\$7$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 239
+  hints:
+    - Let $p_k$ be the chance of reaching $\$7$ from $\$k$. Then $p_k = \tfrac23 p_{k+1} + \tfrac13 p_{k-1}$.
+    - Look at the differences $d_k = p_{k+1} - p_k$. How does $d_k$ compare with $d_{k-1}$?
+  solution: |
+    Rearranging $p_k = \tfrac23 p_{k+1} + \tfrac13 p_{k-1}$ gives $p_{k+1} - p_k = \tfrac12 (p_k - p_{k-1})$. So the differences shrink by half each step: $d_k = d_0 / 2^k$.
+    Since $p_0 = 0$ and $p_7 = 1$, we have $d_0(1 + \tfrac12 + \cdots + \tfrac{1}{64}) = 1$, so $d_0 = \tfrac{64}{127}$. Then
+    $$
+    p_3 = d_0\left(1 + \tfrac12 + \tfrac14\right) = \tfrac{64}{127} \cdot \tfrac74 = \tfrac{112}{127}.
+    $$
+    The answer is $112 + 127 = \boxed{239}$.
+
+- id: cp-088
+  topic: counting-probability
+  lesson: binomial-identities
+  title: A coefficient with a sign
+  level: AMC 10
+  difficulty: 2
+  statement: What is the coefficient of $x^4$ in the expansion of $(2x - 1)^6$?
+  choices: ['$120$', '$160$', '$192$', '$240$', '$360$']
+  answer: D
+  hints:
+    - The $x^4$ term comes from choosing $2x$ four times and $-1$ twice.
+  solution: |
+    The term is $\binom{6}{4}(2x)^4(-1)^2 = 15 \cdot 16x^4 = 240x^4$. The coefficient is $\boxed{240}$.
+
+- id: cp-089
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Even-sized subsets
+  level: AMC 12
+  difficulty: 3
+  statement: What is $\displaystyle\binom{12}{0} + \binom{12}{2} + \binom{12}{4} + \cdots + \binom{12}{12}$?
+  choices: ['$1024$', '$1536$', '$2047$', '$2048$', '$4096$']
+  answer: D
+  hints:
+    - Add the expansions of $(1 + 1)^{12}$ and $(1 - 1)^{12}$.
+  solution: |
+    $(1+1)^{12} = \sum \binom{12}{k}$ and $(1-1)^{12} = \sum (-1)^k\binom{12}{k} = 0$. Adding, the odd terms cancel and the even terms double, so the sum is $\tfrac{2^{12} + 0}{2} = \boxed{2048}$.
+
+- id: cp-090
+  topic: counting-probability
+  lesson: binomial-identities
+  title: A diagonal hockey stick
+  level: AMC 12
+  difficulty: 4
+  statement: What is $\displaystyle\binom{10}{0} + \binom{11}{1} + \binom{12}{2} + \binom{13}{3} + \binom{14}{4} + \binom{15}{5}$?
+  choices: ['$3003$', '$4368$', '$5005$', '$6188$', '$8008$']
+  answer: B
+  hints:
+    - Replace $\binom{10}{0}$ with $\binom{11}{0}$ and combine terms from the left with Pascal's rule.
+  solution: |
+    Since $\binom{10}{0} = \binom{11}{0}$, Pascal's rule $\binom{n}{k-1} + \binom{n}{k} = \binom{n+1}{k}$ collapses the sum step by step:
+    $$
+    \binom{11}{0} + \binom{11}{1} = \binom{12}{1}, \quad \binom{12}{1} + \binom{12}{2} = \binom{13}{2}, \quad \ldots, \quad \binom{15}{4} + \binom{15}{5} = \binom{16}{5}.
+    $$
+    So the sum is $\binom{16}{5} = \boxed{4368}$.
+
+- id: cp-091
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Powers of two times binomials
+  level: AIME
+  difficulty: 3
+  statement: Find the remainder when $\displaystyle\sum_{k=0}^{10} 2^k \binom{10}{k}$ is divided by $1000$.
+  answer: 49
+  hints:
+    - Compare the sum with the binomial expansion of $(1 + 2)^{10}$.
+  solution: |
+    By the binomial theorem the sum is $(1 + 2)^{10} = 3^{10} = 59049$. The remainder is $\boxed{049}$.
