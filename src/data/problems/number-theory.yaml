@@ -684,17 +684,16 @@
 - id: nt-047
   topic: number-theory
   lesson: primes-divisors
-  title: Divisors of 720
+  title: Primes in the fifties to nineties
   level: AMC 10
   difficulty: 1
-  statement: How many positive divisors does $720$ have?
-  choices: ['$24$', '$28$', '$30$', '$32$', '$36$']
+  statement: How many prime numbers are there between $50$ and $100$?
+  choices: ['$8$', '$9$', '$10$', '$11$', '$12$']
   answer: C
   hints:
-    - Factor $720$ into primes first.
+    - Only odd numbers not ending in $5$ can be prime here. Test each for divisibility by $3$ and $7$.
   solution: |
-    $720 = 2^4 \cdot 3^2 \cdot 5$. A divisor picks an exponent of $2$ from $0$ to $4$, of $3$ from $0$ to $2$ and of $5$ from $0$ to $1$.
-    So there are $5 \cdot 3 \cdot 2 = \boxed{30}$ divisors.
+    Checking divisibility by $3$ and $7$ (enough since $11^2 > 100$), the primes are $53, 59, 61, 67, 71, 73, 79, 83, 89, 97$. That is $\boxed{10}$.
 
 - id: nt-048
   topic: number-theory
@@ -729,17 +728,16 @@
 - id: nt-050
   topic: number-theory
   lesson: bases
-  title: 2026 in base seven
+  title: From base four
   level: AMC 10
   difficulty: 2
-  statement: When $2026$ is written in base $7$, what is the sum of its digits?
-  choices: ['$12$', '$14$', '$16$', '$18$', '$20$']
+  statement: What is $3201_4$ written in base $10$?
+  choices: ['$201$', '$215$', '$225$', '$235$', '$3201$']
   answer: C
   hints:
-    - The powers of $7$ are $1, 7, 49, 343, 2401$. Which is the largest one at most $2026$?
+    - The place values in base $4$ are $1, 4, 16, 64$.
   solution: |
-    $2026 = 5 \cdot 343 + 311$, then $311 = 6 \cdot 49 + 17$, and $17 = 2 \cdot 7 + 3$.
-    So $2026 = 5623_7$, and the digit sum is $5 + 6 + 2 + 3 = \boxed{16}$.
+    $3201_4 = 3 \cdot 64 + 2 \cdot 16 + 0 \cdot 4 + 1 = 192 + 32 + 1 = \boxed{225}$.
 
 - id: nt-051
   topic: number-theory
@@ -774,20 +772,16 @@
 - id: nt-053
   topic: number-theory
   lesson: modular-arithmetic
-  title: Last two digits
+  title: Two powers mod five
   level: AMC 12
-  difficulty: 3
-  statement: What are the last two digits of $7^{2026}$, read as a number from $0$ to $99$?
-  choices: ['$1$', '$7$', '$43$', '$49$', '$57$']
+  difficulty: 2
+  statement: What is the remainder when $2^{2026} + 3^{2026}$ is divided by $5$?
+  choices: ['$0$', '$1$', '$2$', '$3$', '$4$']
   answer: D
   hints:
-    - Compute $7^4$.
+    - Both $2^4$ and $3^4$ leave remainder $1$ when divided by $5$.
   solution: |
-    $7^4 = 2401 \equiv 1 \pmod{100}$. Since $2026 = 4 \cdot 506 + 2$,
-    $$
-    7^{2026} \equiv 7^2 = 49 \pmod{100}.
-    $$
-    The last two digits are $\boxed{49}$.
+    Since $2026 = 4 \cdot 506 + 2$, we get $2^{2026} \equiv 2^2 = 4$ and $3^{2026} \equiv 3^2 = 9 \equiv 4 \pmod 5$. The sum is $8 \equiv \boxed{3}$.
 
 - id: nt-054
   topic: number-theory
@@ -838,17 +832,17 @@
 - id: nt-057
   topic: number-theory
   lesson: diophantine-equations
-  title: Reciprocals adding to one twelfth
+  title: A difference of squares equal to 96
   level: AMC 12
-  difficulty: 4
-  statement: How many ordered pairs $(x, y)$ of positive integers satisfy $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{12}$?
-  choices: ['$8$', '$12$', '$15$', '$16$', '$30$']
+  difficulty: 3
+  statement: How many ordered pairs $(x, y)$ of positive integers satisfy $x^2 - y^2 = 96$?
+  choices: ['$2$', '$3$', '$4$', '$5$', '$6$']
   answer: C
   hints:
-    - Clear denominators and factor. Simon's favorite factoring trick helps.
+    - Factor as $(x - y)(x + y)$. The two factors have the same parity, and their product is even.
   solution: |
-    Clearing denominators gives $xy - 12x - 12y = 0$, so $(x - 12)(y - 12) = 144$.
-    Both $x$ and $y$ exceed $12$ (each reciprocal is less than $\tfrac{1}{12}$), so both factors are positive. Each positive divisor of $144 = 2^4 \cdot 3^2$ gives one pair, and there are $5 \cdot 3 = \boxed{15}$ divisors.
+    $(x - y)(x + y) = 96$, with $x - y < x + y$ and both factors the same parity, so both even. The even factor pairs are $2 \cdot 48$, $4 \cdot 24$, $6 \cdot 16$ and $8 \cdot 12$, each giving one solution (for example $2 \cdot 48$ gives $x = 25$, $y = 23$).
+    There are $\boxed{4}$ pairs.
 
 - id: nt-058
   topic: number-theory
@@ -930,3 +924,437 @@
   solution: |
     Write $(x - y)(x + y) = 4725 = 3^3 \cdot 5^2 \cdot 7$. Each factorization $4725 = de$ with $d < e$ gives $x = \tfrac{d + e}{2}$ and $y = \tfrac{e - d}{2}$, which are positive integers because $d$ and $e$ are both odd.
     $4725$ has $4 \cdot 3 \cdot 2 = 24$ divisors and is not a perfect square, so there are $\tfrac{24}{2} = \boxed{12}$ pairs.
+
+- id: nt-063
+  topic: number-theory
+  lesson: primes-divisors
+  title: Which recent years are prime
+  level: AMC 10
+  difficulty: 2
+  statement: How many of the numbers $2021$, $2023$, $2025$ and $2027$ are prime?
+  choices: ['$0$', '$1$', '$2$', '$3$', '$4$']
+  answer: B
+  hints:
+    - Two of them are close to perfect squares like $45^2 = 2025$.
+  solution: |
+    $2025 = 45^2$ and $2021 = 45^2 - 2^2 = 43 \cdot 47$. Also $2023 = 7 \cdot 17^2$. Checking $2027$ against every prime up to $43$ (since $45^2 > 2027$) finds no divisor, so it is prime. The answer is $\boxed{1}$.
+
+- id: nt-064
+  topic: number-theory
+  lesson: primes-divisors
+  title: Odd divisors of 10 factorial
+  level: AMC 10
+  difficulty: 3
+  statement: How many odd positive divisors does $10!$ have?
+  choices: ['$24$', '$30$', '$36$', '$48$', '$270$']
+  answer: B
+  hints:
+    - Find the prime factorization of $10!$, then drop the factors of $2$.
+  solution: |
+    $10! = 2^8 \cdot 3^4 \cdot 5^2 \cdot 7$. An odd divisor uses no $2$, so the count is $(4 + 1)(2 + 1)(1 + 1) = \boxed{30}$.
+
+- id: nt-065
+  topic: number-theory
+  lesson: primes-divisors
+  title: Product of all divisors
+  level: AMC 12
+  difficulty: 3
+  statement: What is the product of all the positive divisors of $36$?
+  choices: ['$6^{6}$', '$6^{8}$', '$6^{9}$', '$6^{10}$', '$6^{18}$']
+  answer: C
+  hints:
+    - Pair each divisor $d$ with $36/d$. Each pair multiplies to $36$.
+  solution: |
+    $36$ has $9$ divisors. Pairing $d$ with $\tfrac{36}{d}$, the product of all divisors is $36^{9/2} = 6^9$. The answer is $\boxed{6^9}$.
+
+- id: nt-066
+  topic: number-theory
+  lesson: primes-divisors
+  title: Exactly four divisors
+  level: AIME
+  difficulty: 4
+  statement: Find the number of positive integers less than $1000$ that have exactly $4$ positive divisors.
+  answer: 292
+  hints:
+    - A number with exactly $4$ divisors is either $p^3$ or $pq$ for distinct primes $p < q$.
+    - For each small prime $p$, count primes $q$ with $p < q < \tfrac{1000}{p}$.
+  solution: |
+    The cubes $p^3 < 1000$ are $8, 27, 125, 343$: $4$ numbers.
+    For $pq$ with $p < q$, count primes $q$ with $p < q \le \lfloor 999/p \rfloor$. Using prime counts:
+    $$
+    \begin{array}{c|ccccccccccc}
+    p & 2 & 3 & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31 \\ \hline
+    \#q & 94 & 65 & 43 & 30 & 19 & 15 & 9 & 7 & 5 & 1 & 0
+    \end{array}
+    $$
+    That gives $288$. The total is $288 + 4 = \boxed{292}$.
+
+- id: nt-067
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Two bus schedules
+  level: AMC 10
+  difficulty: 1
+  statement: Two buses leave a station together at 8:00. One leaves every $12$ minutes and the other every $18$ minutes. How many minutes later do they next leave together?
+  choices: ['$24$', '$30$', '$36$', '$48$', '$72$']
+  answer: C
+  hints:
+    - You want the least common multiple of $12$ and $18$.
+  solution: |
+    $12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$, so $\operatorname{lcm}(12, 18) = 2^2 \cdot 3^2 = \boxed{36}$ minutes.
+
+- id: nt-068
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Euclid on two big numbers
+  level: AMC 10
+  difficulty: 2
+  statement: What is $\gcd(1001, 2431)$?
+  choices: ['$11$', '$13$', '$77$', '$143$', '$221$']
+  answer: D
+  hints:
+    - Use the Euclidean algorithm. $2431 - 2 \cdot 1001 = 429$.
+  solution: |
+    $\gcd(2431, 1001) = \gcd(1001, 429) = \gcd(429, 143) = \gcd(143, 0) = \boxed{143}$, since $1001 = 2 \cdot 429 + 143$ and $429 = 3 \cdot 143$.
+    (Indeed $1001 = 7 \cdot 11 \cdot 13$ and $2431 = 11 \cdot 13 \cdot 17$.)
+
+- id: nt-069
+  topic: number-theory
+  lesson: gcd-lcm
+  title: When the lcm grows
+  level: AMC 12
+  difficulty: 3
+  statement: For how many integers $n$ with $2 \le n \le 30$ is $\operatorname{lcm}(1, 2, \ldots, n)$ larger than $\operatorname{lcm}(1, 2, \ldots, n - 1)$?
+  choices: ['$10$', '$12$', '$14$', '$16$', '$18$']
+  answer: D
+  hints:
+    - The lcm grows exactly when $n$ brings a higher power of some prime than any smaller number did.
+  solution: |
+    The lcm increases exactly when $n$ is a prime power $p^k$. Those from $2$ to $30$ are
+    $$
+    2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29,
+    $$
+    which is $\boxed{16}$ numbers.
+
+- id: nt-070
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Summing gcds with 100
+  level: AIME
+  difficulty: 4
+  statement: Find $\displaystyle\sum_{k=1}^{100} \gcd(k, 100)$.
+  answer: 520
+  hints:
+    - Group the $k$ by the value $d = \gcd(k, 100)$. How many $k$ give each $d$?
+    - $\gcd(k, 100) = d$ exactly when $k = dj$ with $\gcd(j, 100/d) = 1$, so there are $\varphi(100/d)$ such $k$.
+  solution: |
+    The number of $k$ with $\gcd(k, 100) = d$ is $\varphi(100/d)$. So the sum is $\sum_{d \mid 100} d\,\varphi(100/d)$:
+    $$
+    1 \cdot 40 + 2 \cdot 20 + 4 \cdot 20 + 5 \cdot 8 + 10 \cdot 4 + 20 \cdot 4 + 25 \cdot 2 + 50 \cdot 1 + 100 \cdot 1 = \boxed{520}.
+    $$
+
+- id: nt-071
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Units digit of a power of 7
+  level: AMC 10
+  difficulty: 1
+  statement: What is the units digit of $7^{35}$?
+  choices: ['$1$', '$3$', '$5$', '$7$', '$9$']
+  answer: B
+  hints:
+    - The units digits of powers of $7$ cycle with period $4$.
+  solution: |
+    Units digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$, then repeat. Since $35 = 4 \cdot 8 + 3$, the units digit is that of $7^3$, which is $\boxed{3}$.
+
+- id: nt-072
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Sum of squares mod 7
+  level: AMC 10
+  difficulty: 3
+  statement: What is the remainder when $1^2 + 2^2 + 3^2 + \cdots + 50^2$ is divided by $7$?
+  choices: ['$0$', '$1$', '$2$', '$3$', '$5$']
+  answer: B
+  hints:
+    - Use $\sum_{k=1}^n k^2 = \tfrac{n(n+1)(2n+1)}{6}$.
+  solution: |
+    The sum is $\dfrac{50 \cdot 51 \cdot 101}{6} = 25 \cdot 17 \cdot 101 = 42925$. Mod $7$: $25 \equiv 4$, $17 \equiv 3$, $101 \equiv 3$, so the product is $\equiv 36 \equiv \boxed{1}$.
+
+- id: nt-073
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Cubes that are 1 mod 9
+  level: AMC 12
+  difficulty: 3
+  statement: For how many integers $n$ with $1 \le n \le 100$ is $n^3 - 1$ divisible by $9$?
+  choices: ['$11$', '$33$', '$34$', '$50$', '$67$']
+  answer: C
+  hints:
+    - Cube each residue $0, 1, \ldots, 8$ mod $9$.
+  solution: |
+    Cubing residues mod $9$ gives $n^3 \equiv 1$ exactly for $n \equiv 1, 4, 7 \pmod 9$, which is the same as $n \equiv 1 \pmod 3$.
+    The numbers $1, 4, 7, \ldots, 100$ number $\boxed{34}$.
+
+- id: nt-074
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: A year to its own power
+  level: AIME
+  difficulty: 4
+  statement: Find the remainder when $2026^{2026}$ is divided by $1000$.
+  answer: 776
+  hints:
+    - Work mod $8$ and mod $125$, then combine.
+    - Mod $125$, write $2026 \equiv 26 = 1 + 25$ and use the binomial theorem, noting $25^2 \equiv 0 \pmod{125}$.
+  solution: |
+    Mod $8$: $2026$ is even, so a high power of it is $\equiv 0$.
+    Mod $125$: $2026 \equiv 26 = 1 + 25$, and $(1 + 25)^{2026} \equiv 1 + 2026 \cdot 25 \pmod{125}$ since higher terms contain $25^2$. Now $2026 \cdot 25 = 50650 \equiv 25 \pmod{125}$, so the power is $\equiv 26$.
+    We need $x \equiv 26 \pmod{125}$ and $x \equiv 0 \pmod 8$. Trying $26, 151, 276, 401, 526, 651, 776$, the first multiple of $8$ is $776$. The answer is $\boxed{776}$.
+
+- id: nt-075
+  topic: number-theory
+  lesson: fermat-euler
+  title: Six to the hundredth mod 7
+  level: AMC 10
+  difficulty: 1
+  statement: What is the remainder when $6^{100}$ is divided by $7$?
+  choices: ['$1$', '$2$', '$4$', '$5$', '$6$']
+  answer: A
+  hints:
+    - $6 \equiv -1 \pmod 7$.
+  solution: |
+    $6 \equiv -1 \pmod 7$, so $6^{100} \equiv (-1)^{100} = \boxed{1}$.
+
+- id: nt-076
+  topic: number-theory
+  lesson: fermat-euler
+  title: Powers of 3 mod 11
+  level: AMC 12
+  difficulty: 3
+  statement: What is the remainder when $3^{2026}$ is divided by $11$?
+  choices: ['$1$', '$3$', '$4$', '$5$', '$9$']
+  answer: B
+  hints:
+    - Compute $3^5 \bmod 11$.
+  solution: |
+    $3^5 = 243 = 22 \cdot 11 + 1$, so $3^5 \equiv 1 \pmod{11}$. Since $2026 = 5 \cdot 405 + 1$, we get $3^{2026} \equiv 3 = \boxed{3}$.
+
+- id: nt-077
+  topic: number-theory
+  lesson: fermat-euler
+  title: Five to a big power mod 13
+  level: AMC 12
+  difficulty: 3
+  statement: What is the remainder when $5^{2026}$ is divided by $13$?
+  choices: ['$1$', '$5$', '$8$', '$9$', '$12$']
+  answer: E
+  hints:
+    - Fermat gives period dividing $12$, but $5^2 = 25 \equiv -1$ gives a shorter cycle.
+  solution: |
+    $5^2 = 25 \equiv -1 \pmod{13}$, so $5^4 \equiv 1$. Since $2026 = 4 \cdot 506 + 2$, we get $5^{2026} \equiv 5^2 \equiv -1 \equiv \boxed{12}$.
+
+- id: nt-078
+  topic: number-theory
+  lesson: fermat-euler
+  title: Solving phi(n) = 24
+  level: AIME
+  difficulty: 4
+  statement: Find the number of positive integers $n$ with $\varphi(n) = 24$, where $\varphi$ is Euler's totient function.
+  answer: 10
+  hints:
+    - If $p^k \mid n$ then $p^{k-1}(p - 1) \mid 24$, so the primes involved satisfy $p - 1 \mid 24$, giving $p \in \{2, 3, 5, 7, 13\}$.
+    - Go through the possible odd parts, then decide the power of $2$.
+  solution: |
+    Every prime $p \mid n$ has $p - 1 \mid 24$, so $p \in \{2, 3, 5, 7, 13\}$, and $3$ appears at most to the second power. Organize by the odd part $m$ of $n$ (with $\varphi(m)$), then pick the power of $2$ so the total is $24$:
+    - $m = 35$ ($\varphi = 24$): $n = 35, 70$.
+    - $m = 39$ ($24$): $n = 39, 78$.
+    - $m = 45$ ($24$): $n = 45, 90$.
+    - $m = 21$ ($12$): $n = 84$ (need a factor $2^2$).
+    - $m = 13$ ($12$): $n = 52$.
+    - $m = 9$ ($6$): $n = 72$ (need $2^3$).
+    - $m = 7$ ($6$): $n = 56$.
+
+    Other odd parts such as $1, 3, 5, 15$ would need $\varphi(2^a)$ to equal $24, 12, 6, 3$, which is impossible. That gives $\boxed{10}$ numbers.
+
+- id: nt-079
+  topic: number-theory
+  lesson: bases
+  title: Largest three-digit base-6 number
+  level: AMC 10
+  difficulty: 1
+  statement: What is the largest three-digit number in base $6$, written in base $10$?
+  choices: ['$125$', '$180$', '$215$', '$216$', '$555$']
+  answer: C
+  hints:
+    - It is one less than the smallest four-digit base-$6$ number.
+  solution: |
+    The largest is $555_6 = 6^3 - 1 = \boxed{215}$.
+
+- id: nt-080
+  topic: number-theory
+  lesson: bases
+  title: Digits of a power of two in base four
+  level: AMC 10
+  difficulty: 2
+  statement: How many digits does $2^{20}$ have when written in base $4$?
+  choices: ['$9$', '$10$', '$11$', '$20$', '$21$']
+  answer: C
+  hints:
+    - $2^{20} = 4^{10}$. How is $4^{10}$ written in base $4$?
+  solution: |
+    $2^{20} = 4^{10}$, which in base $4$ is $1$ followed by ten $0$s. That is $\boxed{11}$ digits.
+
+- id: nt-081
+  topic: number-theory
+  lesson: bases
+  title: A perfect square in any base
+  level: AMC 12
+  difficulty: 2
+  statement: For what base $b$ does $121_b$ equal one hundred?
+  choices: ['$7$', '$8$', '$9$', '$10$', '$11$']
+  answer: C
+  hints:
+    - $121_b = b^2 + 2b + 1 = (b + 1)^2$.
+  solution: |
+    $121_b = (b + 1)^2 = 100$, so $b + 1 = 10$ and $b = \boxed{9}$.
+
+- id: nt-082
+  topic: number-theory
+  lesson: bases
+  title: No digit 2 in base three
+  level: AIME
+  difficulty: 3
+  statement: How many integers $n$ with $1 \le n \le 2026$ have no digit $2$ when written in base $3$?
+  answer: 127
+  hints:
+    - How many base-$3$ digits can such a number have? Compare $3^7$ with $2026$.
+  solution: |
+    Since $3^7 = 2187 > 2026$, such numbers have at most $7$ base-$3$ digits, each $0$ or $1$. The largest, $1111111_3 = 1093$, is at most $2026$, so all of them count.
+    There are $2^7 - 1 = \boxed{127}$ (excluding $0$).
+
+- id: nt-083
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Stamps of 5 and 7 cents
+  level: AMC 10
+  difficulty: 2
+  statement: Using only $5$-cent and $7$-cent stamps, what is the largest number of cents that can NOT be made exactly?
+  choices: ['$17$', '$19$', '$23$', '$24$', '$35$']
+  answer: C
+  hints:
+    - For relatively prime $a, b$, the largest amount not of the form $ax + by$ with $x, y \ge 0$ is $ab - a - b$.
+  solution: |
+    By the Chicken McNugget theorem the answer is $5 \cdot 7 - 5 - 7 = \boxed{23}$. Check: $24 = 10 + 14$, $25$, $26 = 5 + 21$, $27 = 20 + 7$, $28$ all work, so every larger amount does too.
+
+- id: nt-084
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Three coin sizes
+  level: AMC 12
+  difficulty: 3
+  statement: How many ordered triples $(x, y, z)$ of positive integers satisfy $2x + 3y + 5z = 30$?
+  choices: ['$9$', '$10$', '$11$', '$12$', '$14$']
+  answer: C
+  hints:
+    - Fix $z$, then count solutions of $2x + 3y = 30 - 5z$. Look at the parity of $y$.
+  solution: |
+    For each $z$, count positive $(x, y)$ with $2x + 3y = 30 - 5z$; $y$ must have the same parity as $30 - 5z$.
+    - $z = 1$: $2x + 3y = 25$, $y = 1, 3, 5, 7$: $4$ solutions.
+    - $z = 2$: $2x + 3y = 20$, $y = 2, 4, 6$: $3$.
+    - $z = 3$: $2x + 3y = 15$, $y = 1, 3$: $2$.
+    - $z = 4$: $2x + 3y = 10$, $y = 2$: $1$.
+    - $z = 5$: $2x + 3y = 5$, $y = 1$: $1$.
+
+    The total is $\boxed{11}$.
+
+- id: nt-085
+  topic: number-theory
+  lesson: diophantine-equations
+  title: When a fraction is an integer
+  level: AMC 12
+  difficulty: 3
+  statement: For how many integers $n$ is $\dfrac{n + 10}{n - 2}$ an integer?
+  choices: ['$6$', '$8$', '$10$', '$12$', '$24$']
+  answer: D
+  hints:
+    - Write $\dfrac{n + 10}{n - 2} = 1 + \dfrac{12}{n - 2}$.
+  solution: |
+    $\dfrac{n + 10}{n - 2} = 1 + \dfrac{12}{n - 2}$, so $n - 2$ must divide $12$. It can be any of the $12$ divisors $\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12$, giving $\boxed{12}$ integers $n$.
+
+- id: nt-086
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Sums of two squares
+  level: AIME
+  difficulty: 4
+  statement: Find the number of ordered pairs $(x, y)$ of positive integers with $x^2 + y^2 = 5^6$.
+  answer: 6
+  hints:
+    - $5 = (2 + i)(2 - i)$ in the Gaussian integers, and $x^2 + y^2 = (x + yi)(x - yi)$.
+    - Or build solutions from $3^2 + 4^2 = 5^2$ and $5^2 \cdot$ (solutions for $5^4$).
+  solution: |
+    Each solution comes from $x + yi = u \cdot (2 + i)^a (2 - i)^{6 - a}$ for $a = 0, \ldots, 6$ and a unit $u \in \{\pm 1, \pm i\}$, giving $7 \cdot 4 = 28$ integer pairs $(x, y)$ in all.
+    The value $a = 3$ gives $x + yi = u \cdot 125$, the $4$ points on the axes. The other $24$ pairs have $x, y \neq 0$, and exactly a quarter of them have both positive, so there are $\boxed{6}$.
+    They are $(117, 44), (44, 117), (100, 75), (75, 100), (120, 35), (35, 120)$.
+
+- id: nt-087
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of 3 in a repunit-like number
+  level: AMC 12
+  difficulty: 3
+  statement: What is the largest integer $k$ such that $3^k$ divides $10^{81} - 1$?
+  choices: ['$4$', '$5$', '$6$', '$7$', '$8$']
+  answer: C
+  hints:
+    - Lifting the exponent - for an odd prime $p$ with $p \mid a - b$, $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$.
+  solution: |
+    Since $3 \mid 10 - 1$, the lifting the exponent lemma gives $v_3(10^{81} - 1) = v_3(9) + v_3(81) = 2 + 4 = \boxed{6}$.
+
+- id: nt-088
+  topic: number-theory
+  lesson: orders-lte
+  title: The repeating block of 1/41
+  level: AMC 12
+  difficulty: 3
+  statement: The decimal expansion of $\frac{1}{41}$ repeats. How many digits are in its shortest repeating block?
+  choices: ['$5$', '$8$', '$10$', '$20$', '$40$']
+  answer: A
+  hints:
+    - The period is the order of $10$ modulo $41$, the smallest $n$ with $41 \mid 10^n - 1$.
+  solution: |
+    The period is the smallest $n$ with $10^n \equiv 1 \pmod{41}$, and it divides $40$. Checking, $10^5 = 100000 = 41 \cdot 2439 + 1$, while $10^1, 10^2 \not\equiv 1$. So the period is $\boxed{5}$, and indeed $\tfrac{1}{41} = 0.\overline{02439}$.
+
+- id: nt-089
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of 2 in a difference
+  level: AIME
+  difficulty: 3
+  statement: Find the largest integer $k$ such that $2^k$ divides $7^{1024} - 1$.
+  answer: 13
+  hints:
+    - For odd $a$ and even $n$, $v_2(a^n - 1) = v_2(a - 1) + v_2(a + 1) + v_2(n) - 1$.
+  solution: |
+    By the lifting the exponent lemma for $p = 2$,
+    $$
+    v_2(7^{1024} - 1) = v_2(6) + v_2(8) + v_2(1024) - 1 = 1 + 3 + 10 - 1 = \boxed{13}.
+    $$
+
+- id: nt-090
+  topic: number-theory
+  lesson: orders-lte
+  title: Order of 3 mod 1024
+  level: AIME
+  difficulty: 4
+  statement: Find the smallest positive integer $n$ such that $3^n - 1$ is divisible by $2^{10}$.
+  answer: 256
+  hints:
+    - The order of $3$ mod $2^{10}$ is a power of $2$. Use lifting the exponent to find $v_2(3^{2^j} - 1)$.
+  solution: |
+    The order divides $\varphi(2^{10}) = 512$, so it is a power of $2$, say $n = 2^j$ with $j \ge 1$. By lifting the exponent,
+    $$
+    v_2(3^{2^j} - 1) = v_2(2) + v_2(4) + j - 1 = j + 2.
+    $$
+    We need $j + 2 \ge 10$, so $j = 8$ and $n = \boxed{256}$.
