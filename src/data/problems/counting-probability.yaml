@@ -1362,11 +1362,11 @@
   title: A fair gamble
   level: AMC 12
   difficulty: 3
-  statement: Lena has $\$3$. She repeatedly bets $\$1$ on a fair coin flip, winning or losing $\$1$ each time, and stops when she has $\$0$ or $\$7$. What is the probability that she ends with $\$7$?
+  statement: Lena has $3$ dollars. She repeatedly bets $1$ dollar on a fair coin flip, winning or losing $1$ dollar each time, and stops when she has $0$ dollars or $7$ dollars. What is the probability that she ends with $7$ dollars?
   choices: ['$\frac{1}{3}$', '$\frac{3}{7}$', '$\frac{1}{2}$', '$\frac{4}{7}$', '$\frac{3}{5}$']
   answer: B
   hints:
-    - Let $p_k$ be the chance of reaching $\$7$ from $\$k$. Then $p_k$ is the average of $p_{k-1}$ and $p_{k+1}$.
+    - Let $p_k$ be the chance of reaching $7$ dollars from $k$ dollars. Then $p_k$ is the average of $p_{k-1}$ and $p_{k+1}$.
   solution: |
     Since $p_k = \tfrac12(p_{k-1} + p_{k+1})$, the values $p_0, p_1, \ldots, p_7$ form an arithmetic sequence. With $p_0 = 0$ and $p_7 = 1$, we get $p_k = \tfrac{k}{7}$, so $p_3 = \boxed{\tfrac37}$.
 
@@ -1376,10 +1376,10 @@
   title: A gamble in your favor
   level: AIME
   difficulty: 4
-  statement: Lena has $\$3$. She repeatedly bets $\$1$ on a game she wins with probability $\frac{2}{3}$, gaining or losing $\$1$ each time, and stops when she has $\$0$ or $\$7$. The probability that she ends with $\$7$ is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  statement: Lena has $3$ dollars. She repeatedly bets $1$ dollar on a game she wins with probability $\frac{2}{3}$, gaining or losing $1$ dollar each time, and stops when she has $0$ dollars or $7$ dollars. The probability that she ends with $7$ dollars is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
   answer: 239
   hints:
-    - Let $p_k$ be the chance of reaching $\$7$ from $\$k$. Then $p_k = \tfrac23 p_{k+1} + \tfrac13 p_{k-1}$.
+    - Let $p_k$ be the chance of reaching $7$ dollars from $k$ dollars. Then $p_k = \tfrac23 p_{k+1} + \tfrac13 p_{k-1}$.
     - Look at the differences $d_k = p_{k+1} - p_k$. How does $d_k$ compare with $d_{k-1}$?
   solution: |
     Rearranging $p_k = \tfrac23 p_{k+1} + \tfrac13 p_{k-1}$ gives $p_{k+1} - p_k = \tfrac12 (p_k - p_{k-1})$. So the differences shrink by half each step: $d_k = d_0 / 2^k$.
