@@ -784,19 +784,16 @@
 - id: al-053
   topic: algebra
   lesson: factoring-identities
-  title: Sum of cubes from sum and product
+  title: Product from a difference
   level: AMC 10
   difficulty: 1
-  statement: Real numbers $x$ and $y$ satisfy $x + y = 7$ and $xy = 10$. What is $x^3 + y^3$?
-  choices: ['$103$', '$123$', '$133$', '$143$', '$153$']
+  statement: Real numbers $a$ and $b$ satisfy $a - b = 3$ and $a^2 + b^2 = 29$. What is $ab$?
+  choices: ['$8$', '$9$', '$10$', '$11$', '$12$']
   answer: C
   hints:
-    - Expand $(x + y)^3$ and solve for $x^3 + y^3$.
+    - Expand $(a - b)^2$.
   solution: |
-    Since $(x + y)^3 = x^3 + y^3 + 3xy(x + y)$,
-    $$
-    x^3 + y^3 = 7^3 - 3 \cdot 10 \cdot 7 = 343 - 210 = \boxed{133}.
-    $$
+    $(a - b)^2 = a^2 + b^2 - 2ab$, so $9 = 29 - 2ab$ and $ab = \boxed{10}$.
 
 - id: al-054
   topic: algebra
@@ -816,17 +813,17 @@
 - id: al-055
   topic: algebra
   lesson: sequences-series
-  title: Twentieth term
+  title: First term from two sums
   level: AMC 10
   difficulty: 2
-  statement: The third term of an arithmetic sequence is $11$ and the tenth term is $39$. What is the twentieth term?
-  choices: ['$75$', '$79$', '$81$', '$83$', '$87$']
+  statement: The sum of the first $10$ terms of an arithmetic sequence is $155$, and the sum of the first $20$ terms is $610$. What is the first term?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$5$']
   answer: B
   hints:
-    - Going from term $3$ to term $10$ adds the common difference seven times.
+    - The sum of the first $n$ terms is $\tfrac{n}{2}\bigl(2a + (n - 1)d\bigr)$. Write two equations.
   solution: |
-    From term $3$ to term $10$ the sequence grows by $39 - 11 = 28$ in $7$ steps, so the common difference is $4$.
-    Term $20$ is $10$ steps past term $10$, so it is $39 + 10 \cdot 4 = \boxed{79}$.
+    From the two sums, $5(2a + 9d) = 155$ and $10(2a + 19d) = 610$, so $2a + 9d = 31$ and $2a + 19d = 61$.
+    Subtracting gives $10d = 30$, so $d = 3$ and $2a = 31 - 27 = 4$. The first term is $a = \boxed{2}$.
 
 - id: al-056
   topic: algebra
@@ -861,33 +858,34 @@
 - id: al-058
   topic: algebra
   lesson: polynomials-functions
-  title: A cubic that almost fixes points
+  title: A remainder evaluated
   level: AMC 12
   difficulty: 3
-  statement: A cubic polynomial $P(x)$ with leading coefficient $1$ satisfies $P(1) = 1$, $P(2) = 2$ and $P(3) = 3$. What is $P(4)$?
-  choices: ['$4$', '$6$', '$8$', '$10$', '$12$']
-  answer: D
+  statement: When $x^{10}$ is divided by $x^2 - 3x + 2$, the remainder is $r(x)$. What is $r(3)$?
+  choices: ['$1023$', '$1025$', '$2047$', '$2049$', '$3069$']
+  answer: C
   hints:
-    - Look at $Q(x) = P(x) - x$. What are its roots?
+    - The remainder is linear, $r(x) = ax + b$. Plug in the roots of $x^2 - 3x + 2$.
   solution: |
-    The polynomial $Q(x) = P(x) - x$ is cubic with leading coefficient $1$ and roots $1, 2, 3$, so $Q(x) = (x - 1)(x - 2)(x - 3)$.
-    Then $P(4) = 4 + 3 \cdot 2 \cdot 1 = \boxed{10}$.
+    Write $x^{10} = q(x)(x - 1)(x - 2) + ax + b$. Setting $x = 1$ and $x = 2$ gives $a + b = 1$ and $2a + b = 1024$.
+    So $a = 1023$ and $b = -1022$, and $r(3) = 3069 - 1022 = \boxed{2047}$.
 
 - id: al-059
   topic: algebra
   lesson: quadratics-vieta
-  title: Fourth powers of roots
+  title: Ratios of roots
   level: AMC 12
   difficulty: 3
-  statement: Let $r$ and $s$ be the roots of $x^2 - 5x + 3 = 0$. What is $r^4 + s^4$?
-  choices: ['$289$', '$325$', '$343$', '$361$', '$379$']
-  answer: C
+  statement: Let $r$ and $s$ be the roots of $x^2 + 3x - 5 = 0$. What is $\dfrac{r}{s} + \dfrac{s}{r}$?
+  choices: ['$-\frac{19}{5}$', '$-3$', '$-\frac{11}{5}$', '$3$', '$\frac{19}{5}$']
+  answer: A
   hints:
-    - Find $r^2 + s^2$ first using $r + s$ and $rs$.
-    - Then square again.
+    - Combine into one fraction and use $r + s$ and $rs$.
   solution: |
-    By Vieta, $r + s = 5$ and $rs = 3$. So $r^2 + s^2 = 25 - 6 = 19$.
-    Then $r^4 + s^4 = (r^2 + s^2)^2 - 2(rs)^2 = 361 - 18 = \boxed{343}$.
+    By Vieta, $r + s = -3$ and $rs = -5$. Then $r^2 + s^2 = 9 + 10 = 19$, and
+    $$
+    \frac{r}{s} + \frac{s}{r} = \frac{r^2 + s^2}{rs} = \boxed{-\frac{19}{5}}.
+    $$
 
 - id: al-060
   topic: algebra
@@ -913,20 +911,16 @@
 - id: al-061
   topic: algebra
   lesson: exponents-logarithms
-  title: Three bases of two
+  title: A quadratic in disguise
   level: AMC 12
   difficulty: 3
-  statement: What is the positive number $x$ for which $\log_2 x + \log_4 x + \log_8 x = 11$?
-  choices: ['$16$', '$32$', '$64$', '$128$', '$256$']
+  statement: What is the sum of all real numbers $x$ that satisfy $4^x - 6 \cdot 2^x + 8 = 0$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$6$']
   answer: C
   hints:
-    - Rewrite each logarithm in base $2$. For example, $\log_4 x = \tfrac12 \log_2 x$.
+    - Let $t = 2^x$. Then $4^x = t^2$.
   solution: |
-    Since $\log_4 x = \tfrac12\log_2 x$ and $\log_8 x = \tfrac13 \log_2 x$, the equation becomes
-    $$
-    \left(1 + \tfrac12 + \tfrac13\right)\log_2 x = \tfrac{11}{6}\log_2 x = 11.
-    $$
-    So $\log_2 x = 6$ and $x = \boxed{64}$.
+    With $t = 2^x$ the equation is $t^2 - 6t + 8 = 0$, so $t = 2$ or $t = 4$. Then $x = 1$ or $x = 2$, with sum $\boxed{3}$.
 
 - id: al-062
   topic: algebra
@@ -1015,20 +1009,16 @@
 - id: al-067
   topic: algebra
   lesson: roots-of-unity
-  title: Product over seventh roots
+  title: Sixth powers with a cube root of unity
   level: AIME
   difficulty: 3
-  statement: Let $\omega = \cos\frac{2\pi}{7} + i\sin\frac{2\pi}{7}$. Find $\displaystyle\prod_{k=0}^{6} \left(\omega^k + 2\right)$.
-  answer: 129
+  statement: Let $\omega$ be a complex number with $\omega^3 = 1$ and $\omega \neq 1$. Find $(1 - \omega + \omega^2)^6 + (1 + \omega - \omega^2)^6$.
+  answer: 128
   hints:
-    - The numbers $\omega^k$ are the roots of $x^7 - 1$, so $x^7 - 1 = \prod (x - \omega^k)$.
-    - Plug in $x = -2$.
+    - Use $1 + \omega + \omega^2 = 0$ to simplify each base.
   solution: |
-    Since $x^7 - 1 = \prod_{k=0}^{6} (x - \omega^k)$, setting $x = -2$ gives
-    $$
-    -129 = \prod_{k=0}^{6}(-2 - \omega^k) = (-1)^7 \prod_{k=0}^{6}(2 + \omega^k).
-    $$
-    So the product is $\boxed{129}$.
+    Since $1 + \omega + \omega^2 = 0$, we have $1 + \omega^2 = -\omega$ and $1 + \omega = -\omega^2$. So the bases are $-2\omega$ and $-2\omega^2$.
+    Then $(-2\omega)^6 = 64\omega^6 = 64$ and $(-2\omega^2)^6 = 64\omega^{12} = 64$. The sum is $\boxed{128}$.
 
 - id: al-068
   topic: algebra
@@ -1048,3 +1038,474 @@
     - $a = 5, 6, 7, 8, 9, 10$ each give $2$ values ($a$ and $a^2$), so $12$ values.
     - $a = 11, \ldots, 100$ give only $b = a$, so $90$ values.
     The total is $6 + 4 + 3 + 12 + 90 = \boxed{115}$.
+
+- id: al-069
+  topic: algebra
+  lesson: factoring-identities
+  title: Difference of squares, backwards
+  level: AMC 10
+  difficulty: 1
+  statement: Real numbers $x$ and $y$ satisfy $x^2 - y^2 = 45$ and $x + y = 9$. What is $x$?
+  choices: ['$5$', '$6$', '$7$', '$8$', '$9$']
+  answer: C
+  hints:
+    - Factor $x^2 - y^2$.
+  solution: |
+    $x^2 - y^2 = (x + y)(x - y) = 9(x - y) = 45$, so $x - y = 5$. With $x + y = 9$, we get $x = \boxed{7}$.
+
+- id: al-070
+  topic: algebra
+  lesson: factoring-identities
+  title: Sophie Germain telescopes
+  level: AMC 12
+  difficulty: 4
+  statement: What is $\dfrac{(2^4 + 4)(6^4 + 4)(10^4 + 4)}{(4^4 + 4)(8^4 + 4)(12^4 + 4)}$?
+  choices: ['$\frac{1}{85}$', '$\frac{1}{65}$', '$\frac{1}{50}$', '$\frac{2}{85}$', '$\frac{1}{17}$']
+  answer: A
+  hints:
+    - Factor $n^4 + 4 = (n^2 + 2)^2 - (2n)^2$.
+    - That gives $n^4 + 4 = \bigl((n-1)^2 + 1\bigr)\bigl((n+1)^2 + 1\bigr)$. Write every factor this way.
+  solution: |
+    By the Sophie Germain identity, $n^4 + 4 = \bigl((n-1)^2 + 1\bigr)\bigl((n+1)^2 + 1\bigr)$. Writing $f(m) = m^2 + 1$, the fraction is
+    $$
+    \frac{f(1)f(3) \cdot f(5)f(7) \cdot f(9)f(11)}{f(3)f(5) \cdot f(7)f(9) \cdot f(11)f(13)} = \frac{f(1)}{f(13)} = \frac{2}{170} = \boxed{\frac{1}{85}}.
+    $$
+
+- id: al-071
+  topic: algebra
+  lesson: factoring-identities
+  title: Sum of three cubes
+  level: AMC 12
+  difficulty: 3
+  statement: Real numbers $a$, $b$, $c$ satisfy $a + b + c = 6$, $ab + bc + ca = 11$ and $abc = 6$. What is $a^3 + b^3 + c^3$?
+  choices: ['$30$', '$32$', '$34$', '$36$', '$38$']
+  answer: D
+  hints:
+    - Use $a^3 + b^3 + c^3 - 3abc = (a + b + c)\bigl(a^2 + b^2 + c^2 - ab - bc - ca\bigr)$.
+  solution: |
+    First $a^2 + b^2 + c^2 = 36 - 2 \cdot 11 = 14$. Then
+    $$
+    a^3 + b^3 + c^3 = 3abc + (a + b + c)(14 - 11) = 18 + 18 = \boxed{36}.
+    $$
+    (Indeed $a, b, c$ are $1, 2, 3$.)
+
+- id: al-072
+  topic: algebra
+  lesson: factoring-identities
+  title: Climbing to fourth powers
+  level: AIME
+  difficulty: 2
+  statement: A real number $a$ satisfies $a - \dfrac{1}{a} = 3$. Find $a^4 + \dfrac{1}{a^4}$.
+  answer: 119
+  hints:
+    - Square once to get $a^2 + \tfrac{1}{a^2}$, then square again.
+  solution: |
+    Squaring, $a^2 - 2 + \tfrac{1}{a^2} = 9$, so $a^2 + \tfrac{1}{a^2} = 11$. Squaring again, $a^4 + 2 + \tfrac{1}{a^4} = 121$, so $a^4 + \tfrac{1}{a^4} = \boxed{119}$.
+
+- id: al-073
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Exactly one solution
+  level: AMC 10
+  difficulty: 2
+  statement: What is the product of all real numbers $k$ for which $x^2 + kx + 9 = 0$ has exactly one real solution?
+  choices: ['$-36$', '$-18$', '$0$', '$18$', '$36$']
+  answer: A
+  hints:
+    - One real solution means the discriminant is zero.
+  solution: |
+    We need $k^2 - 36 = 0$, so $k = 6$ or $k = -6$. Their product is $\boxed{-36}$.
+
+- id: al-074
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Sum of reciprocals of roots
+  level: AMC 10
+  difficulty: 2
+  statement: Let $r$ and $s$ be the roots of $2x^2 - 7x + 3 = 0$. What is $\dfrac{1}{r} + \dfrac{1}{s}$?
+  choices: ['$\frac{3}{7}$', '$\frac{2}{3}$', '$\frac{7}{3}$', '$3$', '$\frac{7}{2}$']
+  answer: C
+  hints:
+    - $\tfrac1r + \tfrac1s = \tfrac{r + s}{rs}$.
+  solution: |
+    By Vieta, $r + s = \tfrac72$ and $rs = \tfrac32$. So $\tfrac1r + \tfrac1s = \tfrac{7/2}{3/2} = \boxed{\tfrac73}$.
+
+- id: al-075
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Roots four apart
+  level: AMC 12
+  difficulty: 3
+  statement: For what value of $c$ do the two roots of $x^2 - 10x + c = 0$ differ by $4$?
+  choices: ['$16$', '$19$', '$21$', '$24$', '$25$']
+  answer: C
+  hints:
+    - $(r - s)^2 = (r + s)^2 - 4rs$.
+  solution: |
+    With $r + s = 10$ and $rs = c$, we need $(r - s)^2 = 100 - 4c = 16$, so $c = \boxed{21}$. (The roots are $3$ and $7$.)
+
+- id: al-076
+  topic: algebra
+  lesson: quadratics-vieta
+  title: Integer roots with product 720
+  level: AIME
+  difficulty: 2
+  statement: For how many integers $m$ does $x^2 - mx + 720 = 0$ have two roots that are both positive integers?
+  answer: 15
+  hints:
+    - The roots multiply to $720$ and add to $m$. Count the ways to write $720$ as a product of two positive integers.
+  solution: |
+    The roots are positive integers $d$ and $\tfrac{720}{d}$, and $m = d + \tfrac{720}{d}$. Since $720 = 2^4 \cdot 3^2 \cdot 5$ has $5 \cdot 3 \cdot 2 = 30$ divisors and is not a square, there are $15$ unordered pairs, each giving a different sum.
+    So there are $\boxed{15}$ values of $m$.
+
+- id: al-077
+  topic: algebra
+  lesson: sequences-series
+  title: Odd numbers add up to squares
+  level: AMC 10
+  difficulty: 1
+  statement: What is the sum of the first $50$ odd positive integers?
+  choices: ['$2450$', '$2500$', '$2550$', '$2601$', '$5000$']
+  answer: B
+  hints:
+    - Try the first $1$, $2$, $3$ odd numbers and look for a pattern.
+  solution: |
+    The odd numbers $1, 3, \ldots, 99$ form an arithmetic sequence with $50$ terms and average $\tfrac{1 + 99}{2} = 50$. The sum is $50 \cdot 50 = \boxed{2500}$.
+
+- id: al-078
+  topic: algebra
+  lesson: sequences-series
+  title: Fourth term of a geometric sequence
+  level: AMC 10
+  difficulty: 3
+  statement: A geometric sequence with positive ratio has first term $2$, and its first three terms add to $26$. What is its fourth term?
+  choices: ['$48$', '$54$', '$72$', '$81$', '$162$']
+  answer: B
+  hints:
+    - Write the first three terms as $2, 2r, 2r^2$.
+  solution: |
+    $2 + 2r + 2r^2 = 26$ gives $r^2 + r - 12 = 0$, so $r = 3$ (the positive root). The fourth term is $2 \cdot 3^3 = \boxed{54}$.
+
+- id: al-079
+  topic: algebra
+  lesson: sequences-series
+  title: An arithmetic-geometric series
+  level: AMC 12
+  difficulty: 3
+  statement: What is $\displaystyle\sum_{k=1}^{\infty} \frac{k}{2^k} = \frac{1}{2} + \frac{2}{4} + \frac{3}{8} + \cdots$?
+  choices: ['$\frac{3}{2}$', '$2$', '$\frac{5}{2}$', '$3$', '$4$']
+  answer: B
+  hints:
+    - Call the sum $S$. Compare $S$ with $\tfrac12 S$, shifted one place.
+  solution: |
+    Let $S = \tfrac12 + \tfrac24 + \tfrac38 + \cdots$. Then $\tfrac12 S = \tfrac14 + \tfrac28 + \cdots$, and subtracting,
+    $$
+    \tfrac12 S = \tfrac12 + \tfrac14 + \tfrac18 + \cdots = 1.
+    $$
+    So $S = \boxed{2}$.
+
+- id: al-080
+  topic: algebra
+  lesson: sequences-series
+  title: Adding even numbers each step
+  level: AIME
+  difficulty: 2
+  statement: A sequence has $a_1 = 1$ and $a_{n+1} = a_n + 2n$ for $n \ge 1$. Find $a_{30}$.
+  answer: 871
+  hints:
+    - $a_{30} = a_1 + 2(1 + 2 + \cdots + 29)$.
+  solution: |
+    Adding the steps, $a_{30} = 1 + 2(1 + 2 + \cdots + 29) = 1 + 29 \cdot 30 = \boxed{871}$.
+
+- id: al-081
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Same base
+  level: AMC 10
+  difficulty: 1
+  statement: What real number $x$ satisfies $9^x = 27^{x - 1}$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$6$']
+  answer: C
+  hints:
+    - Write both sides as powers of $3$.
+  solution: |
+    $9^x = 3^{2x}$ and $27^{x-1} = 3^{3x - 3}$. So $2x = 3x - 3$ and $x = \boxed{3}$.
+
+- id: al-082
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Nested logarithms
+  level: AMC 10
+  difficulty: 3
+  statement: What number $x$ satisfies $\log_2\bigl(\log_3(\log_4 x)\bigr) = 0$?
+  choices: ['$16$', '$27$', '$64$', '$81$', '$256$']
+  answer: C
+  hints:
+    - Peel off one logarithm at a time, starting from the outside.
+  solution: |
+    $\log_2(\cdot) = 0$ means the inside is $1$, so $\log_3(\log_4 x) = 1$, so $\log_4 x = 3$, so $x = 4^3 = \boxed{64}$.
+
+- id: al-083
+  topic: algebra
+  lesson: exponents-logarithms
+  title: A product of logs
+  level: AMC 12
+  difficulty: 2
+  statement: What is $(\log_2 9)(\log_3 8)$?
+  choices: ['$3$', '$5$', '$6$', '$8$', '$9$']
+  answer: C
+  hints:
+    - Pull the exponents out front, then use $\log_a b \cdot \log_b a = 1$.
+  solution: |
+    $\log_2 9 = 2\log_2 3$ and $\log_3 8 = 3\log_3 2$. Since $\log_2 3 \cdot \log_3 2 = 1$, the product is $2 \cdot 3 = \boxed{6}$.
+
+- id: al-084
+  topic: algebra
+  lesson: exponents-logarithms
+  title: Summing floors of logarithms
+  level: AIME
+  difficulty: 4
+  statement: Find the remainder when $\displaystyle\sum_{n=1}^{1000} \lfloor \log_2 n \rfloor$ is divided by $1000$.
+  answer: 987
+  hints:
+    - $\lfloor \log_2 n \rfloor = k$ exactly when $2^k \le n < 2^{k+1}$. How many such $n$ are there for each $k$?
+    - $\sum_{k=0}^{m} k\,2^k = (m - 1)2^{m+1} + 2$.
+  solution: |
+    For $k = 0, \ldots, 8$ there are $2^k$ values of $n$ with $\lfloor \log_2 n \rfloor = k$. For $k = 9$ the values are $512, \ldots, 1000$, which is $489$ numbers.
+    The sum is $\sum_{k=0}^{8} k\,2^k + 9 \cdot 489 = (7 \cdot 512 + 2) + 4401 = 3586 + 4401 = 7987$. The remainder is $\boxed{987}$.
+
+- id: al-085
+  topic: algebra
+  lesson: inequalities
+  title: Completing the square
+  level: AMC 10
+  difficulty: 1
+  statement: What is the smallest value of $x^2 - 8x + 21$ over all real numbers $x$?
+  choices: ['$4$', '$5$', '$6$', '$8$', '$21$']
+  answer: B
+  hints:
+    - Write it as $(x - 4)^2 + \text{something}$.
+  solution: |
+    $x^2 - 8x + 21 = (x - 4)^2 + 5 \ge 5$, with equality at $x = 4$. The minimum is $\boxed{5}$.
+
+- id: al-086
+  topic: algebra
+  lesson: inequalities
+  title: Cauchy-Schwarz in Engel form
+  level: AMC 12
+  difficulty: 3
+  statement: Positive real numbers $a$ and $b$ satisfy $a + b = 1$. What is the smallest possible value of $\dfrac{1}{a} + \dfrac{4}{b}$?
+  choices: ['$6$', '$8$', '$9$', '$10$', '$12$']
+  answer: C
+  hints:
+    - Multiply by $a + b = 1$ and expand, or use $\tfrac{x^2}{a} + \tfrac{y^2}{b} \ge \tfrac{(x + y)^2}{a + b}$.
+  solution: |
+    By Cauchy-Schwarz, $\dfrac{1^2}{a} + \dfrac{2^2}{b} \ge \dfrac{(1 + 2)^2}{a + b} = 9$, with equality when $\tfrac{1}{a} = \tfrac{2}{b}$, that is $a = \tfrac13$, $b = \tfrac23$. The minimum is $\boxed{9}$.
+
+- id: al-087
+  topic: algebra
+  lesson: inequalities
+  title: Largest pairwise sum
+  level: AMC 12
+  difficulty: 3
+  statement: Real numbers $x$, $y$, $z$ satisfy $x + y + z = 6$. What is the largest possible value of $xy + yz + zx$?
+  choices: ['$9$', '$10$', '$11$', '$12$', '$18$']
+  answer: D
+  hints:
+    - Compare $(x + y + z)^2$ with $3(xy + yz + zx)$.
+  solution: |
+    Since $x^2 + y^2 + z^2 \ge xy + yz + zx$, we get $36 = (x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx) \ge 3(xy + yz + zx)$.
+    So $xy + yz + zx \le 12$, with equality at $x = y = z = 2$. The answer is $\boxed{12}$.
+
+- id: al-088
+  topic: algebra
+  lesson: inequalities
+  title: Maximizing on a circle
+  level: AIME
+  difficulty: 3
+  statement: Real numbers $x$ and $y$ satisfy $x^2 + y^2 = 14x + 6y + 6$. Find the largest possible value of $3x + 4y$.
+  answer: 73
+  hints:
+    - Complete the square to see a circle.
+    - Write $x = 7 + u$, $y = 3 + v$ with $u^2 + v^2 = 64$, then bound $3u + 4v$ with Cauchy-Schwarz.
+  solution: |
+    Completing squares, $(x - 7)^2 + (y - 3)^2 = 64$. Let $x = 7 + u$ and $y = 3 + v$ with $u^2 + v^2 = 64$. Then $3x + 4y = 33 + 3u + 4v$.
+    By Cauchy-Schwarz, $3u + 4v \le \sqrt{3^2 + 4^2}\sqrt{u^2 + v^2} = 5 \cdot 8 = 40$, with equality when $(u, v)$ points along $(3, 4)$. The maximum is $33 + 40 = \boxed{73}$.
+
+- id: al-089
+  topic: algebra
+  lesson: polynomials-functions
+  title: Composing functions
+  level: AMC 10
+  difficulty: 1
+  statement: Let $f(x) = 2x + 3$ and $g(x) = x^2 - 1$. What is $f(g(3))$?
+  choices: ['$15$', '$17$', '$19$', '$21$', '$23$']
+  answer: C
+  hints:
+    - Work from the inside out.
+  solution: |
+    $g(3) = 8$, and $f(8) = 19$. The answer is $\boxed{19}$.
+
+- id: al-090
+  topic: algebra
+  lesson: polynomials-functions
+  title: A cubic from two roots
+  level: AMC 12
+  difficulty: 3
+  statement: A cubic polynomial $P(x) = x^3 + ax^2 + bx + c$ has $P(1) = 0$, $P(2) = 0$ and $P(0) = 6$. What is $P(3)$?
+  choices: ['$6$', '$8$', '$10$', '$12$', '$24$']
+  answer: D
+  hints:
+    - Write $P(x) = (x - 1)(x - 2)(x - r)$ and use $P(0)$ to find $r$.
+  solution: |
+    $P(x) = (x - 1)(x - 2)(x - r)$ and $P(0) = (-1)(-2)(-r) = -2r = 6$, so $r = -3$. Then $P(3) = 2 \cdot 1 \cdot 6 = \boxed{12}$.
+
+- id: al-091
+  topic: algebra
+  lesson: polynomials-functions
+  title: Shifting the input
+  level: AMC 12
+  difficulty: 2
+  statement: A function satisfies $f(x + 1) = x^2 + 3x + 5$ for all real $x$. What is $f(5)$?
+  choices: ['$29$', '$31$', '$33$', '$35$', '$45$']
+  answer: C
+  hints:
+    - Which $x$ makes $x + 1 = 5$?
+  solution: |
+    Take $x = 4$: $f(5) = 16 + 12 + 5 = \boxed{33}$.
+
+- id: al-092
+  topic: algebra
+  lesson: polynomials-functions
+  title: A polynomial that matches 1/x
+  level: AIME
+  difficulty: 4
+  statement: A polynomial $P(x)$ of degree $3$ satisfies $P(k) = \dfrac{1}{k}$ for $k = 1, 2, 3, 4$. Then $P(0) = \dfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 37
+  hints:
+    - The polynomial $Q(x) = xP(x) - 1$ has degree $4$ and roots $1, 2, 3, 4$.
+    - Use $Q(0) = -1$ to find the leading coefficient, then compare the coefficients of $x$.
+  solution: |
+    $Q(x) = xP(x) - 1$ has roots $1, 2, 3, 4$, so $Q(x) = c(x - 1)(x - 2)(x - 3)(x - 4) = c(x^4 - 10x^3 + 35x^2 - 50x + 24)$. Since $Q(0) = -1$, we get $c = -\tfrac{1}{24}$.
+    The coefficient of $x$ in $Q$ is $P(0)$, because $xP(x)$ contributes $P(0)\,x$. So $P(0) = -50c = \tfrac{50}{24} = \tfrac{25}{12}$, and $m + n = \boxed{37}$.
+
+- id: al-093
+  topic: algebra
+  lesson: complex-numbers
+  title: Dividing complex numbers
+  level: AMC 10
+  difficulty: 2
+  statement: What is the real part of $\dfrac{1 + 2i}{1 - 2i}$?
+  choices: ['$-\frac{4}{5}$', '$-\frac{3}{5}$', '$0$', '$\frac{3}{5}$', '$\frac{4}{5}$']
+  answer: B
+  hints:
+    - Multiply top and bottom by the conjugate of the denominator.
+  solution: |
+    $\dfrac{1 + 2i}{1 - 2i} = \dfrac{(1 + 2i)^2}{1^2 + 2^2} = \dfrac{-3 + 4i}{5}$. The real part is $\boxed{-\tfrac35}$.
+
+- id: al-094
+  topic: algebra
+  lesson: complex-numbers
+  title: A long sum of powers of i
+  level: AMC 12
+  difficulty: 2
+  statement: What is the real part of $i + i^2 + i^3 + \cdots + i^{2026}$?
+  choices: ['$-2$', '$-1$', '$0$', '$1$', '$2$']
+  answer: B
+  hints:
+    - Every four consecutive powers of $i$ add to $0$.
+  solution: |
+    Since $i + i^2 + i^3 + i^4 = 0$ and $2026 = 4 \cdot 506 + 2$, the sum equals $i + i^2 = -1 + i$. The real part is $\boxed{-1}$.
+
+- id: al-095
+  topic: algebra
+  lesson: complex-numbers
+  title: Square equals conjugate
+  level: AMC 12
+  difficulty: 4
+  statement: How many complex numbers $z$ satisfy $z^2 = \bar{z}$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$6$']
+  answer: D
+  hints:
+    - Take absolute values first. What can $|z|$ be?
+    - If $|z| = 1$, multiply both sides by $z$.
+  solution: |
+    Taking absolute values, $|z|^2 = |z|$, so $|z| = 0$ or $|z| = 1$. The case $|z| = 0$ gives $z = 0$.
+    If $|z| = 1$, multiply by $z$: $z^3 = z\bar{z} = 1$, giving the three cube roots of unity, which all work.
+    That is $\boxed{4}$ solutions in all.
+
+- id: al-096
+  topic: algebra
+  lesson: complex-numbers
+  title: Fifth powers of conjugates
+  level: AIME
+  difficulty: 3
+  statement: Find $\bigl|(3 + 4i)^5 + (3 - 4i)^5\bigr|$.
+  answer: 474
+  hints:
+    - The two terms are conjugates, so their sum is twice the real part of $(3 + 4i)^5$.
+    - Square twice, then multiply once more.
+  solution: |
+    $(3 + 4i)^2 = -7 + 24i$, so $(3 + 4i)^4 = (-7 + 24i)^2 = -527 - 336i$, and
+    $$
+    (3 + 4i)^5 = (-527 - 336i)(3 + 4i) = -237 - 3116i.
+    $$
+    The sum of conjugates is $2 \cdot (-237) = -474$, whose absolute value is $\boxed{474}$.
+
+- id: al-097
+  topic: algebra
+  lesson: roots-of-unity
+  title: Big powers of omega
+  level: AMC 12
+  difficulty: 2
+  statement: Let $\omega$ be a complex number with $\omega^3 = 1$ and $\omega \neq 1$. What is $\omega^{2026} + \omega^{2027} + 1$?
+  choices: ['$-1$', '$0$', '$1$', '$2$', '$3$']
+  answer: B
+  hints:
+    - Reduce the exponents mod $3$.
+  solution: |
+    Since $2026 \equiv 1$ and $2027 \equiv 2 \pmod 3$, the expression is $\omega + \omega^2 + 1 = \boxed{0}$.
+
+- id: al-098
+  topic: algebra
+  lesson: roots-of-unity
+  title: Distances around a decagon
+  level: AMC 12
+  difficulty: 4
+  statement: Let $\zeta = \cos\frac{2\pi}{10} + i\sin\frac{2\pi}{10}$. What is $\displaystyle\prod_{k=1}^{9} \left|1 - \zeta^k\right|$?
+  choices: ['$1$', '$5$', '$9$', '$10$', '$20$']
+  answer: D
+  hints:
+    - $\prod_{k=1}^{9}(x - \zeta^k) = \dfrac{x^{10} - 1}{x - 1} = 1 + x + \cdots + x^9$.
+  solution: |
+    Since $\prod_{k=1}^{9}(x - \zeta^k) = 1 + x + x^2 + \cdots + x^9$, setting $x = 1$ gives $\prod_{k=1}^{9}(1 - \zeta^k) = 10$. Taking absolute values, the answer is $\boxed{10}$.
+    Geometrically, this is the product of the distances from one vertex of a regular $10$-gon inscribed in the unit circle to the other nine vertices.
+
+- id: al-099
+  topic: algebra
+  lesson: roots-of-unity
+  title: When is the sixth power real
+  level: AIME
+  difficulty: 2
+  statement: How many complex numbers $z$ with $z^{24} = 1$ have $z^6$ a real number?
+  answer: 12
+  hints:
+    - $z^6$ is itself a $4$th root of unity. Which of those are real?
+  solution: |
+    $w = z^6$ satisfies $w^4 = 1$, so $w \in \{1, i, -1, -i\}$, and it is real exactly when $w = \pm 1$, that is $z^{12} = 1$.
+    There are $\boxed{12}$ such $z$.
+
+- id: al-100
+  topic: algebra
+  lesson: roots-of-unity
+  title: A roots of unity filter
+  level: AIME
+  difficulty: 4
+  statement: Let $\omega = \cos\frac{2\pi}{7} + i\sin\frac{2\pi}{7}$. Find $\displaystyle\sum_{k=0}^{6} \left(1 + \omega^k\right)^7$.
+  answer: 14
+  hints:
+    - Expand each term with the binomial theorem and swap the order of summation.
+    - $\sum_{k=0}^{6} \omega^{jk}$ is $7$ when $7 \mid j$ and $0$ otherwise.
+  solution: |
+    Expanding, $\sum_k (1 + \omega^k)^7 = \sum_{j=0}^{7} \binom{7}{j} \sum_{k=0}^{6} \omega^{jk}$. The inner sum is $7$ when $j$ is a multiple of $7$ ($j = 0$ or $7$) and $0$ otherwise.
+    So the total is $7\left(\binom70 + \binom77\right) = \boxed{14}$.
