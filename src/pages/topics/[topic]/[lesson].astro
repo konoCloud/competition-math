@@ -3,6 +3,7 @@ import { u } from '../../../lib/url';
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { getTopic } from '../../../data/topics';
+import { allProblems } from '../../../lib/problems';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
@@ -17,6 +18,8 @@ const topic = getTopic(entry.data.topic)!;
 const siblings = (await getCollection('lessons', (l) => l.data.topic === topic.slug)).sort((a, b) => a.data.order - b.data.order);
 const idx = siblings.findIndex((l) => l.id === entry.id);
 const next = siblings[idx + 1];
+const slug = entry.id.split('/').pop();
+const hasSheet = allProblems().some((p) => p.topic === topic.slug && p.lesson === slug);
 ---
 <Base title={entry.data.title} description={entry.data.summary}>
   <p class="eyebrow"><a href={u(`/topics/${topic.slug}/`)}>{topic.name}</a> · Lesson {idx + 1}</p>
@@ -25,6 +28,7 @@ const next = siblings[idx + 1];
   <article class="prose"><Content /></article>
   <nav class="lesson-nav">
     <a class="btn primary" href={u(`/topics/${topic.slug}/?lesson=${entry.id.split('/').pop()}#practice`)}>Practice this lesson</a>
+ {hasSheet && <a class="btn" href={u(`/print/${topic.slug}/${slug}/`)}>Printable worksheet</a>}
     {next && <a class="btn" href={u(`/topics/${next.id}/`)}>Next lesson: {next.data.title}</a>}
   </nav>
 </Base>

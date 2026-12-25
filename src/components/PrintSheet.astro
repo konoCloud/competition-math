@@ -1,0 +1,86 @@
+---
+import type { RenderedProblem } from '../lib/problems';
+import { u } from '../lib/url';
+interface Props { title: string; subtitle: string; problems: RenderedProblem[]; back: string; backLabel: string; minutes?: number }
+const { title, subtitle, problems, back, backLabel, minutes } = Astro.props;
+const letters = ['A', 'B', 'C', 'D', 'E'];
+const ans = (p: RenderedProblem) => (p.choices ? String(p.answer) : String(p.answer).padStart(3, '0'));
+---
+<div class="print-tools no-print">
+  <a href={back}>← {backLabel}</a>
+  <button type="button" class="primary" id="print-btn">Print or save as PDF</button>
+  <label><input type="checkbox" id="with-key" checked /> Include answer key and solutions</label>
+</div>
+
+<section class="sheet">
+  <div class="sheet-head">
+    <div>
+      <p class="sheet-site">Competition Math</p>
+      <h1>{title}</h1>
+      <p class="muted">{subtitle}{minutes ? ` · ${minutes} minutes` : ''}</p>
+    </div>
+    <div class="name-lines"><span>Name ____________________</span><span>Date __________</span><span>Score ______</span></div>
+  </div>
+  <ol class="sheet-problems">
+    {problems.map((p) => (
+      <li class="sp">
+        <div class="prose" set:html={p.statementHtml} />
+        {p.choicesHtml ? (
+          <ol class="sp-choices">
+            {p.choicesHtml.map((c, j) => <li><span class="letter">({letters[j]})</span> <span set:html={c} /></li>)}
+          </ol>
+        ) : (
+          <p class="sp-aime">Answer: ______ <span class="muted">(integer 000 to 999)</span></p>
+        )}
+      </li>
+    ))}
+  </ol>
+  <p class="sheet-foot muted">Original problems from {new URL(u('/'), Astro.site).href.replace(/^https?:\/\//, '')} · Free to copy for classroom use.</p>
+</section>
+
+<section class="key" id="key">
+  <h2>Answer key</h2>
+  <ol class="key-grid">
+    {problems.map((p) => <li><strong>{ans(p)}</strong></li>)}
+  </ol>
+  <h2>Solutions</h2>
+  <ol class="key-sols">
+    {problems.map((p) => (
+      <li>
+        <p class="ks-title"><strong>{p.title}</strong> <span class="muted">· Answer {ans(p)} · {p.level}</span></p>
+        <div class="prose" set:html={p.solutionHtml} />
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  const box = document.getElementById('with-key') as HTMLInputElement | null;
+  const key = document.getElementById('key');
+  box?.addEventListener('change', () => key?.classList.toggle('no-print-key', !box.checked));
+</script>
+
+<style is:global>
+  .print-tools { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.2rem; font-size: 0.92rem; }
+  .sheet-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 0.6rem; margin-bottom: 1rem; }
+  .sheet-head h1 { margin: 0.1rem 0; }
+  .sheet-site { margin: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .name-lines { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; justify-content: flex-end; }
+  .sheet-problems { padding-left: 1.6rem; }
+  .sp { margin: 0 0 1.4rem; break-inside: avoid; }
+  .sp .prose p:first-child { margin-top: 0; }
+  .sp-choices { list-style: none; padding: 0; margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; }
+  .sp-choices .letter { font-weight: 600; }
+  .sp-aime { margin: 0.3rem 0 0; }
+  .sp svg { max-width: 240px; max-height: 170px; width: auto; height: auto; }
+  .sheet-foot { font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 0.5rem; }
+  .key { margin-top: 3rem; break-before: page; }
+  .key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.3rem 1rem; padding-left: 1.6rem; }
+  .key-sols > li { margin-bottom: 1.2rem; break-inside: avoid; }
+  .ks-title { margin: 0 0 0.2rem; }
+  @media print {
+    .no-print-key { display: none !important; }
+    .sp { margin-bottom: 1.1rem; }
+  }
+</style>

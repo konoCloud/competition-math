@@ -1,0 +1,176 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { allProblems, LEVELS } from '../lib/problems';
+import { topics } from '../data/topics';
+import { u } from '../lib/url';
+
+const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+const lessonTitle = Object.fromEntries(lessons.map((l) => [l.id, l.data.title]));
+const topicName = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
+
+/** Turn a LaTeX-flavored statement into plain text for snippets and searching. */
+function plain(s: string): string {
+  let t = s;
+  for (let i = 0; i < 3; i++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+  return t
+    .replace(/\\(cdot|times)/g, '·').replace(/\\le(q)?\b/g, '≤').replace(/\\ge(q)?\b/g, '≥').replace(/\\ne(q)?\b/g, '≠')
+    .replace(/\\pi\b/g, 'π').replace(/\\angle\b/g, '∠').replace(/\\triangle\b/g, '△').replace(/\\circ\b/g, '°').replace(/\\dots|\\ldots|\\cdots/g, '…')
+    .replace(/\\(left|right|displaystyle|text|mathrm|operatorname|qquad|quad|,|;|!)/g, ' ')
+    .replace(/\\([a-zA-Z]+)/g, '$1').replace(/[{}$]/g, '').replace(/\^/g, '^').replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+
+const items = allProblems().map((p) => ({
+  id: p.id, title: p.title, topic: p.topic, level: p.level, difficulty: p.difficulty,
+  lesson: p.lesson ? `${p.topic}/${p.lesson}` : '', fig: p.figure ? 1 : 0, text: plain(p.statement),
+}));
+const lessonOptions = lessons.map((l) => ({ id: l.id, topic: l.data.topic, title: l.data.title }));
+---
+<Base title="Search problems" description={`Search all ${items.length} original AMC 10, AMC 12 and AIME practice problems by keyword, topic, technique, level and difficulty.`}>
+  <h1>Search problems</h1>
+  <p class="muted">Search all {items.length} problems by keyword, or narrow them down by topic, technique, level and difficulty.</p>
+
+  <form id="search" class="search-form card" autocomplete="off" onsubmit="return false">
+    <label class="q-wrap"><span class="sr-only">Keyword</span>
+      <input type="search" id="q" placeholder='Try "Vieta", "dice", "circle", "remainder"…' />
+    </label>
+    <div class="filters">
+      <label>Topic
+        <select id="f-topic"><option value="">All topics</option>{topics.map((t) => <option value={t.slug}>{t.name}</option>)}</select>
+      </label>
+      <label>Technique
+        <select id="f-lesson"><option value="">All techniques</option>{lessonOptions.map((l) => <option value={l.id} data-topic={l.topic}>{l.title}</option>)}</select>
+      </label>
+      <label>Level
+        <select id="f-level"><option value="">All levels</option>{LEVELS.map((l) => <option value={l}>{l}</option>)}</select>
+      </label>
+      <label>Difficulty
+        <select id="f-diff"><option value="">Any</option><option value="1-2">Easier (1-2)</option><option value="3">Medium (3)</option><option value="4-5">Harder (4-5)</option></select>
+      </label>
+      <label>Status
+        <select id="f-status"><option value="">Any</option><option value="new">Not tried yet</option><option value="solved">Solved</option><option value="unsolved">Tried, not solved</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="f-fig" /> Has a diagram</label>
+    </div>
+  </form>
+
+  <p id="count" class="muted" aria-live="polite"></p>
+  <ol id="results" class="results"></ol>
+  <button type="button" id="more" class="more" hidden>Show more</button>
+
+  <script is:inline type="application/json" id="search-data" set:html={JSON.stringify({ items, lessonTitle, topicName, base: u('') })}></script>
+</Base>
+
+<script>
+  type Item = { id: string; title: string; topic: string; level: string; difficulty: number; lesson: string; fig: number; text: string };
+  const data = JSON.parse(document.getElementById('search-data')!.textContent!) as { items: Item[]; lessonTitle: Record<string, string>; topicName: Record<string, string>; base: string };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const q = $<HTMLInputElement>('q'), fTopic = $<HTMLSelectElement>('f-topic'), fLesson = $<HTMLSelectElement>('f-lesson');
+  const fLevel = $<HTMLSelectElement>('f-level'), fDiff = $<HTMLSelectElement>('f-diff'), fStatus = $<HTMLSelectElement>('f-status'), fFig = $<HTMLInputElement>('f-fig');
+  const list = $<HTMLOListElement>('results'), count = $('count'), more = $<HTMLButtonElement>('more');
+  const PAGE = 40;
+  let shown = PAGE;
+  const progress = (() => { try { return JSON.parse(localStorage.getItem('cm-progress') || '{}'); } catch { return {}; } })();
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const hay = new Map(data.items.map((it) => [it.id, norm(`${it.title} ${it.text} ${data.lessonTitle[it.lesson] ?? ''} ${data.topicName[it.topic]} ${it.level} ${it.id}`)]));
+  const levelClass = (l: string) => l.toLowerCase().replace(' ', '-');
+
+  // Read filters from the address bar so a search can be shared or bookmarked.
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') ?? '';
+  fTopic.value = params.get('topic') ?? '';
+  fLesson.value = params.get('technique') ?? '';
+  fLevel.value = params.get('level') ?? '';
+  fDiff.value = params.get('difficulty') ?? '';
+  fStatus.value = params.get('status') ?? '';
+  fFig.checked = params.get('diagram') === '1';
+
+  function syncLessons() {
+    for (const o of Array.from(fLesson.options)) if (o.value) o.hidden = !!fTopic.value && o.dataset.topic !== fTopic.value;
+    const sel = fLesson.selectedOptions[0];
+    if (sel?.hidden) fLesson.value = '';
+  }
+
+  function snippet(text: string, words: string[]) {
+    let start = 0;
+    const low = norm(text);
+    for (const w of words) { const i = low.indexOf(w); if (i >= 0) { start = Math.max(0, i - 60); break; } }
+    const s = text.slice(start, start + 180);
+    return (start > 0 ? '…' : '') + s + (start + 180 < text.length ? '…' : '');
+  }
+
+  function render() {
+    syncLessons();
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    const [dlo, dhi] = fDiff.value ? fDiff.value.split('-').map(Number).concat([NaN]).slice(0, 2) : [0, 0];
+    const hits = data.items.filter((it) => {
+      if (fTopic.value && it.topic !== fTopic.value) return false;
+      if (fLesson.value && it.lesson !== fLesson.value) return false;
+      if (fLevel.value && it.level !== fLevel.value) return false;
+      if (fDiff.value && (it.difficulty < dlo || it.difficulty > (isNaN(dhi) ? dlo : dhi))) return false;
+      if (fFig.checked && !it.fig) return false;
+      const st = progress[it.id]?.status;
+      if (fStatus.value === 'new' && st) return false;
+      if (fStatus.value === 'solved' && st !== 'solved') return false;
+      if (fStatus.value === 'unsolved' && st !== 'attempted') return false;
+      const h = hay.get(it.id)!;
+      return words.every((w) => h.includes(w));
+    });
+    count.textContent = `${hits.length} problem${hits.length === 1 ? '' : 's'}`;
+    list.replaceChildren(...hits.slice(0, shown).map((it) => {
+      const li = document.createElement('li');
+      li.className = 'hit';
+      const a = document.createElement('a');
+      a.href = `${data.base}/problems/${it.id}/`;
+      a.className = 'hit-title';
+      a.textContent = it.title;
+      const meta = document.createElement('p');
+      meta.className = 'hit-meta';
+      const badge = document.createElement('span');
+      badge.className = `badge ${levelClass(it.level)}`;
+      badge.textContent = it.level;
+      const rest = document.createElement('span');
+      rest.className = 'muted';
+      const st = progress[it.id]?.status;
+      rest.textContent = ` ${data.topicName[it.topic]}${it.lesson ? ' · ' + data.lessonTitle[it.lesson] : ''} · difficulty ${it.difficulty}/5${st === 'solved' ? ' · ✓ solved' : st ? ' · tried' : ''}`;
+      meta.append(badge, rest);
+      const p = document.createElement('p');
+      p.className = 'hit-text';
+      p.textContent = snippet(it.text, words);
+      li.append(a, meta, p);
+      return li;
+    }));
+    more.hidden = hits.length <= shown;
+    const next = new URLSearchParams();
+    if (q.value) next.set('q', q.value);
+    if (fTopic.value) next.set('topic', fTopic.value);
+    if (fLesson.value) next.set('technique', fLesson.value);
+    if (fLevel.value) next.set('level', fLevel.value);
+    if (fDiff.value) next.set('difficulty', fDiff.value);
+    if (fStatus.value) next.set('status', fStatus.value);
+    if (fFig.checked) next.set('diagram', '1');
+    history.replaceState(null, '', next.toString() ? `?${next}` : location.pathname);
+  }
+
+  const reset = () => { shown = PAGE; render(); };
+  q.addEventListener('input', reset);
+  for (const el of [fTopic, fLesson, fLevel, fDiff, fStatus, fFig]) el.addEventListener('change', reset);
+  more.addEventListener('click', () => { shown += PAGE; render(); });
+  render();
+</script>
+
+<style is:global>
+  .search-form { display: grid; gap: 0.8rem; padding: 1rem 1.1rem; }
+  .search-form input[type='search'] { width: 100%; font: inherit; font-size: 1.05rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); box-sizing: border-box; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: end; }
+  .filters label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; color: var(--muted); }
+  .filters label.check { flex-direction: row; align-items: center; gap: 0.35rem; color: var(--ink); font-size: 0.9rem; }
+  .filters select { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 15rem; }
+  .results { list-style: none; padding: 0; }
+  .hit { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .hit-title { font-weight: 600; font-size: 1.05rem; }
+  .hit-meta { margin: 0.15rem 0; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .hit-text { margin: 0.2rem 0 0; font-size: 0.92rem; }
+  .more { margin: 1rem 0; }
+</style>

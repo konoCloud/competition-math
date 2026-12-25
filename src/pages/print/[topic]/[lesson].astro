@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PrintSheet from '../../../components/PrintSheet.astro';
+import { allProblems, renderProblem, LEVELS } from '../../../lib/problems';
+import { getTopic } from '../../../data/topics';
+import { u } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((l) => {
+    const [topic, lesson] = l.id.split('/');
+    return { params: { topic, lesson }, props: { title: l.data.title } };
+  }).filter(({ params }) => allProblems().some((p) => p.topic === params.topic && p.lesson === params.lesson));
+}
+const { topic, lesson } = Astro.params as { topic: string; lesson: string };
+const { title } = Astro.props as { title: string };
+const t = getTopic(topic)!;
+const list = allProblems()
+  .filter((p) => p.topic === topic && p.lesson === lesson)
+  .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.difficulty - b.difficulty);
+const problems = await Promise.all(list.map(renderProblem));
+---
+<Base title={`${title} worksheet`} description={`Printable ${title} worksheet with answer key and full solutions.`} noindex>
+  <PrintSheet title={`${title} worksheet`} subtitle={`${t.name} · ${problems.length} problems, easiest first`} problems={problems} back={u(`/topics/${topic}/${lesson}/`)} backLabel={`Back to the ${title} lesson`} />
+</Base>

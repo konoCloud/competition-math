@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PrintSheet from '../../../components/PrintSheet.astro';
+import { allMocks, type Mock } from '../../../lib/mocks';
+import { renderProblem } from '../../../lib/problems';
+import { u } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return allMocks().map((m) => ({ params: { id: m.id }, props: { mock: m } }));
+}
+const { mock } = Astro.props as { mock: Mock };
+const problems = await Promise.all(mock.problems.map(renderProblem));
+const rules = mock.kind === 'AIME' ? 'Answers are integers from 000 to 999' : 'Scoring: 6 for correct, 1.5 for blank, 0 for wrong';
+---
+<Base title={`${mock.title} (printable)`} description={`Printable version of ${mock.title}, with answer key and solutions.`} noindex>
+  <PrintSheet title={mock.title} subtitle={`${problems.length} problems · ${rules}`} minutes={mock.minutes} problems={problems} back={u(`/mock/${mock.id}/`)} backLabel="Take it online instead" />
+</Base>

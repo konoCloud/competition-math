@@ -14,8 +14,8 @@ const walk = (dir) => {
   }
 };
 walk('dist');
-const skip = new Set(['progress', 'review']); // personal pages, marked noindex
-for (let i = pages.length - 1; i >= 0; i--) if (skip.has(pages[i])) pages.splice(i, 1);
+const skip = new Set(['progress', 'review', 'print']); // personal pages, marked noindex
+for (let i = pages.length - 1; i >= 0; i--) if (skip.has(pages[i].split('/')[0])) pages.splice(i, 1);
 const priority = (path) => (path === '' ? '1.0' : /^topics\/[^/]+$|^mock$|^contests$/.test(path) ? '0.9' : path.startsWith('topics/') ? '0.8' : '0.6');
 const urls = pages.sort().map((path) => {
   const loc = `${site}${base}${path ? `${path}/` : ''}`;

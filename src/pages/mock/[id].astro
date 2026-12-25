@@ -26,6 +26,7 @@ const key = Buffer.from(JSON.stringify(problems.map((p) => String(p.answer)))).t
         : 'Each problem has five choices. Scoring: 6 points for a correct answer, 1.5 for a blank, 0 for a wrong answer. Guessing only pays off if you can rule out some choices.'}</p>
       <p class="muted">No hints during the test. Your answers are saved as you go, so you can leave and come back. When time runs out, the test is submitted automatically.</p>
       <button type="button" class="primary big-btn" id="start">Start the test</button>
+      <p class="muted print-link">Prefer paper? <a href={u(`/print/mock/${mock.id}/`)}>Printable version with answer key</a></p>
     </section>
 
     <div id="bar" class="bar" hidden>

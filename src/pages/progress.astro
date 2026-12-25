@@ -8,7 +8,7 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
 ---
 <Base title="My progress" noindex>
   <h1>My progress</h1>
-  <p class="muted">Your progress is saved in this browser only. Clearing site data or switching devices starts fresh. Missed something? The <a href={u("/review/")}>review page</a> collects every problem worth another look.</p>
+  <p class="muted">Your progress is saved in this browser, with no account needed. To use another device, <a href="#transfer">move your progress</a> with a code or a file. Missed something? The <a href={u("/review/")}>review page</a> collects every problem worth another look.</p>
   <div class="stats">
     <div class="card"><p class="eyebrow">Solved</p><p class="big" id="n-solved">0</p></div>
     <div class="card"><p class="eyebrow">Attempted</p><p class="big" id="n-tried">0</p></div>
@@ -25,6 +25,21 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
       ))}
     </tbody>
   </table>
+  <section id="transfer" class="card transfer">
+    <h2>Move your progress to another device</h2>
+    <p class="muted">Copy a code here and paste it on the other device, or save a file as a backup. Importing adds to what is already saved there; nothing is lost.</p>
+    <div class="t-row">
+      <button type="button" id="t-copy" class="primary">Copy transfer code</button>
+      <button type="button" id="t-file">Download backup file</button>
+    </div>
+    <label class="t-label" for="t-in">On the other device, paste the code here (or choose the file):</label>
+    <textarea id="t-in" rows="3" placeholder="CM1z.…"></textarea>
+    <div class="t-row">
+      <button type="button" id="t-import" class="primary">Import</button>
+      <label class="t-file"><input type="file" id="t-pick" accept="application/json,.json" /> </label>
+    </div>
+    <p id="t-msg" role="status" class="muted"></p>
+  </section>
   <p><button type="button" id="reset">Reset all progress</button></p>
 </Base>
 <style>
@@ -33,9 +48,15 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
   table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
   th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); }
   td.solved { color: var(--good); font-weight: 600; }
+  .transfer { margin: 2rem 0 1rem; padding: 1rem 1.2rem; }
+  .transfer h2 { margin-top: 0; font-size: 1.2rem; }
+  .t-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin: 0.6rem 0; }
+  .t-label { display: block; margin-top: 1rem; font-size: 0.9rem; }
+  .transfer textarea { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 0.8rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); margin-top: 0.3rem; }
 </style>
 <script>
   import { getProgress, clearProgress } from '../lib/progress';
+  import { snapshot, toCode, fromText, merge } from '../lib/transfer';
   const prog = getProgress();
   let solved = 0, tried = 0;
   document.querySelectorAll<HTMLElement>('tr[data-id]').forEach((tr) => {
@@ -46,5 +67,40 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
   });
   document.getElementById('n-solved')!.textContent = String(solved);
   document.getElementById('n-tried')!.textContent = String(tried);
-  document.getElementById('reset')!.addEventListener('click', () => { clearProgress(); location.reload(); });
+  document.getElementById('reset')!.addEventListener('click', () => {
+    if (confirmStep()) { clearProgress(); location.reload(); }
+  });
+  // Ask for a second click instead of a browser dialog.
+  let armed = 0;
+  function confirmStep() {
+    const b = document.getElementById('reset')!;
+    if (Date.now() - armed < 4000) return true;
+    armed = Date.now(); b.textContent = 'Click again to erase everything'; setTimeout(() => (b.textContent = 'Reset all progress'), 4000);
+    return false;
+  }
+
+  const msg = document.getElementById('t-msg')!;
+  const say = (t: string) => { msg.textContent = t; };
+  document.getElementById('t-copy')!.addEventListener('click', async () => {
+    const code = await toCode(snapshot());
+    (document.getElementById('t-in') as HTMLTextAreaElement).value = code;
+    try { await navigator.clipboard.writeText(code); say('Code copied. Paste it into this page on your other device.'); }
+    catch { say('Select the code in the box above and copy it.'); }
+  });
+  document.getElementById('t-file')!.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(snapshot())], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `competition-math-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click(); URL.revokeObjectURL(a.href);
+    say('Backup saved.');
+  });
+  async function doImport(text: string) {
+    try { const n = merge(await fromText(text)); say(`Imported. ${n} problem${n === 1 ? '' : 's'} updated.`); setTimeout(() => location.reload(), 1200); }
+    catch { say("That code or file couldn't be read. Copy the whole code, starting with CM1."); }
+  }
+  document.getElementById('t-import')!.addEventListener('click', () => doImport((document.getElementById('t-in') as HTMLTextAreaElement).value));
+  document.getElementById('t-pick')!.addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0]; if (f) doImport(await f.text());
+  });
 </script>

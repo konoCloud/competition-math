@@ -7,6 +7,7 @@ const levelClass = p.level.toLowerCase().replace(' ', '-');
 // Light encoding so the answer isn't readable at a glance in the page source.
 const key = Buffer.from(`${p.id}|${p.answer}`).toString('base64');
 const letters = ['A', 'B', 'C', 'D', 'E'];
+const report = `https://github.com/konoCloud/competition-math/issues/new?template=problem-report.yml&title=${encodeURIComponent(`Problem report: ${p.id} (${p.title})`)}&problem=${p.id}`;
 ---
 <article class="problem" id={p.id} data-id={p.id} data-key={key} data-level={p.level} data-kind={p.choices ? 'mc' : 'aime'}>
   <header>
@@ -58,7 +59,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
       <p class="answer-line">Answer: <strong>{p.choices ? `(${p.answer})` : String(p.answer).padStart(3, '0')}</strong></p>
     </details>
   </div>
-  <p class="source muted">{p.source}</p>
+  <p class="source muted">{p.source} · <a class="report" href={report} target="_blank" rel="noopener" title="Opens a short form on GitHub (free account needed)">Report a problem</a></p>
 </article>
 
 <style>
@@ -92,6 +93,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
   details[open] { background: var(--paper); border-radius: 8px; padding: 0.4rem 0.8rem; }
   .answer-line { margin: 0.4rem 0; }
   .source { font-size: 0.78rem; margin: 0.6rem 0 0; }
+  .report { color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 

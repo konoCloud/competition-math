@@ -1,0 +1,33 @@
+name: Report a problem
+description: Something wrong or unclear in a problem, hint or solution
+title: "Problem report: "
+labels: ["problem report"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem id
+      description: Shown in the page address, like al-001
+      placeholder: al-001
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What's wrong?
+      options:
+        - The answer looks wrong
+        - The solution has a mistake or skips a step
+        - The statement is unclear or has a typo
+        - A diagram is wrong
+        - Math doesn't display correctly
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you expect, and what did you see?
+    validations:
+      required: true
