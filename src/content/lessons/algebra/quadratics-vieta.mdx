@@ -42,6 +42,18 @@ $$
 
 The signs alternate. In general, the $k$-th elementary symmetric sum equals $(-1)^k$ times the $k$-th coefficient divided by the leading one.
 
+## Worked example
+
+> Let $r$ and $s$ be the roots of $x^2 - 6x + 4 = 0$. Find $\dfrac{1}{r^2} + \dfrac{1}{s^2}$.
+
+Vieta gives $r + s = 6$ and $rs = 4$. Put the sum over a common denominator:
+
+$$
+\frac{1}{r^2} + \frac{1}{s^2} = \frac{r^2 + s^2}{(rs)^2} = \frac{(r+s)^2 - 2rs}{(rs)^2} = \frac{36 - 8}{16} = \boxed{\frac74}.
+$$
+
+The roots are $3 \pm \sqrt5$, which would make direct computation messy. Any symmetric expression in the roots can be written using only $r + s$ and $rs$.
+
 ## Common traps
 
 1. **Sign of the sum.** It's $-\frac{b}{a}$, not $\frac{b}{a}$.

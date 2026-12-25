@@ -36,6 +36,18 @@ $$
 | a few clearly different situations | Casework |
 | "exactly $k$" | Casework, or count by choosing the $k$ positions first |
 
+## Worked example
+
+> How many four-digit positive integers have at least one digit equal to $7$?
+
+"At least one" suggests counting the complement. There are $9000$ four-digit numbers. Those with no $7$: the first digit has $8$ choices (not $0$ or $7$) and each other digit has $9$, so $8 \cdot 9^3 = 5832$.
+
+$$
+9000 - 5832 = \boxed{3168}.
+$$
+
+Casework on "exactly one $7$, exactly two, ..." also works, but it takes four cases, each with the leading-digit issue.
+
 ## Common traps
 
 1. **Overlapping cases.** If an object fits two cases, it gets counted twice. Check that your cases really split things apart.

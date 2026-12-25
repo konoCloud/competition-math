@@ -45,3 +45,24 @@ $$
 ## Always check equality
 
 An inequality is only useful for finding a minimum if equality can actually happen with values that satisfy the problem.
+
+## Worked example
+
+> Positive reals $a$ and $b$ satisfy $a + b = 1$. Find the minimum of $\dfrac1a + \dfrac4b$.
+
+Multiply by $a + b = 1$, which changes nothing, and apply Cauchy-Schwarz:
+
+$$
+\left(\frac1a + \frac4b\right)(a + b) \ge \left(1 + 2\right)^2 = 9.
+$$
+
+Equality needs $\frac{1/\sqrt a}{\sqrt a} = \frac{2/\sqrt b}{\sqrt b}$, so $b = 2a$. With $a + b = 1$ that is $a = \tfrac13$, $b = \tfrac23$, and indeed $3 + 6 = 9$. The minimum is $\boxed{9}$.
+
+A tempting wrong answer: AM-GM gives $\frac1a + \frac4b \ge \frac{4}{\sqrt{ab}}$ and $ab \le \frac14$, so the sum is at least $8$. But the first step needs $\frac1a = \frac4b$ and the second needs $a = b$. They can't both hold, so $8$ is never reached.
+
+## Common traps
+
+1. **A bound you can't reach isn't the answer.** Always find the values where equality holds, and check they satisfy the constraint.
+2. **AM-GM needs nonnegative terms.** $x + \frac1x \ge 2$ fails for negative $x$.
+3. **Fixed product gives a minimum sum, not a maximum.** With $xy = 16$, $x + y$ can be as large as you like.
+4. **Chained inequalities with different equality cases.** Each step may be true, but the combined bound is not sharp unless every step is tight at the same point.

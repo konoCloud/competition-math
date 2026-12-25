@@ -37,3 +37,22 @@ Every positive integer is a sum of distinct powers of $2$ in exactly one way. Nu
 ## Divisibility in base b
 
 A number in base $b$ is congruent to its digit sum mod $b - 1$, and to its alternating digit sum mod $b + 1$. These are the base-$b$ versions of the rules for $9$ and $11$.
+
+## Worked example
+
+> Write $2024$ in base $7$.
+
+The powers of $7$ are $1, 7, 49, 343, 2401$. Since $2401 > 2024$, start with $343$:
+
+- $2024 = 5 \cdot 343 + 309$
+- $309 = 6 \cdot 49 + 15$
+- $15 = 2 \cdot 7 + 1$
+
+So $2024 = \boxed{5621_7}$. Check by converting back: $5 \cdot 343 + 6 \cdot 49 + 2 \cdot 7 + 1 = 1715 + 294 + 14 + 1 = 2024$.
+
+## Common traps
+
+1. **Digits must be less than the base.** $1272$ cannot be a base-$7$ number, which also tells you the base in "find $b$" problems is larger than every digit.
+2. **Place values start at $b^0$.** The rightmost digit is the ones digit.
+3. **Missing zeros.** When a power of the base doesn't fit, write a $0$ in that place.
+4. **Convert back to check.** It takes ten seconds and catches most mistakes.

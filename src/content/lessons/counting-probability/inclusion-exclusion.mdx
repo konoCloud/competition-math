@@ -47,3 +47,22 @@ How many solutions does $a + b + c = 10$ have with $0 \le a, b, c \le 4$? Let $A
 - Two variables $\ge 5$: the remaining total is $0$, so $1$ way. There are $3$ such pairs.
 
 The answer is $66 - 3 \cdot 21 + 3 \cdot 1 = 6$.
+
+## Worked example
+
+> How many integers from $1$ to $1000$ are divisible by none of $2$, $3$ and $5$?
+
+Count the integers divisible by at least one, then subtract from $1000$. With $\lfloor 1000/d \rfloor$ multiples of $d$:
+
+$$
+\underbrace{500 + 333 + 200}_{\text{one}} - \underbrace{(166 + 100 + 66)}_{\text{two: } 6,\,10,\,15} + \underbrace{33}_{\text{all: } 30} = 734.
+$$
+
+So $1000 - 734 = \boxed{266}$ integers are divisible by none of them. As a check, about $\frac12 \cdot \frac23 \cdot \frac45 = \frac{4}{15}$ of all integers qualify, and $\frac{4}{15} \cdot 1000 \approx 267$.
+
+## Common traps
+
+1. **Round down, every time.** There are $\lfloor 1000/3 \rfloor = 333$ multiples of $3$, not $333.3$.
+2. **Pairs use the lcm.** Numbers divisible by both $4$ and $6$ are the multiples of $12$, not $24$.
+3. **"Exactly one" is a different count.** Inclusion-exclusion gives "at least one". For exactly one, the pair terms are subtracted twice and the triple term added three times.
+4. **Forgetting the last term.** With three sets, the triple overlap is added back. With four, the quadruple overlap is subtracted.

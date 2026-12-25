@@ -46,3 +46,24 @@ $$
 ## Area with trig
 
 $[ABC] = \frac{1}{2}ab\sin C$. In the $5$-$7$-$8$ triangle above, the $60^\circ$ angle sits between the sides $5$ and $8$, so the area is $\frac{1}{2} \cdot 5 \cdot 8 \cdot \frac{\sqrt{3}}{2} = 10\sqrt{3}$.
+
+## Worked example
+
+> In triangle $ABC$, $a = 5$, $b = 8$ and angle $C = 60^\circ$. Find $c$ and the area.
+
+Law of cosines:
+
+$$
+c^2 = 5^2 + 8^2 - 2 \cdot 5 \cdot 8 \cos 60^\circ = 25 + 64 - 40 = 49, \qquad c = \boxed{7}.
+$$
+
+Area: $\frac12 ab \sin C = \frac12 \cdot 5 \cdot 8 \cdot \frac{\sqrt3}{2} = \boxed{10\sqrt3}$.
+
+Two sides and the angle between them call for the law of cosines. The law of sines is for when you know a side and the angle opposite it.
+
+## Common traps
+
+1. **The ambiguous case.** Given two sides and a non-included angle, the law of sines can give two triangles, one with an obtuse angle. Check both.
+2. **$\cos$ of an obtuse angle is negative.** In the law of cosines, that makes $c^2$ larger than $a^2 + b^2$.
+3. **Degrees vs radians.** Contest answers are usually in degrees unless $\pi$ appears.
+4. **Square roots lose signs.** $\sin\theta = \sqrt{1 - \cos^2\theta}$ only when $\sin\theta \ge 0$.

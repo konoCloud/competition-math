@@ -48,3 +48,27 @@ For harder versions, write $p_{\text{start}}$, $p_{\text{H}}$, $p_{\text{T}}$ an
 The same idea works for expected values. Let $E_s$ be the expected number of steps left from state $s$, so $E_s = 1 + \sum P(s \to t)\, E_t$.
 
 > The expected number of flips to get two heads in a row satisfies $E_0 = 1 + \frac{1}{2}E_1 + \frac{1}{2}E_0$ and $E_1 = 1 + \frac{1}{2} \cdot 0 + \frac{1}{2}E_0$. Solving gives $E_0 = 6$.
+
+## Worked example
+
+> How many strings of ten $0$s and $1$s have no two $1$s in a row?
+
+Let $a_n$ be the number of good strings of length $n$. Look at the first character:
+
+- If it is $0$, the rest is any good string of length $n - 1$.
+- If it is $1$, the next must be $0$, and the rest is any good string of length $n - 2$.
+
+So $a_n = a_{n-1} + a_{n-2}$, with $a_1 = 2$ ($0$, $1$) and $a_2 = 3$ ($00$, $01$, $10$). Continuing:
+
+$$
+2, 3, 5, 8, 13, 21, 34, 55, 89, \boxed{144}.
+$$
+
+These are Fibonacci numbers. Always check the first two values by listing them, because a wrong start ruins every later term.
+
+## Common traps
+
+1. **Wrong starting values.** List the small cases by hand. Off-by-one in $a_1$ or $a_2$ shifts the whole sequence.
+2. **Overlapping cases.** Split on something that makes the cases disjoint, like the first character.
+3. **States must capture everything that matters.** If the future depends on the last two flips, a state that remembers only the last flip is not enough.
+4. **Expected value equations count the current step.** $E = 1 + \dots$, not $E = \dots$.

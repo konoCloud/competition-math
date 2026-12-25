@@ -45,3 +45,22 @@ If $\gcd(a, b) = g$, write $a = gx$ and $b = gy$ with $\gcd(x, y) = 1$. Then $\o
 ## Bézout's identity
 
 There are integers $u$ and $v$ with $au + bv = \gcd(a, b)$. Running the Euclidean algorithm backward finds them. In particular, $ax + by = c$ has integer solutions exactly when $\gcd(a, b)$ divides $c$.
+
+## Worked example
+
+> How many pairs of positive integers $a < b$ have $\gcd(a, b) = 12$ and $\operatorname{lcm}(a, b) = 360$?
+
+Write $a = 12m$ and $b = 12n$ with $\gcd(m, n) = 1$. Then $\operatorname{lcm}(a, b) = 12mn = 360$, so $mn = 30$. Since $30 = 2 \cdot 3 \cdot 5$ and $m, n$ share no prime, each prime goes entirely to $m$ or to $n$:
+
+$$
+(m, n) = (1, 30),\ (2, 15),\ (3, 10),\ (5, 6).
+$$
+
+That is $\boxed{4}$ pairs, from $(12, 360)$ to $(60, 72)$.
+
+## Common traps
+
+1. **$\gcd \cdot \operatorname{lcm} = ab$ is for two numbers.** It fails for three: $\gcd(2,2,2) \cdot \operatorname{lcm}(2,2,2) = 4 \ne 8$.
+2. **Factor out the gcd, then require coprime.** With $\gcd = 12$ and $\operatorname{lcm} = 720$, you need $mn = 60$, but $(m, n) = (2, 30)$ doesn't count: $24$ and $360$ have gcd $24$.
+3. **Ordered or unordered.** Read whether $(a, b)$ and $(b, a)$ count separately.
+4. **Euclid's algorithm works on expressions.** $\gcd(n^2 + 1, n + 1) = \gcd(2, n + 1)$ after one step.

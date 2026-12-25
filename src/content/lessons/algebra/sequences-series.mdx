@@ -53,3 +53,24 @@ $$
 $$
 \sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}, \qquad \sum_{k=1}^n k^3 = \left(\frac{n(n+1)}{2}\right)^2.
 $$
+
+## Worked example
+
+> Compute $\displaystyle\sum_{k=1}^{48} \frac{1}{\sqrt{k} + \sqrt{k+1}}$.
+
+Rationalize each term by multiplying by $\sqrt{k+1} - \sqrt{k}$:
+
+$$
+\frac{1}{\sqrt{k} + \sqrt{k+1}} = \frac{\sqrt{k+1} - \sqrt{k}}{(k+1) - k} = \sqrt{k+1} - \sqrt{k}.
+$$
+
+The sum telescopes: $(\sqrt2 - \sqrt1) + (\sqrt3 - \sqrt2) + \dots + (\sqrt{49} - \sqrt{48}) = \sqrt{49} - 1 = \boxed{6}$.
+
+When a sum has no closed form term by term, try to write each term as a difference $f(k+1) - f(k)$.
+
+## Common traps
+
+1. **Counting terms.** From $a$ to $b$ there are $b - a + 1$ terms, not $b - a$.
+2. **Infinite geometric sums need $|r| < 1$.** Otherwise the sum doesn't exist.
+3. **Telescoping leftovers.** With $\frac1k - \frac1{k+2}$, two terms survive at each end, not one. Write out the first and last few terms.
+4. **Which term is first?** If the first term is $a_0$, the $n$th term is $a_0 + (n-1)d$ only when you count $a_0$ as the first.

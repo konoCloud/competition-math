@@ -45,3 +45,22 @@ If $m$ and $n$ are relatively prime, then any pair of conditions $x \equiv a \pm
 ## Squares mod small numbers
 
 Perfect squares are $0$ or $1$ mod $4$, $0$, $1$ or $4$ mod $8$ (for odd squares, always $1$), and $0$ or $1$ mod $3$. These facts quickly rule out many equations.
+
+## Worked example
+
+> Find the smallest positive integer $n$ with $n \equiv 2 \pmod 3$, $n \equiv 3 \pmod 5$ and $n \equiv 2 \pmod 7$.
+
+Combine the two conditions that look alike first. $n \equiv 2 \pmod 3$ and $n \equiv 2 \pmod 7$ together mean $n \equiv 2 \pmod{21}$. Now test $2, 23, 44, \dots$ against the last condition:
+
+$$
+2 \equiv 2, \qquad 23 \equiv 3 \pmod 5. \checkmark
+$$
+
+So $n = \boxed{23}$. Every solution is $23 + 105k$, since $3 \cdot 5 \cdot 7 = 105$.
+
+## Common traps
+
+1. **Division needs a coprime divisor.** From $2x \equiv 4 \pmod 6$ you get $x \equiv 2 \pmod 3$, not $x \equiv 2 \pmod 6$.
+2. **Negative residues are allowed and useful.** $99 \equiv -1 \pmod{100}$, so $99^{25} \equiv -1 \equiv 99$.
+3. **The Chinese remainder theorem needs coprime moduli.** $n \equiv 1 \pmod 4$ and $n \equiv 2 \pmod 6$ have no solution.
+4. **Report a residue in range.** The answer to "what remainder" is between $0$ and $n - 1$.

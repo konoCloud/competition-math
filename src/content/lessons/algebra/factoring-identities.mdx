@@ -42,6 +42,20 @@ When the same expression appears repeatedly, name it.
 
 > Solve $(x^2 + x)^2 - 8(x^2 + x) + 12 = 0$. Let $u = x^2 + x$. Then $u^2 - 8u + 12 = 0$, so $u = 2$ or $u = 6$. That gives $x \in \{1, -2, 2, -3\}$.
 
+## Worked example
+
+> How many ordered pairs of positive integers $(x, y)$ satisfy $x^2 - y^2 = 96$?
+
+Factor: $(x - y)(x + y) = 96$. Both factors are positive, $x - y < x + y$, and they have the same parity (their sum $2x$ is even). Since $96$ is even, both must be even. Write $x - y = 2a$ and $x + y = 2b$, so $ab = 24$ with $a < b$:
+
+$$
+(a, b) = (1, 24),\ (2, 12),\ (3, 8),\ (4, 6).
+$$
+
+Each gives one pair: $x = a + b$, $y = b - a$. For example, $(a,b) = (4,6)$ gives $(10, 2)$, and $100 - 4 = 96$. The answer is $\boxed{4}$.
+
+The parity check is the step people skip. Without it you would count factor pairs like $1 \times 96$, which give non-integer $x$.
+
 ## Common traps
 
 1. $(a+b)^2 \ne a^2 + b^2$. The cross term $2ab$ is where most mistakes come from.

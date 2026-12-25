@@ -46,3 +46,22 @@ The bisector's length satisfies $AD^2 = AB \cdot AC - BD \cdot DC$.
 ## Triangle inequality
 
 Any side of a triangle is shorter than the sum of the other two. Sides $a \le b \le c$ form a triangle exactly when $a + b > c$.
+
+## Worked example
+
+> In triangle $ABC$, $AB = 6$, $AC = 9$ and $BC = 10$. The bisector of angle $A$ meets $BC$ at $D$. Find $BD$ and $AD$.
+
+By the angle bisector theorem, $BD : DC = AB : AC = 6 : 9 = 2 : 3$. Splitting $10$ in that ratio gives $BD = \boxed{4}$ and $DC = 6$.
+
+For the length, use $AD^2 = AB \cdot AC - BD \cdot DC$:
+
+$$
+AD^2 = 6 \cdot 9 - 4 \cdot 6 = 30, \qquad AD = \boxed{\sqrt{30}}.
+$$
+
+## Common traps
+
+1. **The bisector ratio uses the adjacent sides.** $\frac{BD}{DC} = \frac{AB}{AC}$: the side next to $B$ over the side next to $C$.
+2. **Areas of similar figures go as $k^2$.** If $DE \parallel BC$ with $AD = \frac13 AB$, then $\triangle ADE$ has $\frac19$ the area of $\triangle ABC$.
+3. **Match corresponding sides.** Write the similarity with vertices in matching order, like $\triangle ADE \sim \triangle ABC$.
+4. **The triangle inequality is strict.** Sides $2, 3, 5$ do not form a triangle.

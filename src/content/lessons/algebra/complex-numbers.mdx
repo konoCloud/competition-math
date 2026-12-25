@@ -57,3 +57,24 @@ $$
 ## Real polynomials
 
 If a polynomial has real coefficients and $a + bi$ is a root, then so is $a - bi$. So nonreal roots come in conjugate pairs.
+
+## Worked example
+
+> For how many integers $n$ with $1 \le n \le 100$ is $(1+i)^n$ a real number?
+
+Write $1 + i$ in polar form: its modulus is $\sqrt{2}$ and its angle is $45^\circ$. By De Moivre,
+
+$$
+(1+i)^n = 2^{n/2}\left(\cos 45n^\circ + i \sin 45n^\circ\right).
+$$
+
+This is real exactly when $\sin 45n^\circ = 0$, which means $45n$ is a multiple of $180$, so $n$ is a multiple of $4$. There are $\boxed{25}$ such $n$ from $1$ to $100$.
+
+Expanding $(1+i)^n$ with the binomial theorem would work for small $n$ but is hopeless here. Polar form turns powers into a question about angles.
+
+## Common traps
+
+1. **$|z|^2$ is $z\bar z$, not $z^2$.** For $z = 3 + 4i$, $z^2 = -7 + 24i$, but $z \bar z = 25$.
+2. **The wrong quadrant.** $\arctan(b/a)$ gives the same angle for $1 + i$ and $-1 - i$. Draw the point before naming its angle.
+3. **Forgetting the modulus in De Moivre.** $(r\,\text{cis}\,\theta)^n = r^n\,\text{cis}\,n\theta$. The $r^n$ is easy to drop.
+4. **Conjugate pairs need real coefficients.** If a polynomial has a non-real coefficient, a root's conjugate need not be a root.

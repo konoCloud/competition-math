@@ -46,3 +46,28 @@ Other useful moves:
 - Plug in $x = 0$ or $x = 1$ to find specific values.
 - Swap $x$ and $y$ to get a second equation.
 - Guess a form, like $f(x) = ax + b$, and match coefficients. Then check that nothing else works.
+
+## Worked example
+
+> A polynomial $P(x)$ leaves remainder $5$ when divided by $x - 1$ and remainder $11$ when divided by $x - 3$. What is the remainder when $P(x)$ is divided by $(x-1)(x-3)$?
+
+Dividing by a quadratic leaves a remainder of degree at most $1$, so
+
+$$
+P(x) = (x-1)(x-3)Q(x) + ax + b.
+$$
+
+The remainder theorem gives $P(1) = 5$ and $P(3) = 11$. Plugging in $x = 1$ and $x = 3$ kills the first term:
+
+$$
+a + b = 5, \qquad 3a + b = 11.
+$$
+
+So $a = 3$, $b = 2$, and the remainder is $\boxed{3x + 2}$. We never needed to know $P$ itself.
+
+## Common traps
+
+1. **The remainder is not a constant.** Dividing by a degree-$k$ polynomial leaves a remainder of degree less than $k$.
+2. **$P(1)$ and $P(0)$.** The sum of the coefficients is $P(1)$; the constant term is $P(0)$. Mixing them up is common.
+3. **Leading coefficient in Vieta.** For $ax^3 + bx^2 + cx + d$, the product of the roots is $-d/a$, not $-d$.
+4. **Functional equations: check your answer.** Plugging in values shows what $f$ must be. You still need to verify that it works.

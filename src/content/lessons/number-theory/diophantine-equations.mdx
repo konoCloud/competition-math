@@ -43,3 +43,20 @@ Squares are $0$ or $1$ mod $4$, so $x^2 + y^2$ is never $3$ mod $4$. That shows 
 ## Infinite descent
 
 If any solution would lead to a strictly smaller positive solution, there can be no solution at all. This is how you show that $\sqrt{2}$ is irrational and that $x^2 = 2y^2$ has no positive solutions.
+
+## Worked example
+
+> How many pairs of nonnegative integers $(x, y)$ satisfy $3x + 5y = 100$?
+
+For $x$ to be an integer, $100 - 5y$ must be divisible by $3$. Since $100 \equiv 1$ and $5 \equiv 2 \pmod 3$, we need $2y \equiv 1$, so $y \equiv 2 \pmod 3$.
+
+Also $5y \le 100$, so $0 \le y \le 20$. The values are $y = 2, 5, 8, 11, 14, 17, 20$, with $x = 30, 25, 20, 15, 10, 5, 0$. That is $\boxed{7}$ pairs.
+
+Notice the pattern: $y$ goes up by $3$ while $x$ goes down by $5$. Once you have one solution, all others come in steps of the other coefficient (divided by the gcd).
+
+## Common traps
+
+1. **Step sizes.** For $ax + by = c$, solutions step by $\frac{b}{g}$ in $x$ and $\frac{a}{g}$ in $y$, where $g = \gcd(a, b)$.
+2. **Check the bounds.** "Nonnegative" includes $0$; "positive" does not. The count often changes by one or two.
+3. **No solutions.** If $\gcd(a, b)$ does not divide $c$, there are none.
+4. **SFFT: add to both sides.** In $xy + 2x + 3y = 10$, adding $6$ gives $(x + 3)(y + 2) = 16$. Remember negative factor pairs if variables can be negative.

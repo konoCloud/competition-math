@@ -53,3 +53,24 @@ When the base shares a factor with $1000 = 8 \cdot 125$, Euler's theorem doesn't
 ## Wilson's theorem
 
 For a prime $p$, $(p-1)! \equiv -1 \pmod p$.
+
+## Worked example
+
+> Find the last two digits of $7^{2026}$.
+
+We want $7^{2026} \bmod 100$. Euler's theorem gives $7^{40} \equiv 1$, but small powers are faster here:
+
+$$
+7^2 = 49, \qquad 7^4 = 2401 \equiv 1 \pmod{100}.
+$$
+
+Since $2026 = 4 \cdot 506 + 2$, we get $7^{2026} \equiv 7^2 = 49$. The last two digits are $\boxed{49}$.
+
+Euler's theorem guarantees a period dividing $\varphi(n)$. The actual period (the order) can be much smaller, so try a few powers first.
+
+## Common traps
+
+1. **Coprime only.** $a^{\varphi(n)} \equiv 1 \pmod n$ needs $\gcd(a, n) = 1$. For $2^k \bmod 100$, split into mod $4$ and mod $25$.
+2. **Reduce the exponent mod $\varphi(n)$, not mod $n$.** $3^{100} \bmod 7$ uses $100 \bmod 6$.
+3. **Fermat's little theorem is for primes.** For composite $n$, use $\varphi(n)$.
+4. **The order may be smaller.** $\varphi(n)$ is a period, not always the shortest one.

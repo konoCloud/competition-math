@@ -42,6 +42,18 @@ So you can split a complicated count into simple yes-or-no pieces (called indica
 
 If each try succeeds with probability $p$, the expected number of tries until the first success is $\frac{1}{p}$. You need $6$ rolls on average to see a six.
 
+## Worked example
+
+> Two fair dice are rolled. What is the expected value of the larger of the two numbers?
+
+Find how often each maximum occurs. The maximum is at most $k$ when both dice are at most $k$: $k^2$ outcomes. So the maximum is exactly $k$ in $k^2 - (k-1)^2 = 2k - 1$ outcomes. Then
+
+$$
+E = \frac{1}{36}\sum_{k=1}^{6} k(2k - 1) = \frac{1 + 6 + 15 + 28 + 45 + 66}{36} = \boxed{\frac{161}{36}} \approx 4.47.
+$$
+
+Counting "at most $k$" first and subtracting is often easier than counting "exactly $k$" directly.
+
 ## Common traps
 
 1. **Counting unordered outcomes as equally likely** when they aren't.

@@ -36,3 +36,26 @@ Computing the same area two ways often gives a length for free.
 ## Subtract what you don't want
 
 For an odd shape, find the area of a simple shape around it and subtract the extra pieces. For a triangle drawn on a grid, enclose it in a rectangle and subtract the right triangles at the corners.
+
+## Worked example
+
+> A triangle has sides $13$, $14$ and $15$. Find its area, its inradius and its circumradius.
+
+**Area (Heron).** The semi-perimeter is $s = 21$, so
+
+$$
+K = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84.
+$$
+
+**Inradius.** From $K = rs$: $r = 84/21 = \boxed{4}$.
+
+**Circumradius.** From $K = \frac{abc}{4R}$: $R = \frac{13 \cdot 14 \cdot 15}{4 \cdot 84} = \frac{2730}{336} = \boxed{\frac{65}{8}}$.
+
+The altitude to the side of length $14$ is $2K/14 = 12$. That splits the triangle into a $5$-$12$-$13$ and a $9$-$12$-$15$ right triangle, which is why this triangle shows up so often.
+
+## Common traps
+
+1. **$s$ is half the perimeter.** In Heron's formula and $K = rs$, use $s = \frac{a+b+c}{2}$.
+2. **Same height, base ratio.** Triangles sharing a vertex and a base line have areas in the ratio of their bases. Make sure the height really is shared.
+3. **Areas scale by $k^2$.** Doubling every length multiplies area by $4$.
+4. **Simplify under the root.** Factor the numbers in Heron's formula before multiplying, e.g. $21 \cdot 8 \cdot 7 \cdot 6 = 2^4 \cdot 3^2 \cdot 7^2$.

@@ -42,3 +42,22 @@ where $I$ is the number of lattice points inside and $B$ the number on the bound
 ## Circles in coordinates
 
 The circle with center $(h, k)$ and radius $r$ is $(x - h)^2 + (y - k)^2 = r^2$. To find the center of $x^2 + y^2 - 6x + 4y = 12$, complete the square: $(x - 3)^2 + (y + 2)^2 = 25$.
+
+## Worked example
+
+> Find the area of the triangle with vertices $(1, 2)$, $(4, 7)$ and $(6, 3)$.
+
+Shoelace formula, going around the triangle in order:
+
+$$
+K = \tfrac12\left|1(7 - 3) + 4(3 - 2) + 6(2 - 7)\right| = \tfrac12\left|4 + 4 - 30\right| = \boxed{11}.
+$$
+
+Check with a box: the bounding rectangle is $5 \times 5 = 25$. Cutting off three right triangles of areas $7.5$, $4$ and $2.5$ leaves $25 - 14 = 11$.
+
+## Common traps
+
+1. **Shoelace needs the absolute value and the $\frac12$.** A negative result just means you went clockwise.
+2. **Vertex order.** For a polygon, list vertices in order around the shape. A crossed order gives a wrong area.
+3. **Perpendicular slopes.** Slopes $m$ and $-\frac1m$ are perpendicular, but vertical and horizontal lines have no such pair. Handle them separately.
+4. **Point-to-line distance.** Write the line as $ax + by + c = 0$ first. The formula is $\frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$.

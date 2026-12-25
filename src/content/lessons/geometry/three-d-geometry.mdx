@@ -38,3 +38,22 @@ To find the shortest path along the surface of a solid, unfold the faces flat. T
 ## Coordinates in 3D
 
 Placing a cube or box on axes, with one corner at the origin, turns distances and angles into calculations with $(x, y, z)$. The distance formula just gains a third term.
+
+## Worked example
+
+> Find the volume of a regular tetrahedron with edge length $6$.
+
+The base is an equilateral triangle with area $\frac{\sqrt3}{4} \cdot 36 = 9\sqrt3$. The top vertex sits above the base's center, which is $\frac{2}{3}$ of the way down a median. The median has length $3\sqrt3$, so that distance is $2\sqrt3$. The height is
+
+$$
+h = \sqrt{6^2 - (2\sqrt3)^2} = \sqrt{24} = 2\sqrt6.
+$$
+
+So $V = \frac13 \cdot 9\sqrt3 \cdot 2\sqrt6 = 6\sqrt{18} = \boxed{18\sqrt2}$. This matches the formula $V = \frac{s^3}{6\sqrt2}$ with $s = 6$.
+
+## Common traps
+
+1. **Pyramids and cones get $\frac13$.** $V = \frac13 Bh$, where $h$ is the perpendicular height.
+2. **Slant height is not height.** For a cone or pyramid, the slant height runs along the surface.
+3. **The foot of the height.** In a regular tetrahedron or pyramid, the top sits over the base's center, not over an edge's midpoint.
+4. **Volumes scale by $k^3$.** Halving every length divides the volume by $8$.

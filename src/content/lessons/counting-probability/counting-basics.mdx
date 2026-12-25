@@ -48,6 +48,16 @@ Each group of $k$ shows up $k!$ times among the $P(n,k)$ ordered choices, which 
 
 Seating $n$ people around a round table, where rotations count as the same, gives $(n-1)!$. Fix one person's seat to remove the rotations, then arrange the rest in a line.
 
+## Worked example
+
+> Six people, including Ana, Ben and Cal, sit in a row of six chairs. Ana and Ben must sit next to each other, and Cal must not sit at either end. How many seatings are there?
+
+**Ana and Ben together.** Glue them into one block. That leaves $5$ units to arrange, in $5!$ ways, and the block can be AB or BA: $2 \cdot 120 = 240$.
+
+**Subtract seatings with Cal at an end.** Put Cal at one end ($2$ ways). The block then takes $2$ of the remaining $5$ chairs in a row: $4$ positions, $2$ orders. The other $3$ people fill the rest in $3!$ ways. That is $2 \cdot 4 \cdot 2 \cdot 6 = 96$.
+
+The answer is $240 - 96 = \boxed{144}$.
+
 ## Common traps
 
 1. **Overcounting groups.** "Choose a president and a vice president" is ordered ($n(n-1)$). "Choose a committee of two" is not ($\binom{n}{2}$).
