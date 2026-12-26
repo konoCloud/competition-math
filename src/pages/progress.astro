@@ -8,7 +8,7 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
 ---
 <Base title="My progress" noindex>
   <h1>My progress</h1>
-  <p class="muted">Your progress is saved in this browser, with no account needed. To use another device, <a href="#transfer">move your progress</a> with a code or a file. Missed something? The <a href={u("/review/")}>review page</a> collects every problem worth another look.</p>
+  <p class="muted">Your progress is saved in this browser, with no account needed. To use it on other devices, <a href={u('/account/')}>sign in</a> to sync automatically, or <a href="#transfer">move it</a> with a code or a file. Missed something? The <a href={u("/review/")}>review page</a> collects every problem worth another look.</p>
   <div class="stats">
     <div class="card"><p class="eyebrow">Solved</p><p class="big" id="n-solved">0</p></div>
     <div class="card"><p class="eyebrow">Attempted</p><p class="big" id="n-tried">0</p></div>

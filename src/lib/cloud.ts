@@ -6,7 +6,7 @@ import type { SupabaseClient, Session } from '@supabase/supabase-js';
 import { localData, mergeData, saveLocal, type Progress, type MockResults } from './transfer';
 
 export const SUPABASE_URL = 'https://uixudkhpdvpvyldjrgbq.supabase.co';
-export const SUPABASE_KEY = '';
+export const SUPABASE_KEY = 'sb_publishable_SzXkVEu_J3qrOdbIU7FwWQ_vq8x4iR8';
 export const cloudEnabled = () => !!SUPABASE_KEY;
 
 const REF = new URL(SUPABASE_URL).hostname.split('.')[0];

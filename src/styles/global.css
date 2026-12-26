@@ -65,8 +65,8 @@ main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
 }
 .brand { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
 .brand span { color: var(--accent); }
-.site-header nav { display: flex; gap: 1rem; flex: 1; }
-.site-header nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.site-header nav { display: flex; gap: 0.35rem 0.9rem; flex: 1; flex-wrap: wrap; }
+.site-header nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
 .site-header nav a:hover { color: var(--ink); }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; padding: 2rem 1rem; }
 
