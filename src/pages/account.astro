@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+import { cloudEnabled } from '../lib/cloud';
+const enabled = cloudEnabled();
+---
+<Base title="Account" description="Sign in to keep your progress in sync across devices." noindex>
+  <h1>Your account</h1>
+  {!enabled ? (
+    <p class="muted">Accounts are coming soon. Until then, use the transfer code on <a href={u('/progress/')}>My progress</a> to move your progress between devices.</p>
+  ) : (
+    <div id="acct" data-home={u('/account/')}>
+      <p class="muted" id="loading">Loading…</p>
+
+      <section id="signed-out" class="card acct-card" hidden>
+        <p>An account is optional. It keeps your solved problems, review list and mock scores in sync on every device you use. Everything you've done in this browser is kept and added to your account.</p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab on" data-mode="in">Sign in</button>
+          <button type="button" role="tab" class="tab" data-mode="up">Create account</button>
+        </div>
+        <form id="auth-form" autocomplete="on">
+          <label>Email <input type="email" id="email" required autocomplete="email" /></label>
+          <label>Password <input type="password" id="password" required minlength="8" autocomplete="current-password" /></label>
+          <p class="muted small" id="age-note" hidden>Accounts are for students 13 and older. Younger students can use the transfer code on <a href={u('/progress/')}>My progress</a> instead, with no account.</p>
+          <button type="submit" class="primary" id="auth-submit">Sign in</button>
+          <button type="button" class="linkish" id="forgot">Forgot password?</button>
+        </form>
+      </section>
+
+      <section id="reset" class="card acct-card" hidden>
+        <h2>Choose a new password</h2>
+        <form id="reset-form">
+          <label>New password <input type="password" id="new-password" required minlength="8" autocomplete="new-password" /></label>
+          <button type="submit" class="primary">Save password</button>
+        </form>
+      </section>
+
+      <section id="signed-in" class="card acct-card" hidden>
+        <p>Signed in as <strong id="who"></strong>.</p>
+        <p class="muted" id="sync-state"></p>
+        <div class="row">
+          <button type="button" class="primary" id="sync">Sync now</button>
+          <button type="button" id="signout">Sign out</button>
+        </div>
+        <details class="danger">
+          <summary>Delete my saved data</summary>
+          <p class="muted small">This erases the copy of your progress stored with your account. Progress in this browser stays. To delete the account itself, use the "Report a problem" link on any problem and ask.</p>
+          <button type="button" id="wipe">Erase my account's saved progress</button>
+        </details>
+      </section>
+
+      <p id="msg" role="status" class="msg"></p>
+    </div>
+  )}
+</Base>
+
+<script>
+  import { cloudEnabled, getClient, syncNow } from '../lib/cloud';
+  if (cloudEnabled()) init();
+
+  async function init() {
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const home = $('acct').dataset.home!;
+    const msg = $('msg');
+    const say = (t: string, bad = false) => { msg.textContent = t; msg.classList.toggle('bad', bad); };
+    const sb = await getClient();
+    let mode: 'in' | 'up' = 'in';
+    let recovering = location.hash.includes('type=recovery');
+
+    function show(which: 'signed-in' | 'signed-out' | 'reset') {
+      $('loading').hidden = true;
+      for (const id of ['signed-in', 'signed-out', 'reset']) $(id).hidden = id !== which;
+    }
+    function syncLabel() {
+      const t = Number(localStorage.getItem('cm-last-sync') || 0);
+      $('sync-state').textContent = t ? `Last synced ${new Date(t).toLocaleString()}. Progress also syncs on its own as you work.` : 'Not synced yet.';
+    }
+    async function render() {
+      if (recovering) return show('reset');
+      const { data } = await sb.auth.getSession();
+      if (data.session) {
+        $('who').textContent = data.session.user.email ?? 'your account';
+        show('signed-in'); syncLabel();
+        const nav = document.getElementById('nav-account'); if (nav) nav.textContent = 'Account';
+      } else show('signed-out');
+    }
+
+    sb.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') { recovering = true; show('reset'); }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.tab').forEach((b) => b.addEventListener('click', () => {
+      mode = b.dataset.mode as 'in' | 'up';
+      document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === b));
+      $('auth-submit').textContent = mode === 'in' ? 'Sign in' : 'Create account';
+      $('age-note').hidden = mode === 'in';
+      $<HTMLInputElement>('password').autocomplete = mode === 'in' ? 'current-password' : 'new-password';
+      say('');
+    }));
+
+    $('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = $<HTMLInputElement>('email').value.trim(), password = $<HTMLInputElement>('password').value;
+      say(mode === 'in' ? 'Signing in…' : 'Creating your account…');
+      if (mode === 'in') {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) return say(error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message, true);
+      } else {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + home } });
+        if (error) return say(error.message, true);
+        if (!data.session) return say('Almost done: check your email and click the link to confirm your account, then sign in here.');
+      }
+      const r = await syncNow();
+      say(r.ok ? `Signed in. ${r.count} problems synced.` : `Signed in, but syncing failed: ${r.error}`, !r.ok);
+      render();
+    });
+
+    $('forgot').addEventListener('click', async () => {
+      const email = $<HTMLInputElement>('email').value.trim();
+      if (!email) return say('Type your email above first, then click "Forgot password?" again.', true);
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + home });
+      say(error ? error.message : 'If that email has an account, a reset link is on its way.', !!error);
+    });
+
+    $('reset-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.updateUser({ password: $<HTMLInputElement>('new-password').value });
+      if (error) return say(error.message, true);
+      recovering = false; history.replaceState(null, '', location.pathname);
+      say('Password saved.'); render();
+    });
+
+    $('sync').addEventListener('click', async () => {
+      say('Syncing…'); const r = await syncNow();
+      say(r.ok ? `Synced ${r.count} problems.` : `Sync failed: ${r.error}`, !r.ok); syncLabel();
+    });
+    $('signout').addEventListener('click', async () => {
+      await syncNow().catch(() => {});
+      await sb.auth.signOut();
+      const nav = document.getElementById('nav-account'); if (nav) nav.textContent = 'Sign in';
+      say('Signed out. Your progress stays in this browser.'); render();
+    });
+    let armed = 0;
+    $('wipe').addEventListener('click', async () => {
+      if (Date.now() - armed > 4000) { armed = Date.now(); return say('Click the erase button again to confirm.', true); }
+      const { data } = await sb.auth.getSession(); if (!data.session) return;
+      const { error } = await sb.from('user_data').delete().eq('user_id', data.session.user.id);
+      localStorage.removeItem('cm-last-sync');
+      say(error ? error.message : "Your account's saved progress was erased. It will be saved again the next time you sync.", !!error);
+    });
+
+    render();
+  }
+</script>
+
+<style is:global>
+  .acct-card { padding: 1.1rem 1.3rem; max-width: 34rem; }
+  .acct-card label { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.7rem 0; font-size: 0.9rem; }
+  .acct-card input[type='email'], .acct-card input[type='password'] { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .tabs { display: flex; gap: 0.4rem; margin: 0.8rem 0 0.2rem; }
+  .tab { border-radius: 99px; }
+  .tab.on { background: var(--accent-soft); border-color: var(--accent); }
+  .linkish { background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0 0.6rem; font-size: 0.9rem; }
+  .acct-card .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .small { font-size: 0.85rem; }
+  .danger { margin-top: 1.4rem; }
+  .danger summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+  .msg { min-height: 1.4em; margin-top: 1rem; }
+  .msg.bad { color: var(--bad); }
+</style>

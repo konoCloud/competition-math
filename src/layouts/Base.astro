@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Timer from '../components/Timer.astro';
+import { cloudEnabled } from '../lib/cloud';
 
 interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description = 'Free lessons, practice problems and full solutions for AMC 10, AMC 12 and AIME.', noindex = false } = Astro.props;
@@ -53,6 +54,7 @@ const jsonLd = title === 'Home' ? JSON.stringify({
           <a href={u("/review/")}>Review</a>
           <a href={u('/progress/')}>My progress</a>
           <a href={u('/about/')}>About</a>
+          {cloudEnabled() && <a href={u('/account/')} id="nav-account">Sign in</a>}
         </nav>
         <Timer />
       </div>
@@ -63,5 +65,11 @@ const jsonLd = title === 'Home' ? JSON.stringify({
     <footer class="site-footer">
       Original problems and lessons. Official AMC and AIME problems belong to the MAA and are linked, not copied.
     </footer>
+    <script>
+      import { startAutoSync, maybeSignedIn } from '../lib/cloud';
+      const a = document.getElementById('nav-account');
+      if (a && maybeSignedIn()) a.textContent = 'Account';
+      startAutoSync();
+    </script>
   </body>
 </html>

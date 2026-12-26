@@ -52,23 +52,36 @@ function mergeEntry(a: Entry | undefined, b: Entry): Entry {
   };
 }
 
-/** Merge an imported snapshot into this browser. Returns how many problems changed. */
-export function merge(s: Snapshot): number {
-  let changed = 0;
-  const prog: Record<string, Entry> = read('cm-progress') ?? {};
-  for (const [id, e] of Object.entries((s.data['cm-progress'] ?? {}) as Record<string, Entry>)) {
-    const before = JSON.stringify(prog[id] ?? null);
-    prog[id] = mergeEntry(prog[id], e);
-    if (JSON.stringify(prog[id]) !== before) changed++;
-  }
-  localStorage.setItem('cm-progress', JSON.stringify(prog));
-  const mocks: Record<string, MockResult> = read('cm-mock-results') ?? {};
-  for (const [id, r] of Object.entries((s.data['cm-mock-results'] ?? {}) as Record<string, MockResult>)) {
+export type Progress = Record<string, Entry>;
+export type MockResults = Record<string, MockResult>;
+
+/** Combine two copies of a student's data without losing anything either one has. */
+export function mergeData(a: { progress?: Progress; mocks?: MockResults }, b: { progress?: Progress; mocks?: MockResults }) {
+  const progress: Progress = { ...(a.progress ?? {}) };
+  for (const [id, e] of Object.entries(b.progress ?? {})) progress[id] = mergeEntry(progress[id], e);
+  const mocks: MockResults = { ...(a.mocks ?? {}) };
+  for (const [id, r] of Object.entries(b.mocks ?? {})) {
     const m = mocks[id];
     if (!m) { mocks[id] = r; continue; }
     const newer = (r.at ?? 0) > (m.at ?? 0) ? r : m;
     mocks[id] = { ...newer, best: Math.max(m.best, r.best), attempts: Math.max(m.attempts, r.attempts) };
   }
-  localStorage.setItem('cm-mock-results', JSON.stringify(mocks));
+  return { progress, mocks };
+}
+
+export const localData = () => ({ progress: (read('cm-progress') ?? {}) as Progress, mocks: (read('cm-mock-results') ?? {}) as MockResults });
+
+export function saveLocal(d: { progress: Progress; mocks: MockResults }) {
+  localStorage.setItem('cm-progress', JSON.stringify(d.progress));
+  localStorage.setItem('cm-mock-results', JSON.stringify(d.mocks));
+}
+
+/** Merge an imported snapshot into this browser. Returns how many problems changed. */
+export function merge(s: Snapshot): number {
+  const local = localData();
+  const out = mergeData(local, { progress: s.data['cm-progress'] as Progress, mocks: s.data['cm-mock-results'] as MockResults });
+  let changed = 0;
+  for (const id of Object.keys(out.progress)) if (JSON.stringify(out.progress[id]) !== JSON.stringify(local.progress[id])) changed++;
+  saveLocal(out);
   return changed;
 }
