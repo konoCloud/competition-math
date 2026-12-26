@@ -32,7 +32,7 @@ jobs:
         env:
           SITE: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || format('https://{0}.github.io', github.repository_owner) }}
           BASE: ${{ vars.CUSTOM_DOMAIN && '/' || format('/{0}/', github.event.repository.name) }}
-          PUBLIC_GOATCOUNTER: ${{ vars.GOATCOUNTER_CODE }}
+          PUBLIC_GOATCOUNTER: ${{ vars.GOATCOUNTER_CODE || 'conoh' }}
       - name: Point GitHub Pages at the custom domain
         if: ${{ vars.CUSTOM_DOMAIN != '' }}
         run: echo "${{ vars.CUSTOM_DOMAIN }}" > dist/CNAME
