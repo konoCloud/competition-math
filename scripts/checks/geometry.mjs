@@ -167,7 +167,7 @@ export default {
   'ge-111': () => meet([2, 3], [6, 11], [0, -5], [0, 5])[1],
   'ge-112': () => shoelace([[5, 0], [0, 5], [-5, 0], [0, -5]]),
   'ge-113': () => { let c = 0; for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) if (x * x + y * y === 25) c++; return c; },
-  'ge-114': () => { const A = [0, 0], B = [12, 0], C = [0, 16]; const a = dist(B, C), b = dist(A, C), c = dist(A, B); const I = [(a * A[0] + b * B[0] + c * C[0]) / (a + b + c), (a * A[1] + b * B[1] + c * C[1]) / (a + b + c)]; const O = [6, 8]; if (!close(dist(O, A), dist(O, B)) || !close(dist(O, A), dist(O, C))) return NaN; return dist(I, O) ** 2; },
+  'ge-114': () => { const A = [0, 0], B = [12, 0], C = [0, 16]; const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], O = [6, 8]; if (!close(dist(O, A), dist(O, B)) || !close(dist(O, A), dist(O, C))) return NaN; return 9 * dist(G, O) ** 2; },
   'ge-115': () => { let best = Infinity; for (let k = -20000; k <= 20000; k++) { const x = k / 1000; best = Math.min(best, (x - 10) ** 2 + (2 * x) ** 2); } return Math.round(best * 1e4) / 1e4; },
   'ge-116': () => Math.sin(Math.PI / 6) + Math.cos(Math.PI / 3),
   'ge-117': () => { const t = Math.atan(3 / 4); return Math.sin(t) + Math.cos(t); },
@@ -183,6 +183,6 @@ export default {
   'ge-127': () => { const A = [1, 5], B = [0, 0], C = [4, 0]; const D = [3, 0], E = [(A[0] + D[0]) / 2, (A[1] + D[1]) / 2]; const F = meet(B, E, A, C); return dist(A, F) / dist(F, C); },
   'ge-128': () => { const A = [1, 6], B = [0, 0], C = [10, 0]; const D = [4, 0], E = [A[0] + (C[0] - A[0]) / 3, A[1] + (C[1] - A[1]) / 3]; const P = meet(A, D, B, E); const r = dist(A, P) / dist(P, D); for (let n = 1; n < 50; n++) { const m = Math.round(r * n); if (Math.abs(m / n - r) < 1e-9 && gcd(m, n) === 1) return m + n; } return NaN; },
   'ge-129': () => { const A = [2.5, 7], B = [0, 0], C = [10, 0]; const on = (P, Q, t) => P.map((v, i) => v + (Q[i] - v) * t); const D = on(B, C, 0.25), E = on(C, A, 0.25), F = on(A, B, 0.25); const X = meet(A, D, B, E), Y = meet(B, E, C, F), Z = meet(C, F, A, D); return Math.round(260 * shoelace([X, Y, Z]) / shoelace([A, B, C]) * 1e6) / 1e6; },
-  'ge-130': () => { const A = [1, 6], B = [0, 0], C = [9, 0]; const D = [6, 0], E = [C[0] + (A[0] - C[0]) * 3 / 4, C[1] + (A[1] - C[1]) * 3 / 4]; const P = meet(A, D, B, E); const F = meet(C, P, A, B); return dist(A, F) / dist(F, B); },
+  'ge-130': () => { const { A, B, C } = place(10, 22, 18); const D = B.map((v, i) => v + (C[i] - v) * 0.6), F = A.map((v, i) => v + (B[i] - v) * 8 / 18); const P = meet(A, D, C, F); const E = meet(B, P, A, C); return dist(A, E); },
   'ge-131': () => { const A = [1, 5], B = [0, 0], C = [6, 0]; const D = [2, 0], E = [A[0] + (D[0] - A[0]) * 0.75, A[1] + (D[1] - A[1]) * 0.75]; const F = meet(C, E, A, B); return dist(A, F) / dist(F, B); },
 };

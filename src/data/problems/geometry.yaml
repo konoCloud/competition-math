@@ -1940,20 +1940,20 @@
 - id: ge-114
   topic: geometry
   lesson: coordinate-geometry
-  title: From incenter to circumcenter
+  title: From centroid to circumcenter
   level: AIME
   difficulty: 4
-  statement: A triangle has vertices $(0, 0)$, $(12, 0)$ and $(0, 16)$. Let $d$ be the distance between the center of its inscribed circle and the center of its circumscribed circle. Find $d^2$.
-  answer: 20
+  statement: A triangle has vertices $(0, 0)$, $(12, 0)$ and $(0, 16)$. Let $d$ be the distance between its centroid (where the medians meet) and the center of its circumscribed circle. Find $9d^2$.
+  answer: 100
   hints:
+    - The centroid is the average of the three vertices.
     - For a right triangle, the circumcenter is the midpoint of the hypotenuse.
-    - The inradius is $\frac{a + b - c}{2}$, and the incenter is that far from both legs.
   solution: |
-    The hypotenuse runs from $(12, 0)$ to $(0, 16)$ and has length $20$, so the circumcenter is its midpoint $(6, 8)$. The inradius is $\frac{12 + 16 - 20}{2} = 4$, so the incenter is $(4, 4)$. Then
+    The centroid is $\left(\frac{0 + 12 + 0}{3}, \frac{0 + 0 + 16}{3}\right) = \left(4, \frac{16}{3}\right)$. The hypotenuse runs from $(12, 0)$ to $(0, 16)$, so the circumcenter is its midpoint $(6, 8)$. Then
     $$
-    d^2 = (6 - 4)^2 + (8 - 4)^2 = \boxed{20}.
+    d^2 = (6 - 4)^2 + \left(8 - \tfrac{16}{3}\right)^2 = 4 + \tfrac{64}{9} = \tfrac{100}{9},
     $$
-    This matches Euler's formula $d^2 = R(R - 2r) = 10 \cdot 2$.
+    and $9d^2 = \boxed{100}$.
 
 - id: ge-115
   topic: geometry
@@ -2195,16 +2195,16 @@
 - id: ge-130
   topic: geometry
   lesson: mass-points-ceva
-  title: Ceva finds the third ratio
+  title: Ceva with lengths
   level: AMC 12
   difficulty: 3
-  statement: Cevians $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ of triangle $ABC$ meet at one point. If $\dfrac{BD}{DC} = 2$ and $\dfrac{CE}{EA} = 3$, what is $\dfrac{AF}{FB}$?
-  choices: ['$\frac{1}{6}$', '$\frac{2}{3}$', '$\frac{3}{2}$', '$5$', '$6$']
-  answer: A
+  statement: In triangle $ABC$, cevians $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ meet at one point. On side $\overline{BC}$, $BD = 6$ and $DC = 4$. On side $\overline{AB}$, $AF = 8$ and $FB = 10$. If $AC = 22$, what is $AE$?
+  choices: ['$10$', '$11$', '$12$', '$13$', '$14$']
+  answer: C
   hints:
-    - Ceva's theorem says the product of the three ratios, going around the triangle, is $1$.
+    - Ceva's theorem says $\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = 1$.
   solution: |
-    By Ceva, $\dfrac{BD}{DC} \cdot \dfrac{CE}{EA} \cdot \dfrac{AF}{FB} = 1$, so $\dfrac{AF}{FB} = \dfrac{1}{2 \cdot 3} = \boxed{\dfrac16}$.
+    By Ceva, $\frac{8}{10} \cdot \frac{6}{4} \cdot \frac{CE}{EA} = 1$, so $\frac{CE}{EA} = \frac{1}{1.2} = \frac56$. Then $EA$ is $\frac{6}{11}$ of $AC$: $AE = \frac{6}{11} \cdot 22 = \boxed{12}$.
 
 - id: ge-131
   topic: geometry
