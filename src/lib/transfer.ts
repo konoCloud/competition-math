@@ -3,7 +3,7 @@
 // nothing already saved on the receiving device is lost.
 import type { Entry } from './progress';
 
-const KEYS = ['cm-progress', 'cm-mock-results'] as const;
+const KEYS = ['cm-progress', 'cm-mock-results', 'cm-drills', 'cm-contest-scores'] as const;
 type Snapshot = { v: 1; at: number; data: Partial<Record<(typeof KEYS)[number], unknown>> };
 type MockResult = { best: number; attempts: number; max: number; last?: number; at?: number };
 
@@ -54,9 +54,14 @@ function mergeEntry(a: Entry | undefined, b: Entry): Entry {
 
 export type Progress = Record<string, Entry>;
 export type MockResults = Record<string, MockResult>;
+/** Lesson drills solved: key lesson#n -> time first solved. */
+export type Drills = Record<string, number>;
+/** Self-reported scores on official past contests: contest id -> score. */
+export type ContestScores = Record<string, number>;
+export type Data = { progress: Progress; mocks: MockResults; drills: Drills; contests: ContestScores };
 
 /** Combine two copies of a student's data without losing anything either one has. */
-export function mergeData(a: { progress?: Progress; mocks?: MockResults }, b: { progress?: Progress; mocks?: MockResults }) {
+export function mergeData(a: Partial<Data>, b: Partial<Data>): Data {
   const progress: Progress = { ...(a.progress ?? {}) };
   for (const [id, e] of Object.entries(b.progress ?? {})) progress[id] = mergeEntry(progress[id], e);
   const mocks: MockResults = { ...(a.mocks ?? {}) };
@@ -66,20 +71,39 @@ export function mergeData(a: { progress?: Progress; mocks?: MockResults }, b: { 
     const newer = (r.at ?? 0) > (m.at ?? 0) ? r : m;
     mocks[id] = { ...newer, best: Math.max(m.best, r.best), attempts: Math.max(m.attempts, r.attempts) };
   }
-  return { progress, mocks };
+  const drills: Drills = { ...(a.drills ?? {}) };
+  for (const [k, t] of Object.entries(b.drills ?? {})) drills[k] = drills[k] === undefined ? t : Math.min(drills[k], t);
+  const contests: ContestScores = { ...(a.contests ?? {}) };
+  for (const [k, v] of Object.entries(b.contests ?? {})) contests[k] = contests[k] === undefined ? v : Math.max(contests[k], v);
+  return { progress, mocks, drills, contests };
 }
 
-export const localData = () => ({ progress: (read('cm-progress') ?? {}) as Progress, mocks: (read('cm-mock-results') ?? {}) as MockResults });
+export const localData = (): Data => ({
+  progress: (read('cm-progress') ?? {}) as Progress,
+  mocks: (({ _extra, ...m }) => m)(read('cm-mock-results') ?? {}) as MockResults, // _extra is the cloud copy's reserved key
+  drills: (read('cm-drills') ?? {}) as Drills,
+  contests: (read('cm-contest-scores') ?? {}) as ContestScores,
+});
 
-export function saveLocal(d: { progress: Progress; mocks: MockResults }) {
+export function saveLocal(d: Data) {
   localStorage.setItem('cm-progress', JSON.stringify(d.progress));
   localStorage.setItem('cm-mock-results', JSON.stringify(d.mocks));
+  localStorage.setItem('cm-drills', JSON.stringify(d.drills));
+  localStorage.setItem('cm-contest-scores', JSON.stringify(d.contests));
 }
+
+/** Erase everything this browser has saved (problems, mocks, drills, past-contest scores). */
+export function clearLocal() { for (const k of KEYS) localStorage.removeItem(k); }
 
 /** Merge an imported snapshot into this browser. Returns how many problems changed. */
 export function merge(s: Snapshot): number {
   const local = localData();
-  const out = mergeData(local, { progress: s.data['cm-progress'] as Progress, mocks: s.data['cm-mock-results'] as MockResults });
+  const out = mergeData(local, {
+    progress: s.data['cm-progress'] as Progress,
+    mocks: s.data['cm-mock-results'] as MockResults,
+    drills: s.data['cm-drills'] as Drills,
+    contests: s.data['cm-contest-scores'] as ContestScores,
+  });
   let changed = 0;
   for (const id of Object.keys(out.progress)) if (JSON.stringify(out.progress[id]) !== JSON.stringify(local.progress[id])) changed++;
   saveLocal(out);

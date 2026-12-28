@@ -1,4 +1,4 @@
-// Progress is stored only in the student's browser (no accounts yet).
+// Progress is stored in the student's browser, and synced by src/lib/cloud.ts when signed in.
 export type Status = 'solved' | 'attempted';
 export interface Entry { status: Status; attempts: number; solvedAt?: number; revealed?: boolean; revealedAt?: number }
 const KEY = 'cm-progress';

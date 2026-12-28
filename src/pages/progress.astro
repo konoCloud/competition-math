@@ -55,8 +55,8 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
   .transfer textarea { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 0.8rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); margin-top: 0.3rem; }
 </style>
 <script>
-  import { getProgress, clearProgress } from '../lib/progress';
-  import { snapshot, toCode, fromText, merge } from '../lib/transfer';
+  import { getProgress } from '../lib/progress';
+  import { snapshot, toCode, fromText, merge, clearLocal } from '../lib/transfer';
   const prog = getProgress();
   let solved = 0, tried = 0;
   document.querySelectorAll<HTMLElement>('tr[data-id]').forEach((tr) => {
@@ -68,7 +68,7 @@ const names = Object.fromEntries(topics.map((t) => [t.slug, t.name]));
   document.getElementById('n-solved')!.textContent = String(solved);
   document.getElementById('n-tried')!.textContent = String(tried);
   document.getElementById('reset')!.addEventListener('click', () => {
-    if (confirmStep()) { clearProgress(); location.reload(); }
+    if (confirmStep()) { clearLocal(); location.reload(); }
   });
   // Ask for a second click instead of a browser dialog.
   let armed = 0;

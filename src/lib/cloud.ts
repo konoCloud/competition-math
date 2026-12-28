@@ -3,7 +3,7 @@
 // publishable key are public by design; row level security keeps each
 // student's data private to them.
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
-import { localData, mergeData, saveLocal, type Progress, type MockResults } from './transfer';
+import { localData, mergeData, saveLocal, type Progress, type MockResults, type Drills, type ContestScores } from './transfer';
 
 export const SUPABASE_URL = 'https://uixudkhpdvpvyldjrgbq.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_SzXkVEu_J3qrOdbIU7FwWQ_vq8x4iR8';
@@ -25,7 +25,10 @@ export async function getSession(): Promise<Session | null> {
   return (await sb.auth.getSession()).data.session;
 }
 
-type Row = { progress: Progress; mock_results: MockResults; updated_at?: string };
+// Drills and past-contest scores ride along inside mock_results under one
+// reserved key, so the database table needs no new column.
+type Extra = { drills?: Drills; contests?: ContestScores };
+type Row = { progress: Progress; mock_results: MockResults & { _extra?: Extra }; updated_at?: string };
 
 /** Pull the saved copy, merge it with this browser's copy, and save the result in both places. */
 export async function syncNow(): Promise<{ ok: boolean; error?: string; count?: number }> {
@@ -35,11 +38,18 @@ export async function syncNow(): Promise<{ ok: boolean; error?: string; count?: 
   const uid = session.user.id;
   const { data, error } = await sb.from('user_data').select('progress, mock_results').eq('user_id', uid).maybeSingle<Row>();
   if (error) return { ok: false, error: error.message };
-  const merged = mergeData(localData(), { progress: data?.progress, mocks: data?.mock_results });
+  const { _extra, ...mocks } = data?.mock_results ?? {};
+  const merged = mergeData(localData(), { progress: data?.progress, mocks: mocks as MockResults, drills: _extra?.drills, contests: _extra?.contests });
   saveLocal(merged);
-  const { error: e2 } = await sb.from('user_data').upsert({ user_id: uid, progress: merged.progress, mock_results: merged.mocks, updated_at: new Date().toISOString() });
+  const { error: e2 } = await sb.from('user_data').upsert({
+    user_id: uid,
+    progress: merged.progress,
+    mock_results: { ...merged.mocks, _extra: { drills: merged.drills, contests: merged.contests } },
+    updated_at: new Date().toISOString(),
+  });
   if (e2) return { ok: false, error: e2.message };
   localStorage.setItem('cm-last-sync', String(Date.now()));
+  window.dispatchEvent(new CustomEvent('cm-synced'));
   return { ok: true, count: Object.keys(merged.progress).length };
 }
 

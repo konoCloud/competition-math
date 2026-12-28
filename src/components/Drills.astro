@@ -80,6 +80,7 @@ const rendered = await Promise.all(items.map(async (d, i) => ({
       count.textContent = n ? `You've solved ${n} of ${drills.length}.` : '';
     };
     refresh();
+    window.addEventListener('cm-synced', refresh);
     drills.forEach((d) => {
       const v = Number(atob(d.dataset.v!));
       const form = d.querySelector('form')!;
@@ -95,6 +96,7 @@ const rendered = await Promise.all(items.map(async (d, i) => ({
           const done = load();
           done[d.dataset.key!] = Date.now();
           localStorage.setItem(KEY, JSON.stringify(done));
+          window.dispatchEvent(new CustomEvent('cm-progress', { detail: d.dataset.key }));
           refresh();
         }
       });

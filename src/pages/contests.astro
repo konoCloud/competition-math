@@ -105,6 +105,7 @@ const slug = (c: string) => c.toLowerCase().replace(' ', '');
       else scores[id] = Math.min(max, Math.max(0, v));
       if (!Number.isNaN(v)) input.value = String(scores[id]);
       localStorage.setItem(KEY, JSON.stringify(scores));
+      window.dispatchEvent(new CustomEvent('cm-progress', { detail: id }));
       stats();
     });
     tr.querySelector<HTMLButtonElement>('.timed')!.addEventListener('click', (e) => {
@@ -123,4 +124,14 @@ const slug = (c: string) => c.toLowerCase().replace(' ', '');
   const fromHash = location.hash.slice(1);
   [...tabs].find((t) => t.dataset.tab === fromHash)?.click();
   stats();
+  // After an account sync brings in scores from another device, show them.
+  window.addEventListener('cm-synced', () => {
+    scores = load();
+    document.querySelectorAll<HTMLTableRowElement>('tr[data-id]').forEach((tr) => {
+      const v = scores[tr.dataset.id!];
+      const input = tr.querySelector<HTMLInputElement>('.score')!;
+      if (document.activeElement !== input) input.value = v === undefined ? '' : String(v);
+    });
+    stats();
+  });
 </script>
