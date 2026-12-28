@@ -1,0 +1,430 @@
+# Short drill problems shown at the end of each lesson. Answers are checked by
+# scripts/checks/drills.mjs (key lesson#n), the same way as the problem bank.
+counting-basics:
+- q: You own $4$ shirts, $3$ pairs of pants and $2$ hats. How many outfits use one of each?
+  a: '24'
+  why: 'Multiply the independent choices: $4 \cdot 3 \cdot 2 = 24$.'
+- q: A club of $8$ people picks a president, a vice president and a secretary, all different people. How many ways can it do this?
+  a: '336'
+  why: 'Order matters: $8 \cdot 7 \cdot 6 = 336$.'
+- q: How many ways can you choose a $3$-person committee from $9$ people?
+  a: '84'
+  why: 'Order doesn''t matter: $\binom93 = 84$.'
+- q: In how many ways can $6$ people sit around a round table, if rotations of the same seating count as the same?
+  a: '120'
+  why: 'Fix one person''s seat and arrange the other $5$: $5! = 120$.'
+- q: How many different arrangements are there of the letters in $\text{LEVEL}$?
+  a: '30'
+  why: $\frac{5!}{2!\,2!} = 30$, dividing out the repeated L's and E's.
+complementary-casework:
+- q: How many three-digit numbers have at least one even digit?
+  a: '775'
+  why: All $900$ minus the $5^3 = 125$ with only odd digits.
+- q: How many subsets of $\{1, 2, 3, 4, 5, 6\}$ contain $1$ or $2$ (or both)?
+  a: '48'
+  why: $2^6 = 64$ subsets, minus the $2^4 = 16$ that avoid both.
+- q: How many two-digit numbers have digits that add up to $7$?
+  a: '7'
+  why: 'Casework on the tens digit: $16, 25, 34, 43, 52, 61, 70$.'
+- q: Five fair coins are flipped. What is the probability of at least one head?
+  a: \frac{31}{32}
+  why: The complement, all tails, has probability $\frac1{32}$.
+stars-and-bars:
+- q: How many solutions in nonnegative integers does $a + b + c = 8$ have?
+  a: '45'
+  why: '$8$ stars and $2$ bars: $\binom{10}{2} = 45$.'
+- q: How many solutions in positive integers does $a + b + c + d = 10$ have?
+  a: '84'
+  why: 'Give each variable $1$ first, leaving $6$ to split among $4$: $\binom93 = 84$.'
+- q: In how many ways can $12$ identical balls go into $3$ different boxes with at least $2$ in each box?
+  a: '28'
+  why: 'Put $2$ in each box, then share the other $6$: $\binom82 = 28$.'
+- q: How many solutions in nonnegative integers does $a + b + c \le 5$ have?
+  a: '56'
+  why: 'Add a slack variable $d$ with $a + b + c + d = 5$: $\binom83 = 56$.'
+inclusion-exclusion:
+- q: How many integers from $1$ to $100$ are divisible by $2$ or $3$?
+  a: '67'
+  why: $50 + 33 - 16 = 67$, subtracting the multiples of $6$ counted twice.
+- q: In a class of $30$, $18$ play soccer, $15$ play basketball and $7$ play both. How many play neither?
+  a: '4'
+  why: $18 + 15 - 7 = 26$ play at least one, so $30 - 26 = 4$.
+- q: Four letters are put into four addressed envelopes so that no letter is in its own envelope. How many ways are there?
+  a: '9'
+  why: The derangement number $D_4 = 4!\left(1 - 1 + \frac12 - \frac16 + \frac1{24}\right) = 9$.
+- q: How many integers from $1$ to $60$ are divisible by none of $2$, $3$ and $5$?
+  a: '16'
+  why: $60 - (30 + 20 + 12) + (10 + 6 + 4) - 2 = 16$.
+probability-expected-value:
+- q: Two fair dice are rolled. What is the probability that the sum is $8$?
+  a: \frac{5}{36}
+  why: 'The pairs $(2,6), (3,5), (4,4), (5,3), (6,2)$: $5$ of $36$.'
+- q: What is the expected value of one roll of a fair die?
+  a: \frac{7}{2}
+  why: $\frac{1 + 2 + \dots + 6}{6} = \frac{21}{6}$.
+- q: A bag has $3$ red and $2$ blue marbles. Two are drawn without replacement. What is the probability both are red?
+  a: \frac{3}{10}
+  why: $\frac35 \cdot \frac24 = \frac{3}{10}$.
+- q: A fair die is rolled until a $6$ comes up. What is the expected number of rolls?
+  a: '6'
+  why: A geometric waiting time with success chance $p = \frac16$ has mean $\frac1p = 6$.
+- q: Ten people throw their hats in a pile and each takes one at random. What is the expected number who get their own hat?
+  a: '1'
+  why: Each person has a $\frac1{10}$ chance, and linearity adds ten of these.
+recursion-states:
+- q: You climb a staircase of $8$ steps, taking $1$ or $2$ steps at a time. In how many ways can you reach the top?
+  a: '34'
+  why: $a_n = a_{n-1} + a_{n-2}$ with $a_1 = 1$, $a_2 = 2$ gives $1, 2, 3, 5, 8, 13, 21, 34$.
+- q: How many strings of six $0$s and $1$s have no two $1$s next to each other?
+  a: '21'
+  why: 'Split by the last digit: $a_n = a_{n-1} + a_{n-2}$, with $a_1 = 2$, $a_2 = 3$.'
+- q: Alice and Bob take turns flipping a fair coin, Alice first. The first person to flip heads wins. What is the probability that Alice wins?
+  a: \frac{2}{3}
+  why: $p = \frac12 + \frac14 p$, since after two tails it is Alice's turn again. So $p = \frac23$.
+- q: A fair coin is flipped until two heads in a row appear. What is the expected number of flips?
+  a: '6'
+  why: 'With states "start" ($e_0$) and "just flipped heads" ($e_1$): $e_0 = 1 + \frac12 e_1 + \frac12 e_0$ and $e_1 = 1 + \frac12 e_0$. So $e_0 = 6$.'
+binomial-identities:
+- q: What is the coefficient of $x^2$ in $(1 + x)^7$?
+  a: '21'
+  why: $\binom72 = 21$.
+- q: What is the coefficient of $x^3$ in $(x + 3)^5$?
+  a: '90'
+  why: The term is $\binom53 x^3 \cdot 3^2 = 90x^3$.
+- q: What is $\binom{10}{0} + \binom{10}{2} + \binom{10}{4} + \dots + \binom{10}{10}$?
+  a: '512'
+  why: Adding $(1+1)^{10}$ and $(1-1)^{10}$ gives twice the even-index sum, so it is $\frac{2^{10}}{2}$.
+- q: What is $\binom22 + \binom32 + \binom42 + \dots + \binom72$?
+  a: '56'
+  why: 'Hockey stick: the sum is $\binom83 = 56$.'
+complex-numbers:
+- q: Write $(2 + 3i)(1 - i)$ as $a + bi$. What is $a + b$?
+  a: '6'
+  why: $2 - 2i + 3i - 3i^2 = 5 + i$, so $a + b = 6$.
+- q: What is $|5 - 12i|$?
+  a: '13'
+  why: $\sqrt{25 + 144} = 13$.
+- q: What is $i^{2026}$?
+  a: '-1'
+  why: Powers of $i$ repeat every $4$, and $2026 \equiv 2 \pmod 4$, so $i^{2026} = i^2$.
+- q: What is $(1 + i)^8$?
+  a: '16'
+  why: $(1 + i)^2 = 2i$, so $(1+i)^8 = (2i)^4 = 16$.
+exponents-logarithms:
+- q: What is $\log_2 32$?
+  a: '5'
+  why: $2^5 = 32$.
+- q: What is $\log_3 81 - \log_3 9$?
+  a: '2'
+  why: $\log_3 \frac{81}{9} = \log_3 9 = 2$.
+- q: Solve $2^{x + 1} = 64$.
+  a: '5'
+  why: $64 = 2^6$, so $x + 1 = 6$.
+- q: What is $\log_4 8$?
+  a: \frac{3}{2}
+  why: $4^{3/2} = (2^2)^{3/2} = 2^3$.
+- q: How many digits does $2^{20}$ have?
+  a: '7'
+  why: $\log_{10} 2^{20} = 20 \cdot 0.30103 \approx 6.02$, so it has $7$ digits ($2^{20} = 1048576$).
+factoring-identities:
+- q: What is $101^2 - 99^2$?
+  a: '400'
+  why: $(101 - 99)(101 + 99) = 2 \cdot 200$.
+- q: Numbers $a$ and $b$ satisfy $a + b = 4$ and $ab = 1$. What is $a^3 + b^3$?
+  a: '52'
+  why: $a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 64 - 12$.
+- q: A positive number $x$ satisfies $x - \frac1x = 3$. What is $x^2 + \frac1{x^2}$?
+  a: '11'
+  why: 'Square: $x^2 - 2 + \frac1{x^2} = 9$.'
+- q: What is $\dfrac{2026^2 - 2024^2}{2025}$?
+  a: '4'
+  why: The numerator is $(2026 - 2024)(2026 + 2024) = 2 \cdot 4050 = 4 \cdot 2025$.
+inequalities:
+- q: For $x > 0$, what is the smallest value of $x + \dfrac{16}{x}$?
+  a: '8'
+  why: 'AM-GM: $x + \frac{16}{x} \ge 2\sqrt{16}$, with equality at $x = 4$.'
+- q: Positive numbers $x$ and $y$ have $x + y = 10$. What is the largest value of $xy$?
+  a: '25'
+  why: 'Fixed sum: the product is largest when $x = y = 5$.'
+- q: What is the smallest value of $x^2 - 6x + 13$ over real $x$?
+  a: '4'
+  why: 'Complete the square: $(x - 3)^2 + 4$.'
+- q: Positive numbers $a$, $b$, $c$ have $a + b + c = 9$. What is the largest value of $abc$?
+  a: '27'
+  why: 'AM-GM: $abc \le \left(\frac{a + b + c}{3}\right)^3 = 27$, at $a = b = c = 3$.'
+polynomials-functions:
+- q: What is the remainder when $x^3 - 2x + 5$ is divided by $x - 2$?
+  a: '9'
+  why: 'Remainder theorem: plug in $x = 2$ to get $8 - 4 + 5$.'
+- q: The polynomial $x^3 + ax + 6$ has $x - 1$ as a factor. What is $a$?
+  a: '-7'
+  why: 'Factor theorem: $1 + a + 6 = 0$.'
+- q: What is the sum of the coefficients of $(2x - 1)^5$ after it is expanded?
+  a: '1'
+  why: 'Plug in $x = 1$: $(2 - 1)^5 = 1$.'
+- q: A function satisfies $f(x) + 2f(-x) = 3x$ for all $x$. What is $f(1)$?
+  a: '-3'
+  why: 'Plug in $x = 1$ and $x = -1$: $f(1) + 2f(-1) = 3$ and $f(-1) + 2f(1) = -3$. Solve the pair.'
+quadratics-vieta:
+- q: Let $r$ and $s$ be the roots of $x^2 - 5x + 3 = 0$. What is $r^2 + s^2$?
+  a: '19'
+  why: $(r + s)^2 - 2rs = 25 - 6$.
+- q: What is the product of the roots of $2x^2 + 6x - 8 = 0$?
+  a: '-4'
+  why: 'Vieta: $\frac{c}{a} = \frac{-8}{2}$.'
+- q: For what positive $k$ does $x^2 + kx + 9 = 0$ have a double root?
+  a: '6'
+  why: The discriminant $k^2 - 36$ must be $0$.
+- q: Let $r$ and $s$ be the roots of $x^2 - 8x + 2 = 0$. What is $\frac1r + \frac1s$?
+  a: '4'
+  why: $\frac{r + s}{rs} = \frac82$.
+- q: The roots of $x^3 - 6x^2 + 11x - 6 = 0$ are $a$, $b$ and $c$. What is $ab + bc + ca$?
+  a: '11'
+  why: 'Vieta for a cubic: $ab + bc + ca$ is the coefficient of $x$, here $11$. (The roots are $1, 2, 3$.)'
+roots-of-unity:
+- q: Let $\omega$ be a cube root of unity other than $1$. What is $1 + \omega + \omega^2$?
+  a: '0'
+  why: $\omega$ is a root of $\frac{x^3 - 1}{x - 1} = x^2 + x + 1$.
+- q: Let $\omega$ be a cube root of unity other than $1$. What is $\omega^{2025}$?
+  a: '1'
+  why: $2025$ is a multiple of $3$, and $\omega^3 = 1$.
+- q: What is the product of all six of the $6$th roots of unity?
+  a: '-1'
+  why: They are the roots of $x^6 - 1$, so by Vieta the product is $(-1)^6 \cdot (-1) = -1$.
+- q: How many of the $12$th roots of unity are primitive, meaning no smaller positive power of them equals $1$?
+  a: '4'
+  why: '$e^{2\pi i k/12}$ is primitive exactly when $\gcd(k, 12) = 1$: $k = 1, 5, 7, 11$.'
+- q: What is $\binom60 + \binom63 + \binom66$?
+  a: '22'
+  why: 'The filter with cube roots of unity picks out every third coefficient. Or just add: $1 + 20 + 1$.'
+sequences-series:
+- q: The arithmetic sequence $3, 7, 11, \dots$ continues. What is its $20$th term?
+  a: '79'
+  why: $a_{20} = 3 + 19 \cdot 4$.
+- q: What is $1 + 2 + 3 + \dots + 50$?
+  a: '1275'
+  why: $\frac{50 \cdot 51}{2}$.
+- q: What is the sum of the infinite geometric series $6 + 3 + \frac32 + \frac34 + \cdots$?
+  a: '12'
+  why: $\frac{a}{1 - r} = \frac{6}{1/2}$.
+- q: What is $\dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \dots + \dfrac{1}{9 \cdot 10}$?
+  a: \frac{9}{10}
+  why: $\frac{1}{k(k+1)} = \frac1k - \frac1{k+1}$ telescopes to $1 - \frac1{10}$.
+- q: What is $1^2 + 2^2 + \dots + 10^2$?
+  a: '385'
+  why: $\frac{n(n+1)(2n+1)}{6} = \frac{10 \cdot 11 \cdot 21}{6}$.
+triangle-basics:
+- q: A right triangle has legs $5$ and $12$. How long is the hypotenuse?
+  a: '13'
+  why: $\sqrt{25 + 144} = 13$.
+- q: In a $30$-$60$-$90$ triangle, the shortest side is $4$. How long is the hypotenuse?
+  a: '8'
+  why: 'The sides are in ratio $1 : \sqrt3 : 2$.'
+- q: A triangle similar to a $3$-$4$-$5$ triangle has hypotenuse $15$. What is its perimeter?
+  a: '36'
+  why: The scale factor is $3$, so the perimeter is $3 \cdot 12$.
+- q: In triangle $ABC$, $AB = 4$, $AC = 6$ and $BC = 5$. The bisector of angle $A$ meets $BC$ at $D$. What is $BD$?
+  a: '2'
+  why: '$BD : DC = 4 : 6$, so $BD = \frac{4}{10} \cdot 5$.'
+- q: Two sides of a triangle are $3$ and $8$. How many whole-number lengths are possible for the third side?
+  a: '5'
+  why: 'The third side is strictly between $8 - 3 = 5$ and $8 + 3 = 11$: $6, 7, 8, 9, 10$.'
+area-techniques:
+- q: Two sides of a triangle are $6$ and $8$, and the angle between them is $30^\circ$. What is the area?
+  a: '12'
+  why: $\frac12 ab \sin C = \frac12 \cdot 6 \cdot 8 \cdot \frac12$.
+- q: What is the area of a triangle with sides $5$, $5$ and $6$?
+  a: '12'
+  why: 'Heron with $s = 8$: $\sqrt{8 \cdot 3 \cdot 3 \cdot 2} = 12$.'
+- q: What is the inradius of a $3$-$4$-$5$ right triangle?
+  a: '1'
+  why: $r = \frac{K}{s} = \frac{6}{6}$.
+- q: 'Triangle $ABC$ has area $48$. Point $D$ is on $BC$ with $BD : DC = 1 : 3$. What is the area of triangle $ABD$?'
+  a: '12'
+  why: Same height from $A$, and $BD$ is $\frac14$ of $BC$.
+circles:
+- q: An inscribed angle cuts off an arc of $100^\circ$. How many degrees is the angle?
+  a: '50'
+  why: An inscribed angle is half its arc.
+- q: A circle has radius $5$, and point $P$ is $13$ from its center. How long is a tangent segment from $P$ to the circle?
+  a: '12'
+  why: 'The radius meets the tangent at a right angle: $\sqrt{13^2 - 5^2}$.'
+- q: Chords $AB$ and $CD$ of a circle cross at $P$, with $AP = 4$, $PB = 6$ and $CP = 3$. What is $PD$?
+  a: '8'
+  why: 'Power of a point: $AP \cdot PB = CP \cdot PD$.'
+- q: From a point $P$ outside a circle, a line meets the circle at $A$ and then $B$, with $PA = 4$ and $PB = 9$. How long is a tangent segment from $P$?
+  a: '6'
+  why: $t^2 = PA \cdot PB = 36$.
+- q: A right triangle has hypotenuse $10$. What is the radius of the circle through its three vertices?
+  a: '5'
+  why: The hypotenuse is a diameter.
+coordinate-geometry:
+- q: The midpoint of $(2, 5)$ and $(8, -1)$ is $(a, b)$. What is $a + b$?
+  a: '7'
+  why: The midpoint is $(5, 2)$.
+- q: What is the slope of the line through $(1, 2)$ and $(4, 11)$?
+  a: '3'
+  why: $\frac{11 - 2}{4 - 1}$.
+- q: What is the area of the triangle with vertices $(0, 0)$, $(4, 0)$ and $(1, 3)$?
+  a: '6'
+  why: Base $4$ along the $x$-axis, height $3$.
+- q: What is the distance from the origin to the line $3x + 4y = 20$?
+  a: '4'
+  why: $\frac{|0 + 0 - 20|}{\sqrt{9 + 16}} = \frac{20}{5}$.
+- q: What is the radius of the circle $x^2 + y^2 - 6x + 8y = 0$?
+  a: '5'
+  why: 'Complete the squares: $(x - 3)^2 + (y + 4)^2 = 25$.'
+trigonometry:
+- q: In triangle $ABC$, $a = 3$, $b = 5$ and angle $C = 120^\circ$. What is $c$?
+  a: '7'
+  why: $c^2 = 9 + 25 - 2 \cdot 15 \cos 120^\circ = 34 + 15 = 49$.
+- q: An acute angle $\theta$ has $\sin\theta = \frac35$. What is $\tan\theta$?
+  a: \frac{3}{4}
+  why: $\cos\theta = \frac45$, so $\tan\theta = \frac{3/5}{4/5}$.
+- q: An acute angle $\theta$ has $\sin\theta = \frac35$. What is $\sin 2\theta$?
+  a: \frac{24}{25}
+  why: $2\sin\theta\cos\theta = 2 \cdot \frac35 \cdot \frac45$.
+- q: In triangle $ABC$, $\angle A = 30^\circ$ and $BC = 4$. What is the radius of the circle through $A$, $B$ and $C$?
+  a: '4'
+  why: 'Law of sines: $\frac{a}{\sin A} = 2R$, so $2R = \frac{4}{1/2} = 8$.'
+- q: Two sides of a triangle are $6$ and $10$, with a $150^\circ$ angle between them. What is the area?
+  a: '15'
+  why: $\frac12 \cdot 6 \cdot 10 \cdot \sin 150^\circ = 30 \cdot \frac12$.
+three-d-geometry:
+- q: A cube has edge length $3$. What is the square of the length of its space diagonal?
+  a: '27'
+  why: $3^2 + 3^2 + 3^2$.
+- q: A box measures $2$ by $3$ by $6$. How long is its space diagonal?
+  a: '7'
+  why: $\sqrt{4 + 9 + 36} = \sqrt{49}$.
+- q: A cylinder has radius $3$ and height $4$. Its volume is $k\pi$. What is $k$?
+  a: '36'
+  why: $\pi r^2 h = \pi \cdot 9 \cdot 4$.
+- q: A cone has base radius $3$ and height $4$. What is its slant height?
+  a: '5'
+  why: The radius, height and slant height form a right triangle.
+- q: A sphere has radius $2$. Its surface area is $k\pi$. What is $k$?
+  a: '16'
+  why: $4\pi r^2 = 16\pi$.
+mass-points-ceva:
+- q: The medians of a triangle meet at $G$. One median, from $A$ to the midpoint $M$ of $BC$, has length $9$. What is $AG$?
+  a: '6'
+  why: 'The centroid splits each median $2 : 1$, so $AG = \frac23 \cdot 9$.'
+- q: Cevians $AD$, $BE$, $CF$ of triangle $ABC$ meet at one point, with $\frac{BD}{DC} = 1$ and $\frac{CE}{EA} = 2$. What is $\frac{AF}{FB}$?
+  a: \frac{1}{2}
+  why: 'Ceva: $\frac{AF}{FB} \cdot 1 \cdot 2 = 1$.'
+- q: 'In triangle $ABC$, $D$ is the midpoint of $BC$, and $E$ is on $AC$ with $AE : EC = 2 : 1$. Segments $AD$ and $BE$ meet at $P$. What is $\frac{AP}{PD}$?'
+  a: '4'
+  why: 'Masses $1$ at $B$ and $C$, so $D$ has $2$. For $AE : EC = 2 : 1$, $A$ gets $\frac12$. Then $\frac{AP}{PD} = \frac{2}{1/2}$.'
+- q: 'Point $D$ is on side $BC$ of triangle $ABC$ with $BD : DC = 3 : 2$. If masses are placed so that $D$ is the balance point of $B$ and $C$, and $B$ has mass $2$, what mass does $C$ have?'
+  a: '3'
+  why: 'The masses are in the reverse ratio of the lengths: $m_B \cdot BD = m_C \cdot DC$, so $2 \cdot 3 = m_C \cdot 2$.'
+primes-divisors:
+- q: How many positive divisors does $72$ have?
+  a: '12'
+  why: $72 = 2^3 \cdot 3^2$, so $(3 + 1)(2 + 1) = 12$.
+- q: What is the sum of the positive divisors of $12$?
+  a: '28'
+  why: $(1 + 2 + 4)(1 + 3) = 28$.
+- q: How many zeros does $50!$ end with?
+  a: '12'
+  why: 'Count factors of $5$: $\lfloor 50/5 \rfloor + \lfloor 50/25 \rfloor = 10 + 2$.'
+- q: What is the largest prime factor of $221$?
+  a: '17'
+  why: $221 = 13 \cdot 17$. You only need to test primes up to $\sqrt{221} < 15$.
+- q: What is the largest $k$ such that $2^k$ divides $20!$?
+  a: '18'
+  why: 'Legendre: $10 + 5 + 2 + 1 = 18$.'
+gcd-lcm:
+- q: What is $\gcd(84, 120)$?
+  a: '12'
+  why: '$84 = 2^2 \cdot 3 \cdot 7$ and $120 = 2^3 \cdot 3 \cdot 5$. Take the smaller powers: $2^2 \cdot 3$.'
+- q: What is $\operatorname{lcm}(12, 18)$?
+  a: '36'
+  why: $\frac{12 \cdot 18}{\gcd(12, 18)} = \frac{216}{6}$.
+- q: Two positive integers have gcd $6$ and lcm $90$. One of them is $18$. What is the other?
+  a: '30'
+  why: $\gcd \cdot \operatorname{lcm} = ab$, so the other is $\frac{6 \cdot 90}{18}$.
+- q: What is $\gcd(1001, 777)$?
+  a: '7'
+  why: 'Euclid: $\gcd(1001, 777) = \gcd(777, 224) = \gcd(224, 105) = \gcd(105, 14) = \gcd(14, 7) = 7$.'
+- q: As $n$ ranges over the positive integers, what is the largest possible value of $\gcd(n^2 + 1, n + 1)$?
+  a: '2'
+  why: $\gcd(n^2 + 1, n + 1) = \gcd(2, n + 1)$, which is $2$ for odd $n$.
+modular-arithmetic:
+- q: What is the remainder when $2026$ is divided by $7$?
+  a: '3'
+  why: $7 \cdot 289 = 2023$.
+- q: What is the units digit of $7^{10}$?
+  a: '9'
+  why: Units digits of powers of $7$ cycle $7, 9, 3, 1$. Since $10 \equiv 2 \pmod 4$, it is the second one.
+- q: What number $x$ with $0 \le x < 11$ satisfies $3x \equiv 1 \pmod{11}$?
+  a: '4'
+  why: $3 \cdot 4 = 12 \equiv 1$, so $4$ is the inverse of $3$ mod $11$.
+- q: What is the smallest positive integer that leaves remainder $1$ when divided by $4$ and remainder $2$ when divided by $5$?
+  a: '17'
+  why: List $2, 7, 12, 17$ (remainder $2$ mod $5$) until one is $1$ mod $4$.
+- q: What is the remainder when $123456789$ is divided by $9$?
+  a: '0'
+  why: A number is congruent to its digit sum mod $9$, and $1 + 2 + \dots + 9 = 45$.
+fermat-euler:
+- q: What is $\varphi(36)$, the number of integers from $1$ to $36$ that share no factor with $36$?
+  a: '12'
+  why: $36 \cdot \frac12 \cdot \frac23 = 12$.
+- q: What is the remainder when $2^{100}$ is divided by $101$?
+  a: '1'
+  why: $101$ is prime, so Fermat gives $2^{100} \equiv 1$.
+- q: What is the remainder when $3^{50}$ is divided by $7$?
+  a: '2'
+  why: $3^6 \equiv 1 \pmod 7$ and $50 = 6 \cdot 8 + 2$, so $3^{50} \equiv 9 \equiv 2$.
+- q: What is the units digit of $9^{2025}$?
+  a: '9'
+  why: Powers of $9$ end in $9, 1, 9, 1, \dots$, and $2025$ is odd.
+- q: What is the remainder when $10!$ is divided by $11$?
+  a: '10'
+  why: 'Wilson''s theorem: $(p - 1)! \equiv -1 \pmod p$.'
+diophantine-equations:
+- q: How many pairs of positive integers $(x, y)$ satisfy $2x + 5y = 30$?
+  a: '2'
+  why: '$5y$ must be even, so $y$ is even: $y = 2$ or $4$, giving $(10, 2)$ and $(5, 4)$.'
+- q: How many pairs of positive integers $(x, y)$ satisfy $xy - 2x - 3y = 0$?
+  a: '4'
+  why: 'Add $6$ to both sides: $(x - 3)(y - 2) = 6$. Only the four positive factor pairs work.'
+- q: How many pairs of positive integers $(x, y)$ satisfy $x^2 - y^2 = 15$?
+  a: '2'
+  why: $(x - y)(x + y) = 15 = 1 \cdot 15 = 3 \cdot 5$, giving $(8, 7)$ and $(4, 1)$.
+- q: How many pairs of integers $(x, y)$ satisfy $x^2 = 4y + 3$?
+  a: '0'
+  why: Squares are $0$ or $1$ mod $4$, but $4y + 3 \equiv 3$.
+bases:
+- q: What is $1011_2$ in base $10$?
+  a: '11'
+  why: $8 + 0 + 2 + 1$.
+- q: What is $123_4$ in base $10$?
+  a: '27'
+  why: $1 \cdot 16 + 2 \cdot 4 + 3$.
+- q: When $100$ is written in base $5$, what is the sum of its digits?
+  a: '4'
+  why: $100 = 4 \cdot 25$, so it is $400_5$.
+- q: In some base $b$, the number $25_b$ equals $17$ in base $10$. What is $b$?
+  a: '6'
+  why: $2b + 5 = 17$.
+- q: How many digits does $255$ have in base $2$?
+  a: '8'
+  why: $255 = 2^8 - 1 = 11111111_2$.
+orders-lte:
+- q: What is the order of $2$ modulo $7$, the smallest $n \ge 1$ with $2^n \equiv 1 \pmod 7$?
+  a: '3'
+  why: $2^3 = 8 \equiv 1$.
+- q: What is the order of $3$ modulo $7$?
+  a: '6'
+  why: '$3, 2, 6, 4, 5, 1$: the first $1$ is at $n = 6$. The order always divides $p - 1 = 6$.'
+- q: What is the largest $k$ such that $3^k$ divides $4^9 - 1$?
+  a: '3'
+  why: 'LTE: $v_3(4 - 1) + v_3(9) = 1 + 2$.'
+- q: What is the largest $k$ such that $2^k$ divides $5^8 - 1$?
+  a: '5'
+  why: 'LTE for $p = 2$: $v_2(5 - 1) + v_2(5 + 1) + v_2(8) - 1 = 2 + 1 + 3 - 1$.'
+- q: What is the smallest $n \ge 1$ such that $37$ divides $10^n - 1$?
+  a: '3'
+  why: $999 = 27 \cdot 37$. This is why $\frac1{37} = 0.\overline{027}$ repeats every $3$ digits.

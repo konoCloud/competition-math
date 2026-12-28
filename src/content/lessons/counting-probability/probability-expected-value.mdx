@@ -44,15 +44,17 @@ If each try succeeds with probability $p$, the expected number of tries until th
 
 ## Worked example
 
-> Two fair dice are rolled. What is the expected value of the larger of the two numbers?
+> A fair die is rolled three times. What is the expected number of different numbers that appear?
 
-Find how often each maximum occurs. The maximum is at most $k$ when both dice are at most $k$: $k^2$ outcomes. So the maximum is exactly $k$ in $k^2 - (k-1)^2 = 2k - 1$ outcomes. Then
+Counting the cases directly (all the same, two the same, all different) works, but linearity of expectation is quicker. For each face $j = 1, \dots, 6$, let $X_j = 1$ if $j$ appears at least once and $0$ otherwise. The number of different values is $X_1 + \dots + X_6$.
+
+Each face is missed by all three rolls with probability $\left(\frac56\right)^3 = \frac{125}{216}$, so $E[X_j] = 1 - \frac{125}{216} = \frac{91}{216}$. Adding six of these:
 
 $$
-E = \frac{1}{36}\sum_{k=1}^{6} k(2k - 1) = \frac{1 + 6 + 15 + 28 + 45 + 66}{36} = \boxed{\frac{161}{36}} \approx 4.47.
+E = 6 \cdot \frac{91}{216} = \boxed{\frac{91}{36}} \approx 2.53.
 $$
 
-Counting "at most $k$" first and subtracting is often easier than counting "exactly $k$" directly.
+The $X_j$ are not independent, but linearity of expectation doesn't need independence. That is what makes indicator variables so useful.
 
 ## Common traps
 

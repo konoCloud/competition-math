@@ -41,15 +41,17 @@ Placing a cube or box on axes, with one corner at the origin, turns distances an
 
 ## Worked example
 
-> Find the volume of a regular tetrahedron with edge length $6$.
+> A cube has edge length $4$. The centers of its six faces are the vertices of an octahedron. Find the volume of the octahedron.
 
-The base is an equilateral triangle with area $\frac{\sqrt3}{4} \cdot 36 = 9\sqrt3$. The top vertex sits above the base's center, which is $\frac{2}{3}$ of the way down a median. The median has length $3\sqrt3$, so that distance is $2\sqrt3$. The height is
+Put the cube's center at the origin. The face centers are $(\pm 2, 0, 0)$, $(0, \pm 2, 0)$ and $(0, 0, \pm 2)$. The four face centers with $z = 0$ form a square, and the octahedron is two square pyramids glued along it.
+
+The square has diagonals of length $4$, so its area is $\frac12 \cdot 4 \cdot 4 = 8$. Each pyramid has height $2$ (from the square up to $(0, 0, 2)$). So
 
 $$
-h = \sqrt{6^2 - (2\sqrt3)^2} = \sqrt{24} = 2\sqrt6.
+V = 2 \cdot \frac13 \cdot 8 \cdot 2 = \boxed{\frac{32}{3}}.
 $$
 
-So $V = \frac13 \cdot 9\sqrt3 \cdot 2\sqrt6 = 6\sqrt{18} = \boxed{18\sqrt2}$. This matches the formula $V = \frac{s^3}{6\sqrt2}$ with $s = 6$.
+That is $\frac16$ of the cube's volume $64$. Splitting an unfamiliar solid into pyramids, with coordinates to find the pieces, works for most AMC 3D problems.
 
 ## Common traps
 

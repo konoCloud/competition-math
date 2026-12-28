@@ -58,21 +58,23 @@ $x^n - 1 = \prod_{k=0}^{n-1}(x - \omega^k)$, and $x^2 + x + 1$ divides a polynom
 
 ## Worked example
 
-> Let $\omega = e^{2\pi i/7}$. Compute $(2 - \omega)(2 - \omega^2)(2 - \omega^3)\cdots(2 - \omega^6)$.
+> Let $\omega = e^{2\pi i/5}$. Compute $(1 + \omega)(1 + \omega^2)(1 + \omega^3)(1 + \omega^4)$.
 
-The seventh roots of unity are $1, \omega, \dots, \omega^6$, so
-
-$$
-x^7 - 1 = (x - 1)(x - \omega)(x - \omega^2)\cdots(x - \omega^6).
-$$
-
-Divide by $x - 1$: $(x - \omega)\cdots(x - \omega^6) = x^6 + x^5 + \dots + x + 1$. Now set $x = 2$:
+The fifth roots of unity are $1, \omega, \omega^2, \omega^3, \omega^4$, so
 
 $$
-\prod_{k=1}^{6}(2 - \omega^k) = 2^6 + 2^5 + \dots + 1 = 2^7 - 1 = \boxed{127}.
+x^5 - 1 = (x - 1)(x - \omega)(x - \omega^2)(x - \omega^3)(x - \omega^4).
 $$
 
-Turning a product over roots into a polynomial evaluated at one point is the main trick of this lesson.
+Divide by $x - 1$: $(x - \omega)(x - \omega^2)(x - \omega^3)(x - \omega^4) = x^4 + x^3 + x^2 + x + 1$. We want factors $1 + \omega^k = -(-1 - \omega^k)$, so set $x = -1$:
+
+$$
+\prod_{k=1}^{4}(-1 - \omega^k) = 1 - 1 + 1 - 1 + 1 = 1.
+$$
+
+There are four factors, and $(-1)^4 = 1$, so $\prod_{k=1}^{4}(1 + \omega^k) = \boxed{1}$.
+
+Turning a product over roots into a polynomial evaluated at one point is the main trick of this lesson. Watch the sign: each factor $x - \omega^k$ at $x = -1$ is the negative of what we wanted.
 
 ## Common traps
 

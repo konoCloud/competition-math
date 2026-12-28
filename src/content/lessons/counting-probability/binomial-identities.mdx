@@ -59,14 +59,13 @@ $\binom{n}{k}$ is odd exactly when every binary digit of $k$ is at most the matc
 
 ## Worked example
 
-> Compute $\displaystyle\sum_{k=0}^{10} k\binom{10}{k}$.
+> Compute $\dbinom33 + \dbinom43 + \dbinom53 + \dots + \dbinom{10}{3}$.
 
-Count one thing two ways: from $10$ people, choose a committee of any size and a chair from inside the committee.
+Count one thing two ways: the number of $4$-element subsets of $\{1, 2, \dots, 11\}$, which is $\binom{11}{4}$.
 
-- **By committee size.** A committee of $k$ people can be chosen in $\binom{10}{k}$ ways, and the chair in $k$ ways. That gives the sum.
-- **Chair first.** Choose the chair ($10$ ways), then decide for each of the other $9$ people whether they join ($2^9$ ways).
+- **By the largest element.** If the largest element is $m + 1$, the other three come from $\{1, \dots, m\}$, in $\binom{m}{3}$ ways. The largest element ranges from $4$ to $11$, so $m$ runs from $3$ to $10$. That gives the sum.
 
-So the sum is $10 \cdot 2^9 = \boxed{5120}$. You can also get this by differentiating $(1+x)^{10}$ and setting $x = 1$, but the counting argument needs no calculus.
+So the sum is $\binom{11}{4} = \boxed{330}$. This is the hockey stick identity, $\sum_{m=r}^{n}\binom{m}{r} = \binom{n+1}{r+1}$. Adding $\binom{3}{3}$ and $\binom43$ gives $\binom44 + \binom43 = \binom54$, and Pascal's rule keeps climbing like that up the "stick".
 
 ## Common traps
 

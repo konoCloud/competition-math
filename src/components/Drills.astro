@@ -1,0 +1,103 @@
+---
+// Short drill problems at the end of a lesson: type an answer, check it, or reveal it.
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { mdInline } from '../lib/markdown';
+interface Props { lesson: string }
+const { lesson } = Astro.props;
+type Drill = { q: string; a: string; why: string };
+const all: Record<string, Drill[]> = parse(readFileSync('src/data/drills.yaml', 'utf8'));
+const items = all[lesson] ?? [];
+// Answers are integers or \frac{a}{b}, possibly negative.
+const value = (a: string) => {
+  const m = a.match(/^(-?)\\frac\{(\d+)\}\{(\d+)\}$/);
+  return m ? (m[1] ? -1 : 1) * Number(m[2]) / Number(m[3]) : Number(a);
+};
+const rendered = await Promise.all(items.map(async (d, i) => ({
+  key: `${lesson}#${i + 1}`,
+  q: await mdInline(d.q),
+  a: await mdInline(`$${d.a}$`),
+  why: await mdInline(d.why),
+  v: Buffer.from(String(value(d.a))).toString('base64'),
+})));
+---
+{rendered.length > 0 && (
+  <section class="drills" aria-labelledby="drills-h">
+    <h2 id="drills-h">Drill problems</h2>
+    <p class="muted">Quick problems that use this lesson's ideas directly. Type a whole number, a negative number or a fraction like <code>3/4</code>. <span class="drill-count"></span></p>
+    <ol>
+      {rendered.map((d) => (
+        <li class="drill" data-key={d.key} data-v={d.v}>
+          <p class="q" set:html={d.q} />
+          <form class="row" autocomplete="off">
+            <input type="text" aria-label="Your answer" placeholder="Answer" />
+            <button type="submit">Check</button>
+            <span class="fb" role="status"></span>
+          </form>
+          <details>
+            <summary>Show answer</summary>
+            <p><strong set:html={d.a} />. <span set:html={d.why} /></p>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style>
+  .drills { margin-top: 2.5rem; }
+  .drills ol { padding-left: 1.4rem; display: grid; gap: 0.9rem; }
+  .drill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 1rem; }
+  .drill.done { border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
+  .q { margin: 0 0 0.5rem; }
+  .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .row input { font: inherit; font-family: var(--mono); width: 9ch; padding: 0.25rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+  .fb { font-weight: 600; font-size: 0.9rem; }
+  .fb.right { color: var(--good); }
+  .fb.wrong { color: var(--bad); }
+  details { margin-top: 0.4rem; }
+  details > summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+  details p { margin: 0.3rem 0 0; }
+</style>
+
+<script>
+  const KEY = 'cm-drills';
+  const load = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  const parseAnswer = (s: string) => {
+    const t = s.replace(/\s+/g, '').replace(/\u2212/g, '-');
+    if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+    const m = t.match(/^(-?\d+)\/(-?\d+)$/);
+    return m && Number(m[2]) !== 0 ? Number(m[1]) / Number(m[2]) : NaN;
+  };
+  const section = document.querySelector('.drills');
+  if (section) {
+    const drills = [...section.querySelectorAll<HTMLElement>('.drill')];
+    const count = section.querySelector('.drill-count')!;
+    const refresh = () => {
+      const done = load();
+      drills.forEach((d) => d.classList.toggle('done', !!done[d.dataset.key!]));
+      const n = drills.filter((d) => done[d.dataset.key!]).length;
+      count.textContent = n ? `You've solved ${n} of ${drills.length}.` : '';
+    };
+    refresh();
+    drills.forEach((d) => {
+      const v = Number(atob(d.dataset.v!));
+      const form = d.querySelector('form')!;
+      const fb = d.querySelector('.fb')!;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const g = parseAnswer(form.querySelector('input')!.value);
+        if (Number.isNaN(g)) { fb.textContent = 'Enter a number like 12, -3 or 3/4.'; fb.className = 'fb'; return; }
+        const right = Math.abs(g - v) < 1e-9 * Math.max(1, Math.abs(v));
+        fb.textContent = right ? 'Correct!' : 'Not quite. Try again.';
+        fb.className = `fb ${right ? 'right' : 'wrong'}`;
+        if (right) {
+          const done = load();
+          done[d.dataset.key!] = Date.now();
+          localStorage.setItem(KEY, JSON.stringify(done));
+          refresh();
+        }
+      });
+    });
+  }
+</script>

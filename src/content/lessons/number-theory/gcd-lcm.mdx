@@ -48,15 +48,17 @@ There are integers $u$ and $v$ with $au + bv = \gcd(a, b)$. Running the Euclidea
 
 ## Worked example
 
-> How many pairs of positive integers $a < b$ have $\gcd(a, b) = 12$ and $\operatorname{lcm}(a, b) = 360$?
+> As $n$ ranges over the positive integers, what is the largest possible value of $\gcd(11n + 3,\ 6n + 1)$?
 
-Write $a = 12m$ and $b = 12n$ with $\gcd(m, n) = 1$. Then $\operatorname{lcm}(a, b) = 12mn = 360$, so $mn = 30$. Since $30 = 2 \cdot 3 \cdot 5$ and $m, n$ share no prime, each prime goes entirely to $m$ or to $n$:
+Run the Euclidean algorithm on the expressions, subtracting one from the other:
 
 $$
-(m, n) = (1, 30),\ (2, 15),\ (3, 10),\ (5, 6).
+\gcd(11n + 3, 6n + 1) = \gcd(5n + 2, 6n + 1) = \gcd(5n + 2, n - 1) = \gcd(7, n - 1).
 $$
 
-That is $\boxed{4}$ pairs, from $(12, 360)$ to $(60, 72)$.
+The last step uses $5n + 2 - 5(n - 1) = 7$. So the gcd is $7$ when $7$ divides $n - 1$, and $1$ otherwise. The largest value is $\boxed{7}$, reached for example at $n = 8$: $\gcd(91, 49) = 7$.
+
+Any common divisor of two expressions also divides every combination of them, so keep subtracting until a constant appears.
 
 ## Common traps
 

@@ -56,17 +56,21 @@ $$
 
 ## Worked example
 
-> Compute $\displaystyle\sum_{k=1}^{48} \frac{1}{\sqrt{k} + \sqrt{k+1}}$.
+> Compute $\displaystyle\sum_{k=1}^{20} \frac{1}{k(k+2)}$.
 
-Rationalize each term by multiplying by $\sqrt{k+1} - \sqrt{k}$:
+Split each term with partial fractions:
 
 $$
-\frac{1}{\sqrt{k} + \sqrt{k+1}} = \frac{\sqrt{k+1} - \sqrt{k}}{(k+1) - k} = \sqrt{k+1} - \sqrt{k}.
+\frac{1}{k(k+2)} = \frac12\left(\frac1k - \frac1{k+2}\right).
 $$
 
-The sum telescopes: $(\sqrt2 - \sqrt1) + (\sqrt3 - \sqrt2) + \dots + (\sqrt{49} - \sqrt{48}) = \sqrt{49} - 1 = \boxed{6}$.
+Write out the differences: $\left(\frac11 - \frac13\right) + \left(\frac12 - \frac14\right) + \left(\frac13 - \frac15\right) + \dots + \left(\frac1{20} - \frac1{22}\right)$. Each $-\frac1m$ cancels with a $+\frac1m$ two terms later. What survives is the first two positive terms and the last two negative terms:
 
-When a sum has no closed form term by term, try to write each term as a difference $f(k+1) - f(k)$.
+$$
+\frac12\left(1 + \frac12 - \frac1{21} - \frac1{22}\right) = \frac12 \cdot \frac{462 + 231 - 22 - 21}{462} = \boxed{\frac{325}{462}}.
+$$
+
+When a sum has no closed form term by term, try to write each term as a difference $f(k) - f(k+j)$. Then list the first and last few terms to see exactly what is left.
 
 ## Common traps
 

@@ -48,17 +48,17 @@ An inequality is only useful for finding a minimum if equality can actually happ
 
 ## Worked example
 
-> Positive reals $a$ and $b$ satisfy $a + b = 1$. Find the minimum of $\dfrac1a + \dfrac4b$.
+> Real numbers $x$ and $y$ satisfy $3x + 4y = 10$. Find the smallest possible value of $x^2 + y^2$.
 
-Multiply by $a + b = 1$, which changes nothing, and apply Cauchy-Schwarz:
+Cauchy-Schwarz says $(3x + 4y)^2 \le (3^2 + 4^2)(x^2 + y^2)$. So
 
 $$
-\left(\frac1a + \frac4b\right)(a + b) \ge \left(1 + 2\right)^2 = 9.
+100 \le 25(x^2 + y^2), \qquad x^2 + y^2 \ge 4.
 $$
 
-Equality needs $\frac{1/\sqrt a}{\sqrt a} = \frac{2/\sqrt b}{\sqrt b}$, so $b = 2a$. With $a + b = 1$ that is $a = \tfrac13$, $b = \tfrac23$, and indeed $3 + 6 = 9$. The minimum is $\boxed{9}$.
+Equality needs $(x, y)$ proportional to $(3, 4)$: $x = 3t$, $y = 4t$ with $9t + 16t = 10$, so $t = \frac25$ and $(x, y) = \left(\frac65, \frac85\right)$. Indeed $\frac{36 + 64}{25} = 4$. The minimum is $\boxed{4}$.
 
-A tempting wrong answer: AM-GM gives $\frac1a + \frac4b \ge \frac{4}{\sqrt{ab}}$ and $ab \le \frac14$, so the sum is at least $8$. But the first step needs $\frac1a = \frac4b$ and the second needs $a = b$. They can't both hold, so $8$ is never reached.
+The geometric picture agrees: $x^2 + y^2$ is the squared distance from the origin to a point on the line $3x + 4y = 10$, and that distance is $\frac{10}{5} = 2$.
 
 ## Common traps
 

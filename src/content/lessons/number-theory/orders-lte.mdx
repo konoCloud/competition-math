@@ -54,15 +54,17 @@ LTE fails when $p \nmid a - b$. For instance, $3 \nmid 2 - 1$, so the formula sa
 
 ## Worked example
 
-> What is the largest power of $2$ that divides $3^{64} - 1$?
+> What is the largest power of $7$ that divides $2^{42} - 1$?
 
-Use lifting the exponent for $p = 2$ (with $x = 3$, $y = 1$ odd and $n$ even):
+Lifting the exponent needs $7 \mid x - y$, and $7 \nmid 2 - 1$. So first use the order: $2^3 = 8 \equiv 1 \pmod 7$. Write $2^{42} - 1 = 8^{14} - 1$. Now $7 \mid 8 - 1$, so LTE for odd $p$ applies:
 
 $$
-v_2(3^{n} - 1) = v_2(3 - 1) + v_2(3 + 1) + v_2(n) - 1 = 1 + 2 + 6 - 1 = 8.
+v_7(8^{14} - 1) = v_7(8 - 1) + v_7(14) = 1 + 1 = 2.
 $$
 
-So $2^{\boxed{8}}$ is the answer. You can confirm it by factoring: $3^{64} - 1 = (3 - 1)(3 + 1)(3^2 + 1)(3^4 + 1)\cdots(3^{32} + 1)$. The factors contribute $2^1$, $2^2$, and then one $2$ each from the five factors $3^{2^k} + 1$, for $1 + 2 + 5 = 8$.
+So $7^{\boxed{2}}$ is the answer. Check: $2^{42} - 1 = 4398046511103 = 49 \cdot 89756051247$, and $89756051247$ is not a multiple of $7$.
+
+Find the order first to get a base that is $1 \bmod p$, then lift the exponent.
 
 ## Common traps
 

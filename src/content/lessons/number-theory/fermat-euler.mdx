@@ -56,17 +56,17 @@ For a prime $p$, $(p-1)! \equiv -1 \pmod p$.
 
 ## Worked example
 
-> Find the last two digits of $7^{2026}$.
+> Find the last two digits of $13^{402}$.
 
-We want $7^{2026} \bmod 100$. Euler's theorem gives $7^{40} \equiv 1$, but small powers are faster here:
+We want $13^{402} \bmod 100$. Since $\gcd(13, 100) = 1$, Euler's theorem gives $13^{40} \equiv 1 \pmod{100}$, because $\varphi(100) = 100 \cdot \frac12 \cdot \frac45 = 40$.
+
+Since $402 = 40 \cdot 10 + 2$, we get
 
 $$
-7^2 = 49, \qquad 7^4 = 2401 \equiv 1 \pmod{100}.
+13^{402} = \left(13^{40}\right)^{10} \cdot 13^2 \equiv 169 \equiv 69 \pmod{100}.
 $$
 
-Since $2026 = 4 \cdot 506 + 2$, we get $7^{2026} \equiv 7^2 = 49$. The last two digits are $\boxed{49}$.
-
-Euler's theorem guarantees a period dividing $\varphi(n)$. The actual period (the order) can be much smaller, so try a few powers first.
+The last two digits are $\boxed{69}$. Euler's theorem guarantees a period dividing $\varphi(n)$. The actual period (the order) can be smaller, so if the exponent is awkward, try a few small powers first.
 
 ## Common traps
 

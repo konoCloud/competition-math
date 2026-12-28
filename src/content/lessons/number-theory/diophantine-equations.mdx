@@ -46,13 +46,13 @@ If any solution would lead to a strictly smaller positive solution, there can be
 
 ## Worked example
 
-> How many pairs of nonnegative integers $(x, y)$ satisfy $3x + 5y = 100$?
+> Find all pairs of positive integers $(x, y)$ with $7x + 11y = 100$.
 
-For $x$ to be an integer, $100 - 5y$ must be divisible by $3$. Since $100 \equiv 1$ and $5 \equiv 2 \pmod 3$, we need $2y \equiv 1$, so $y \equiv 2 \pmod 3$.
+For $x$ to be an integer, $100 - 11y$ must be divisible by $7$. Since $100 \equiv 2$ and $11 \equiv 4 \pmod 7$, we need $4y \equiv 2$. Multiplying by $2$ (the inverse of $4$ mod $7$) gives $y \equiv 4 \pmod 7$.
 
-Also $5y \le 100$, so $0 \le y \le 20$. The values are $y = 2, 5, 8, 11, 14, 17, 20$, with $x = 30, 25, 20, 15, 10, 5, 0$. That is $\boxed{7}$ pairs.
+Also $11y < 100$, so $y \le 9$. The only value is $y = 4$, giving $x = \frac{100 - 44}{7} = 8$. The only pair is $\boxed{(8, 4)}$.
 
-Notice the pattern: $y$ goes up by $3$ while $x$ goes down by $5$. Once you have one solution, all others come in steps of the other coefficient (divided by the gcd).
+In general, once you have one solution of $ax + by = c$, the others come from adding $\frac{b}{g}$ to $x$ and subtracting $\frac{a}{g}$ from $y$, where $g = \gcd(a, b)$. Here the next one, $(19, -3)$, is no longer positive.
 
 ## Common traps
 

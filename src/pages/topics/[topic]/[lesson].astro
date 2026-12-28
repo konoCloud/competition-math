@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { getTopic } from '../../../data/topics';
 import { allProblems } from '../../../lib/problems';
+import Drills from '../../../components/Drills.astro';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
@@ -26,6 +27,7 @@ const hasSheet = allProblems().some((p) => p.topic === topic.slug && p.lesson ==
   <h1>{entry.data.title}</h1>
   <p class="muted">{entry.data.summary}</p>
   <article class="prose"><Content /></article>
+  <Drills lesson={slug!} />
   <nav class="lesson-nav">
     <a class="btn primary" href={u(`/topics/${topic.slug}/?lesson=${entry.id.split('/').pop()}#practice`)}>Practice this lesson</a>
  {hasSheet && <a class="btn" href={u(`/print/${topic.slug}/${slug}/`)}>Printable worksheet</a>}

@@ -49,5 +49,22 @@ for (const f of readdirSync('src/data/problems').filter((f) => f.endsWith('.yaml
     if (!ok) failed++;
   }
 }
-console.log(`\n${total} problems, ${failed} failed, ${missing} without a checker`);
+// Lesson drills: short type-in answers, each a number written in LaTeX.
+let drills = 0;
+for (const [lesson, items] of Object.entries(parse(readFileSync('src/data/drills.yaml', 'utf8')))) {
+  items.forEach((d, i) => {
+    drills++;
+    const key = `${lesson}#${i + 1}`;
+    const check = checks[key];
+    if (!check) { console.log(`MISSING  drill ${key}: no checker`); missing++; return; }
+    const stored = toNumber(d.a);
+    if (Number.isNaN(stored)) { console.log(`FAIL     drill ${key}: could not read answer ${d.a}`); failed++; return; }
+    let truth;
+    try { truth = Number(check()); } catch (e) { console.log(`FAIL     drill ${key}: checker crashed: ${e.message}`); failed++; return; }
+    const ok = close(stored, truth);
+    console.log(`${ok ? 'ok      ' : 'FAIL    '} drill ${key}: stored ${+stored.toFixed(6)}, computed ${+truth.toFixed(6)}`);
+    if (!ok) failed++;
+  });
+}
+console.log(`\n${total} problems and ${drills} drills, ${failed} failed, ${missing} without a checker`);
 process.exit(failed || missing ? 1 : 0);
