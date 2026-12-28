@@ -168,7 +168,7 @@ export default {
   'al-115': () => { let s = 0; for (let n = 1; n < 200; n++) s += (n * n) / 2 ** n; return Math.round(s * 1e9) / 1e9; },
   'al-116': () => Math.log(81) / Math.log(3) + Math.log2(1 / 8),
   'al-117': () => (Math.log(5) / Math.log(3)) * (Math.log(27) / Math.log(5)),
-  'al-118': () => { for (let x = 1.0001; x < 10; x += 0.0001) if (Math.abs(Math.log2(x + 1) + Math.log2(x - 1) - 3) < 1e-3) return Math.round(x * 1000) / 1000; },
+  'al-118': () => { let lo = 1.000001, hi = 10; const f = (x) => Math.log2(x + 1) + Math.log2(x - 1) - 3; for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (f(mid) < 0) lo = mid; else hi = mid; } return lo; },
   'al-119': () => range(1, 999).filter((n) => Math.floor(Math.log2(n) + 1e-12) % 2 === 0).length,
   'al-120': () => { for (let x = 2; x < 81; x++) { if (81 % x) continue; const y = 81 / x; if (y <= 1) continue; const t = Math.log(y) / Math.log(x); if (close(t + 1 / t, 10 / 3)) return x + y; } },
   'al-121': () => { let m = Infinity; for (let x = -10; x <= 10; x += 0.001) m = Math.min(m, x * x - 6 * x + 14); return Math.round(m * 1e4) / 1e4; },
