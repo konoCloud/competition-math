@@ -1,4 +1,4 @@
-import { range, close } from './_lib.mjs';
+import { range, close, gcd, isPrime, mPlusN } from './_lib.mjs';
 
 // Real roots of a polynomial (coefficients from highest degree) by scanning and bisection.
 const realRoots = (coeffs, lo = -100, hi = 100, steps = 200000) => {
@@ -151,4 +151,46 @@ export default {
   'al-098': () => Math.round(range(1, 9).reduce((p, k) => p * cabs(cadd(cx(1), cmul(cx(-1), unit(k, 10)))), 1) * 1e9) / 1e9,
   'al-099': () => range(0, 23).filter((k) => Math.abs(cpow(unit(k, 24), 6).im) < 1e-9).length,
   'al-100': () => Math.round(range(0, 6).reduce((s, k) => cadd(s, cpow(cadd(cx(1), unit(k, 7)), 7)), cx(0)).re),
+  'al-101': () => 99 * 101 + 1,
+  'al-102': () => { const d = Math.sqrt(16 - 4), a = (4 + d) / 2, b = (4 - d) / 2; return a ** 4 + b ** 4; },
+  'al-103': () => range(1, 300).filter((n) => isPrime(n ** 4 + 4)).length,
+  'al-104': () => { const roots = (c) => { const n = c.length - 1; let z = Array.from({ length: n }, (_, k) => [Math.cos(k + 0.4) * 0.9, Math.sin(k + 0.4) * 0.9]); const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; const div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }; const ev = (x) => c.reduce((acc, k) => { const m = mul(acc, x); return [m[0] + k, m[1]]; }, [0, 0]); for (let it = 0; it < 500; it++) z = z.map((zi, i) => { let d = [1, 0]; z.forEach((zj, j) => { if (j !== i) d = mul(d, [zi[0] - zj[0], zi[1] - zj[1]]); }); const q = div(ev(zi), d); return [zi[0] - q[0], zi[1] - q[1]]; }); return { z, mul }; }; const { z, mul } = roots([1, -3, 2, 2 / 3]); const pw = (x, k) => { let r = [1, 0]; for (let i = 0; i < k; i++) r = mul(r, x); return r; }; const s = (k) => z.reduce((a, x) => a + pw(x, k)[0], 0); if (!close(s(1), 3) || !close(s(2), 5) || !close(s(3), 7)) throw new Error('bad'); return Math.round(s(4) * 1e6) / 1e6; },
+  'al-105': () => { const xy = (1000 - 400) / 30; const d = Math.sqrt(100 - 4 * xy), x = (10 + d) / 2, y = (10 - d) / 2; if (!close(x ** 3 + y ** 3, 400)) throw new Error('bad'); return x * x + y * y; },
+  'al-106': () => { const d = Math.sqrt(144 - 60); return (12 + d) / 6 + (12 - d) / 6; },
+  'al-107': () => { const r = 2 + Math.sqrt(3), s = 2 - Math.sqrt(3); return -(r + s) + r * s; },
+  'al-108': () => { const d = Math.sqrt(5), r = (3 + d) / 2, s = (3 - d) / 2; return r ** 5 + s ** 5; },
+  'al-109': () => range(-100, 100).find((k) => { const f = (x) => x ** 3 - 7 * x * x + k * x - 8; const roots = range(1, 8).filter((x) => f(x) === 0); return roots.length === 3 && roots[1] * roots[1] === roots[0] * roots[2]; }),
+  'al-110': () => range(1, 1000).filter((m) => { const d = m * m - 16 * m; if (d < 0) return false; const q = Math.round(Math.sqrt(d)); return q * q === d && (m + q) % 2 === 0; }).reduce((a, b) => a + b, 0),
+  'al-111': () => range(1, 100).find((n) => 7 + 4 * (n - 1) === 107),
+  'al-112': () => range(1, 49).reduce((s, k) => s + 1 / (k * (k + 1)), 0),
+  'al-113': () => range(1, 20).reduce((s, k) => s + k * k, 0),
+  'al-114': () => { let num = 2, den = 1; for (let i = 1; i < 100; i++) { [num, den] = [num, num + den]; const g = gcd(num, den); num /= g; den /= g; } return num + den; },
+  'al-115': () => { let s = 0; for (let n = 1; n < 200; n++) s += (n * n) / 2 ** n; return Math.round(s * 1e9) / 1e9; },
+  'al-116': () => Math.log(81) / Math.log(3) + Math.log2(1 / 8),
+  'al-117': () => (Math.log(5) / Math.log(3)) * (Math.log(27) / Math.log(5)),
+  'al-118': () => { for (let x = 1.0001; x < 10; x += 0.0001) if (Math.abs(Math.log2(x + 1) + Math.log2(x - 1) - 3) < 1e-3) return Math.round(x * 1000) / 1000; },
+  'al-119': () => range(1, 999).filter((n) => Math.floor(Math.log2(n) + 1e-12) % 2 === 0).length,
+  'al-120': () => { for (let x = 2; x < 81; x++) { if (81 % x) continue; const y = 81 / x; if (y <= 1) continue; const t = Math.log(y) / Math.log(x); if (close(t + 1 / t, 10 / 3)) return x + y; } },
+  'al-121': () => { let m = Infinity; for (let x = -10; x <= 10; x += 0.001) m = Math.min(m, x * x - 6 * x + 14); return Math.round(m * 1e4) / 1e4; },
+  'al-122': () => { let m = 0; for (let x = 0.0005; x < 12; x += 0.0005) m = Math.max(m, (x * (24 - 2 * x)) / 3); return Math.round(m * 1e4) / 1e4; },
+  'al-123': () => { let m = Infinity; for (let b = 0; b <= 4; b += 0.01) for (let c = 0; c <= 5; c += 0.01) { const a = 14 - 2 * b - 3 * c; m = Math.min(m, a * a + b * b + c * c); } return Math.round(m * 100) / 100; },
+  'al-124': () => { let m = 0; for (let x = 0; x <= 4; x += 0.00001) m = Math.max(m, x ** 3 * (4 - x)); return Math.round(m * 1000) / 1000; },
+  'al-125': () => { let m = 0; for (let t = 0; t < 2 * Math.PI; t += 1e-5) { const x = 4 * Math.cos(t), y = 2 * Math.sin(t); m = Math.max(m, (x + 2 * Math.sqrt(3) * y) ** 2); } return Math.round(m * 1000) / 1000; },
+  'al-126': () => { const f = (x) => 3 * x - 2; return f(f(2)); },
+  'al-127': () => (-1) ** 5 - 3 * -1 + 7,
+  'al-128': () => { for (let b = -20; b <= 20; b++) for (let c = -20; c <= 20; c++) if (1 + b + c === 3 && 4 + 2 * b + c === 8) return 9 + 3 * b + c; },
+  'al-129': () => { const P = (x) => (x - 1) * (x - 2) * (x - 3) * (x - 4) + 2 * x; if (![1, 2, 3, 4].every((k) => P(k) === 2 * k)) throw new Error('bad'); return P(6); },
+  'al-130': () => { const roots = (c) => { const n = c.length - 1; let z = Array.from({ length: n }, (_, k) => [Math.cos(k + 0.4) * 0.9, Math.sin(k + 0.4) * 0.9]); const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; const div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }; const ev = (x) => c.reduce((acc, k) => { const m = mul(acc, x); return [m[0] + k, m[1]]; }, [0, 0]); for (let it = 0; it < 500; it++) z = z.map((zi, i) => { let d = [1, 0]; z.forEach((zj, j) => { if (j !== i) d = mul(d, [zi[0] - zj[0], zi[1] - zj[1]]); }); const q = div(ev(zi), d); return [zi[0] - q[0], zi[1] - q[1]]; }); return { z, mul }; }; const { z, mul } = roots([1, 0, 0, -1, -1]); let s = 0; for (const x of z) { let r = [1, 0]; for (let i = 0; i < 7; i++) r = mul(r, x); s += r[0]; } return Math.round(s * 1e6) / 1e6; },
+  'al-131': () => 2 * 2 + 3 * 3,
+  'al-132': () => { const a = 3, b = 4; return a * a - b * b; },
+  'al-133': () => { let re = 1, im = 0; for (let k = 0; k < 2026; k++) [re, im] = [-im, re]; return re; },
+  'al-134': () => { const a2 = 3 / 2, b2 = 25 / (4 * a2); const v = a2 + b2; for (let d = 1; d < 100; d++) { const m = Math.round(v * d); if (close(m / d, v)) return mPlusN(m, d); } },
+  'al-135': () => { // roots of z^6 + z^4 + z^2 + 1: check each 8th root of unity
+    let ang = 0; for (let k = 0; k < 8; k++) { const t = (k * Math.PI) / 4; const re = (n) => Math.cos(n * t), im = (n) => Math.sin(n * t); const vr = re(6) + re(4) + re(2) + 1, vi = im(6) + im(4) + im(2); if (Math.hypot(vr, vi) < 1e-9 && Math.sin(t) > 1e-9) ang += k * 45; } return ang % 360; },
+  'al-136': () => { const w = (n) => [Math.cos((2 * Math.PI * n) / 3), Math.sin((2 * Math.PI * n) / 3)]; return w(100)[0] + w(200)[0]; },
+  'al-137': () => { let re = 1, im = 0; for (let k = 1; k <= 4; k++) { const a = 3 - Math.cos((2 * Math.PI * k) / 5), b = -Math.sin((2 * Math.PI * k) / 5); [re, im] = [re * a - im * b, re * b + im * a]; } return re; },
+  'al-138': () => range(0, 1023).filter((m) => { let s = 0; for (let j = 0; j < 10; j++) if ((m >> j) & 1) s += j + 1; return s % 5 === 0; }).length,
+  'al-139': () => { let s = 0n; const Cb = (n, k) => { let r = 1n; for (let i = 1n; i <= k; i++) r = (r * (n - k + i)) / i; return r; }; for (let k = 0n; k <= 20n; k += 4n) s += Cb(20n, k); return Number(s % 1000n); },
+  'al-140': () => { // reduce exponents mod 3 using x^3 = 1, then x^2 = -x - 1
+    const c = [0, 0, 0]; c[2027 % 3] += 1; c[1013 % 3] += 4; c[0] += 10; const a = c[1] - c[2], b = c[0] - c[2]; return a * a + b * b; },
 };
