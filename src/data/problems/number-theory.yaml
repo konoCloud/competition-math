@@ -1358,3 +1358,588 @@
     v_2(3^{2^j} - 1) = v_2(2) + v_2(4) + j - 1 = j + 2.
     $$
     We need $j + 2 \ge 10$, so $j = 8$ and $n = \boxed{256}$.
+
+- id: nt-091
+  topic: number-theory
+  lesson: primes-divisors
+  title: Primes below thirty
+  level: AMC 10
+  difficulty: 1
+  statement: How many prime numbers are less than $30$?
+  choices: ['$8$', '$9$', '$10$', '$11$', '$12$']
+  answer: C
+  hints:
+    - List them, and remember $2$ is prime but $1$ is not.
+  solution: |
+    The primes are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$: there are $\boxed{10}$.
+
+- id: nt-092
+  topic: number-theory
+  lesson: primes-divisors
+  title: Odd divisors of 1000
+  level: AMC 10
+  difficulty: 2
+  statement: How many positive divisors of $1000$ are odd?
+  choices: ['$3$', '$4$', '$6$', '$8$', '$16$']
+  answer: B
+  hints:
+    - $1000 = 2^3 \cdot 5^3$. An odd divisor uses no factor of $2$.
+  solution: |
+    An odd divisor is $5^c$ with $0 \le c \le 3$, so there are $\boxed{4}$: $1, 5, 25, 125$.
+
+- id: nt-093
+  topic: number-theory
+  lesson: primes-divisors
+  title: Divisors that are multiples of four
+  level: AMC 12
+  difficulty: 2
+  statement: How many positive divisors of $120$ are multiples of $4$?
+  choices: ['$4$', '$6$', '$8$', '$10$', '$12$']
+  answer: C
+  hints:
+    - $120 = 2^3 \cdot 3 \cdot 5$. A multiple of $4$ needs the power of $2$ to be at least $2$.
+  solution: |
+    A divisor $2^a 3^b 5^c$ is a multiple of $4$ when $a \in \{2, 3\}$. With $2$ choices each for $b$ and $c$, there are $2 \cdot 2 \cdot 2 = \boxed{8}$.
+
+- id: nt-094
+  topic: number-theory
+  lesson: primes-divisors
+  title: New divisors of a bigger power
+  level: AIME
+  difficulty: 3
+  statement: How many positive divisors of $30^4$ are not divisors of $30^2$?
+  answer: 98
+  hints:
+    - Every divisor of $30^2$ is also a divisor of $30^4$.
+  solution: |
+    $30^4 = 2^4 3^4 5^4$ has $5^3 = 125$ divisors, and $30^2 = 2^2 3^2 5^2$ has $3^3 = 27$. Every divisor of $30^2$ divides $30^4$, so the answer is $125 - 27 = \boxed{98}$.
+
+- id: nt-095
+  topic: number-theory
+  lesson: primes-divisors
+  title: Exactly six divisors
+  level: AIME
+  difficulty: 4
+  statement: Find the sum of all positive integers $n \le 100$ that have exactly $6$ positive divisors.
+  answer: 872
+  hints:
+    - $6 = 6 \cdot 1 = 3 \cdot 2$, so $n = p^5$ or $n = p^2 q$ for different primes $p$, $q$.
+  solution: |
+    Either $n = p^5$ (only $32$), or $n = p^2 q$:
+    - $p = 2$: $12, 20, 28, 44, 52, 68, 76, 92$, summing to $392$.
+    - $p = 3$: $18, 45, 63, 99$, summing to $225$.
+    - $p = 5$: $50, 75$, summing to $125$.
+    - $p = 7$: $98$.
+
+    The total is $32 + 392 + 225 + 125 + 98 = \boxed{872}$.
+
+- id: nt-096
+  topic: number-theory
+  lesson: primes-divisors
+  title: Smallest with ten divisors
+  level: AMC 12
+  difficulty: 2
+  statement: What is the smallest positive integer with exactly $10$ positive divisors?
+  choices: ['$36$', '$48$', '$60$', '$80$', '$512$']
+  answer: B
+  hints:
+    - $10 = 10$ or $5 \cdot 2$, so $n = p^9$ or $n = p^4 q$.
+  solution: |
+    The options are $p^9$ (at least $512$) or $p^4 q$. The smallest $p^4 q$ is $2^4 \cdot 3 = \boxed{48}$.
+
+- id: nt-097
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: 2026 mod 9
+  level: AMC 10
+  difficulty: 1
+  statement: What is the remainder when $2026$ is divided by $9$?
+  choices: ['$0$', '$1$', '$2$', '$4$', '$8$']
+  answer: B
+  hints:
+    - A number and its digit sum leave the same remainder mod $9$.
+  solution: |
+    The digit sum is $2 + 0 + 2 + 6 = 10$, and $10 \equiv 1 \pmod 9$. The remainder is $\boxed{1}$.
+
+- id: nt-098
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Units digit of a power of two
+  level: AMC 10
+  difficulty: 2
+  statement: What is the units digit of $2^{2027}$?
+  choices: ['$2$', '$4$', '$6$', '$8$', '$0$']
+  answer: D
+  hints:
+    - Units digits of powers of $2$ cycle $2, 4, 8, 6$.
+  solution: |
+    The cycle has length $4$, and $2027 \equiv 3 \pmod 4$, so the units digit matches $2^3 = 8$. The answer is $\boxed{8}$.
+
+- id: nt-099
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: A googol mod seven
+  level: AMC 12
+  difficulty: 3
+  statement: What is the remainder when $10^{100}$ is divided by $7$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$5$']
+  answer: D
+  hints:
+    - $10 \equiv 3 \pmod 7$, and $3^6 \equiv 1 \pmod 7$.
+  solution: |
+    $10^{100} \equiv 3^{100}$. Since $3^6 \equiv 1$ and $100 = 6 \cdot 16 + 4$, this is $3^4 = 81 \equiv \boxed{4} \pmod 7$.
+
+- id: nt-100
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: n squared plus one, divisible by five
+  level: AIME
+  difficulty: 3
+  statement: For how many integers $n$ with $1 \le n \le 1000$ is $n^2 + 1$ divisible by $5$?
+  answer: 400
+  hints:
+    - Check each residue of $n$ mod $5$.
+  solution: |
+    Squares mod $5$ are $0, 1, 4, 4, 1$ for $n \equiv 0, 1, 2, 3, 4$. We need $n^2 \equiv 4$, so $n \equiv 2$ or $3 \pmod 5$. That is $2$ out of every $5$ integers, so $\frac25 \cdot 1000 = \boxed{400}$.
+
+- id: nt-101
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: An inverse mod 100
+  level: AIME
+  difficulty: 4
+  statement: Find the smallest positive integer $n$ such that $17n$ leaves remainder $1$ when divided by $100$.
+  answer: 53
+  hints:
+    - Use the Euclidean algorithm on $100$ and $17$, then work backward.
+  solution: |
+    $100 = 5 \cdot 17 + 15$, $17 = 15 + 2$, $15 = 7 \cdot 2 + 1$. Working back:
+    $$
+    1 = 15 - 7 \cdot 2 = 15 - 7(17 - 15) = 8 \cdot 15 - 7 \cdot 17 = 8(100 - 5 \cdot 17) - 7 \cdot 17 = 8 \cdot 100 - 47 \cdot 17.
+    $$
+    So $17 \cdot (-47) \equiv 1$, and $-47 \equiv 53 \pmod{100}$. Check: $17 \cdot 53 = 901$. The answer is $\boxed{53}$.
+
+- id: nt-102
+  topic: number-theory
+  lesson: modular-arithmetic
+  title: Squares that end the same way
+  level: AIME
+  difficulty: 4
+  statement: How many three-digit positive integers $n$ have the property that $n^2$ and $n$ have the same last two digits?
+  answer: 36
+  hints:
+    - You need $n(n - 1) \equiv 0 \pmod{100}$. Split into mod $4$ and mod $25$.
+  solution: |
+    We need $n(n-1)$ divisible by $4$ and by $25$. Since $n$ and $n - 1$ share no factor, $n \equiv 0$ or $1 \pmod 4$, and $n \equiv 0$ or $1 \pmod{25}$. The four combinations give $n \equiv 0, 1, 25, 76 \pmod{100}$.
+    Each residue appears $9$ times among $100, \dots, 999$, so the answer is $4 \cdot 9 = \boxed{36}$.
+
+- id: nt-103
+  topic: number-theory
+  lesson: fermat-euler
+  title: Five to the hundredth mod six
+  level: AMC 10
+  difficulty: 2
+  statement: What is the remainder when $5^{100}$ is divided by $6$?
+  choices: ['$0$', '$1$', '$2$', '$4$', '$5$']
+  answer: B
+  hints:
+    - $5 \equiv -1 \pmod 6$.
+  solution: |
+    $5^{100} \equiv (-1)^{100} = 1 \pmod 6$. The remainder is $\boxed{1}$.
+
+- id: nt-104
+  topic: number-theory
+  lesson: fermat-euler
+  title: Last digit of a power of three
+  level: AMC 12
+  difficulty: 2
+  statement: What is the units digit of $3^{2026}$?
+  choices: ['$1$', '$3$', '$7$', '$9$', '$5$']
+  answer: D
+  hints:
+    - Units digits of powers of $3$ cycle $3, 9, 7, 1$.
+  solution: |
+    $2026 \equiv 2 \pmod 4$, so the units digit is that of $3^2 = 9$. The answer is $\boxed{9}$.
+
+- id: nt-105
+  topic: number-theory
+  lesson: fermat-euler
+  title: Two to the thousandth mod 13
+  level: AMC 12
+  difficulty: 3
+  statement: What is the remainder when $2^{1000}$ is divided by $13$?
+  choices: ['$1$', '$3$', '$4$', '$9$', '$12$']
+  answer: B
+  hints:
+    - By Fermat, $2^{12} \equiv 1 \pmod{13}$.
+  solution: |
+    $1000 = 12 \cdot 83 + 4$, so $2^{1000} \equiv 2^4 = 16 \equiv \boxed{3} \pmod{13}$.
+
+- id: nt-106
+  topic: number-theory
+  lesson: fermat-euler
+  title: Last three digits of a power of three
+  level: AIME
+  difficulty: 4
+  statement: Find the remainder when $3^{2026}$ is divided by $1000$.
+  answer: 329
+  hints:
+    - The powers of $3$ repeat mod $1000$ with period dividing $100$. In fact $3^{100} \equiv 1 \pmod{1000}$.
+    - So you need $3^{26} \bmod 1000$. Build it from $3^{10}$.
+  solution: |
+    Euler gives $3^{400} \equiv 1$, but the order is smaller: $3^{100} \equiv 1 \pmod{1000}$ (by Carmichael's theorem, since $\lambda(1000) = 100$). So $3^{2026} \equiv 3^{26}$.
+    Now $3^{10} = 59049 \equiv 49$, so $3^{20} \equiv 49^2 = 2401 \equiv 401$, and $3^6 = 729$. Then
+    $$
+    3^{26} \equiv 401 \cdot 729 = 292329 \equiv \boxed{329} \pmod{1000}.
+    $$
+
+- id: nt-107
+  topic: number-theory
+  lesson: fermat-euler
+  title: Totient of 999
+  level: AIME
+  difficulty: 3
+  statement: How many integers from $1$ to $999$ are relatively prime to $999$?
+  answer: 648
+  hints:
+    - $999 = 27 \cdot 37 = 3^3 \cdot 37$.
+  solution: |
+    $\varphi(999) = 999 \left(1 - \frac13\right)\left(1 - \frac{1}{37}\right) = 999 \cdot \frac23 \cdot \frac{36}{37} = 18 \cdot 36 = \boxed{648}$.
+
+- id: nt-108
+  topic: number-theory
+  lesson: fermat-euler
+  title: A tower of threes mod 1000
+  level: AIME
+  difficulty: 5
+  statement: Find the remainder when $3^{\left(3^{2026}\right)}$ is divided by $1000$.
+  answer: 883
+  hints:
+    - Since $3^{100} \equiv 1 \pmod{1000}$, you only need the exponent $3^{2026}$ mod $100$.
+    - $3^{20} \equiv 1 \pmod{100}$.
+  solution: |
+    Because $3^{100} \equiv 1 \pmod{1000}$, reduce the exponent mod $100$. Since $3^{20} \equiv 1 \pmod{100}$ and $2026 \equiv 6 \pmod{20}$, the exponent is $3^6 = 729 \equiv 29 \pmod{100}$.
+    So we need $3^{29} \bmod 1000$. From $3^{20} \equiv 401$ and $3^9 = 19683 \equiv 683$:
+    $$
+    3^{29} \equiv 401 \cdot 683 = 273883 \equiv \boxed{883}.
+    $$
+
+- id: nt-109
+  topic: number-theory
+  lesson: gcd-lcm
+  title: gcd of 84 and 126
+  level: AMC 10
+  difficulty: 1
+  statement: What is $\gcd(84, 126)$?
+  choices: ['$6$', '$14$', '$21$', '$42$', '$84$']
+  answer: D
+  hints:
+    - $84 = 2^2 \cdot 3 \cdot 7$ and $126 = 2 \cdot 3^2 \cdot 7$.
+  solution: |
+    Take the smaller power of each prime: $2 \cdot 3 \cdot 7 = \boxed{42}$.
+
+- id: nt-110
+  topic: number-theory
+  lesson: gcd-lcm
+  title: lcm of three numbers
+  level: AMC 10
+  difficulty: 2
+  statement: What is the least common multiple of $12$, $18$ and $30$?
+  choices: ['$60$', '$90$', '$120$', '$180$', '$360$']
+  answer: D
+  hints:
+    - Take the largest power of each prime that appears.
+  solution: |
+    $12 = 2^2 \cdot 3$, $18 = 2 \cdot 3^2$, $30 = 2 \cdot 3 \cdot 5$. The lcm is $2^2 \cdot 3^2 \cdot 5 = \boxed{180}$.
+
+- id: nt-111
+  topic: number-theory
+  lesson: gcd-lcm
+  title: gcd exactly 12
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers $n$ with $1 \le n \le 60$ satisfy $\gcd(n, 60) = 12$?
+  choices: ['$1$', '$2$', '$4$', '$5$', '$12$']
+  answer: C
+  hints:
+    - Write $n = 12k$. What must be true about $k$?
+  solution: |
+    $n = 12k$ with $1 \le k \le 5$, and $\gcd(12k, 60) = 12\gcd(k, 5)$. We need $\gcd(k, 5) = 1$, so $k \in \{1, 2, 3, 4\}$. That gives $\boxed{4}$ values.
+
+- id: nt-112
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Triples with lcm 36
+  level: AIME
+  difficulty: 4
+  statement: Find the number of ordered triples $(a, b, c)$ of positive integers with $\operatorname{lcm}(a, b, c) = 36$.
+  answer: 361
+  hints:
+    - $36 = 2^2 \cdot 3^2$. Handle each prime separately.
+    - For the prime $2$, the exponents in $a, b, c$ are each $0$, $1$ or $2$, and the largest must be $2$.
+  solution: |
+    For the prime $2$, the exponents $(x_a, x_b, x_c)$ lie in $\{0, 1, 2\}$ with maximum $2$: $3^3 - 2^3 = 19$ choices. The prime $3$ also has $19$. The answer is $19^2 = \boxed{361}$.
+
+- id: nt-113
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Always divides n to the fifth minus n
+  level: AIME
+  difficulty: 3
+  statement: Find the largest integer that divides $n^5 - n$ for every integer $n$.
+  answer: 30
+  hints:
+    - Try $n = 2$ and $n = 3$ for an upper bound.
+    - Fermat's little theorem shows $2$, $3$ and $5$ always divide it.
+  solution: |
+    For $n = 2$ the value is $30$, so the answer divides $30$. Conversely $n^5 - n$ is always divisible by $5$ (Fermat), by $3$ (since $n^5 - n = n(n^2-1)(n^2+1)$ contains $(n-1)n(n+1)$) and by $2$. So the answer is $\boxed{30}$.
+
+- id: nt-114
+  topic: number-theory
+  lesson: gcd-lcm
+  title: Sharing a factor with n squared plus 15
+  level: AIME
+  difficulty: 4
+  statement: For how many integers $n$ with $1 \le n \le 1000$ is $\gcd(n, n^2 + 15) > 1$?
+  answer: 467
+  hints:
+    - $\gcd(n, n^2 + 15) = \gcd(n, 15)$.
+  solution: |
+    Since $n^2 + 15 \equiv 15 \pmod n$, $\gcd(n, n^2 + 15) = \gcd(n, 15)$. This is more than $1$ exactly when $3 \mid n$ or $5 \mid n$:
+    $$
+    333 + 200 - 66 = \boxed{467}.
+    $$
+
+- id: nt-115
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Two and three make thirty
+  level: AMC 10
+  difficulty: 2
+  statement: How many ordered pairs of positive integers $(x, y)$ satisfy $2x + 3y = 30$?
+  choices: ['$3$', '$4$', '$5$', '$9$', '$10$']
+  answer: B
+  hints:
+    - $3y$ must be even, so $y$ is even.
+  solution: |
+    $y$ must be even and $3y < 30$, so $y \in \{2, 4, 6, 8\}$, giving $x = 12, 9, 6, 3$. There are $\boxed{4}$ pairs.
+
+- id: nt-116
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Product three more than sum
+  level: AMC 12
+  difficulty: 3
+  statement: How many ordered pairs of positive integers $(x, y)$ satisfy $xy = x + y + 3$?
+  choices: ['$1$', '$2$', '$3$', '$4$', '$6$']
+  answer: C
+  hints:
+    - Rewrite it as $(x - 1)(y - 1) = 4$.
+  solution: |
+    $xy - x - y + 1 = 4$, so $(x - 1)(y - 1) = 4$. With $x, y$ positive, the factors are nonnegative, so they are $(1, 4)$, $(2, 2)$ or $(4, 1)$. That gives $(2, 5)$, $(3, 3)$, $(5, 2)$: $\boxed{3}$ pairs.
+
+- id: nt-117
+  topic: number-theory
+  lesson: diophantine-equations
+  title: A square twelve more than a square
+  level: AIME
+  difficulty: 3
+  statement: Find the number of ordered pairs of integers $(x, y)$ with $x^2 = y^2 + 2y + 13$.
+  answer: 4
+  hints:
+    - >-
+      Complete the square on the right: $y^2 + 2y + 13 = (y + 1)^2 + 12$.
+  solution: |
+    Let $w = y + 1$, so $x^2 - w^2 = 12$, or $(x - w)(x + w) = 12$. The factors have the same parity, so both are even: $(2, 6)$, $(6, 2)$, $(-2, -6)$, $(-6, -2)$. Each gives one pair, for example $(2, 6)$ gives $x = 4$, $w = 2$, $y = 1$. The answer is $\boxed{4}$.
+
+- id: nt-118
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Triangular and square
+  level: AIME
+  difficulty: 5
+  statement: For how many positive integers $n \le 1000$ is $\dfrac{n(n+1)}{2}$ a perfect square?
+  answer: 4
+  hints:
+    - $n$ and $n + 1$ share no factor, so one of $n$, $n+1$ is a square and the other is twice a square.
+    - This leads to the Pell equations $x^2 - 2y^2 = \pm 1$.
+  solution: |
+    Since $\gcd(n, n+1) = 1$, one of $n$, $n + 1$ is $x^2$ and the other is $2y^2$, so $x^2 - 2y^2 = \pm 1$. Solutions come from powers of $1 + \sqrt2$:
+    $$
+    (x, y) = (1, 1), (3, 2), (7, 5), (17, 12), (41, 29), (99, 70), \dots
+    $$
+    They give $n = 1, 8, 49, 288, 1681, \dots$ (for example $(3, 2)$: $n = 8$, $n + 1 = 9$). Those up to $1000$ are $1, 8, 49, 288$: $\boxed{4}$ values.
+
+- id: nt-119
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Coins of 6, 10 and 15
+  level: AIME
+  difficulty: 4
+  statement: Find the largest positive integer that cannot be written as $6a + 10b + 15c$ with $a$, $b$, $c$ nonnegative integers.
+  answer: 29
+  hints:
+    - Check which numbers from $1$ to $35$ can be made. Once six numbers in a row work, every larger number does too.
+  solution: |
+    Odd amounts need an odd number of $15$s. Without a $15$, the even amounts $6a + 10b$ cover $0, 6, 10, 12, 16, 18, 20, \dots$: every even number except $2, 4, 8, 14$.
+    So the odd amounts are $15$ plus those, which misses $15 + 14 = 29$. Every number from $30$ to $35$ can be made ($30, 31 = 15 + 16, 32, 33 = 15 + 18, 34, 35 = 15 + 20$), and adding $6$ repeatedly covers everything above. The answer is $\boxed{29}$.
+
+- id: nt-120
+  topic: number-theory
+  lesson: diophantine-equations
+  title: Solutions in a window
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers $x$ with $0 < x < 20$ have an integer $y$ such that $3x + 4y = 1$?
+  choices: ['$4$', '$5$', '$6$', '$7$', '$19$']
+  answer: B
+  hints:
+    - You need $3x \equiv 1 \pmod 4$.
+  solution: |
+    $3x \equiv 1 \pmod 4$ means $x \equiv 3 \pmod 4$. In the range that gives $x = 3, 7, 11, 15, 19$: $\boxed{5}$ values.
+
+- id: nt-121
+  topic: number-theory
+  lesson: bases
+  title: Adding in binary
+  level: AMC 10
+  difficulty: 1
+  statement: What is $1010_2 + 111_2$, written in base $10$?
+  choices: ['$15$', '$16$', '$17$', '$18$', '$1121$']
+  answer: C
+  hints:
+    - Convert each to base $10$ first.
+  solution: |
+    $1010_2 = 10$ and $111_2 = 7$, so the sum is $\boxed{17}$.
+
+- id: nt-122
+  topic: number-theory
+  lesson: bases
+  title: Binary length of 1000
+  level: AMC 10
+  difficulty: 2
+  statement: How many digits does $1000$ have when written in base $2$?
+  choices: ['$8$', '$9$', '$10$', '$11$', '$12$']
+  answer: C
+  hints:
+    - Find the largest power of $2$ that is at most $1000$.
+  solution: |
+    $2^9 = 512 \le 1000 < 1024 = 2^{10}$, so $1000$ has $\boxed{10}$ binary digits.
+
+- id: nt-123
+  topic: number-theory
+  lesson: bases
+  title: Three digits in base 7, two in base 9
+  level: AMC 12
+  difficulty: 3
+  statement: What is the largest positive integer that has three digits in base $7$ and two digits in base $9$?
+  choices: ['$48$', '$80$', '$81$', '$342$', '$343$']
+  answer: B
+  hints:
+    - Three digits in base $7$ means $49 \le n \le 342$. Two digits in base $9$ means $9 \le n \le 80$.
+  solution: |
+    Both conditions hold for $49 \le n \le 80$. The largest is $\boxed{80}$.
+
+- id: nt-124
+  topic: number-theory
+  lesson: bases
+  title: No zero digits in base 3
+  level: AIME
+  difficulty: 3
+  statement: Find the sum of all positive integers whose base-$3$ representation has exactly three digits, none of them $0$.
+  answer: 156
+  hints:
+    - Each digit is $1$ or $2$, so there are $8$ numbers. Add up each place separately.
+  solution: |
+    The numbers are $\overline{abc}_3 = 9a + 3b + c$ with $a, b, c \in \{1, 2\}$. Each digit is $1$ in four numbers and $2$ in four, so each place sums to $4 \cdot 3 = 12$. The total is
+    $$
+    12(9 + 3 + 1) = \boxed{156}.
+    $$
+
+- id: nt-125
+  topic: number-theory
+  lesson: bases
+  title: Binary palindromes
+  level: AIME
+  difficulty: 4
+  statement: How many positive integers $n \le 1000$ are palindromes when written in base $2$?
+  answer: 61
+  hints:
+    - A binary palindrome with $L$ digits starts with $1$ and is set by its first $\lceil L/2 \rceil$ digits.
+    - Be careful with $10$-digit palindromes, since some exceed $1000$.
+  solution: |
+    With $L$ digits there are $2^{\lceil L/2 \rceil - 1}$ palindromes. For $L = 1$ to $9$ (all below $512$) that is $1 + 1 + 2 + 2 + 4 + 4 + 8 + 8 + 16 = 46$.
+    For $L = 10$ there are $16$ palindromes, from $512$ to $1023$. Since $1000 = 1111101000_2$, only $1111111111_2 = 1023$ is too big; the next largest, $1111001111_2 = 975$, is fine. That adds $15$.
+    The total is $46 + 15 = \boxed{61}$.
+
+- id: nt-126
+  topic: number-theory
+  lesson: orders-lte
+  title: Order of 3 mod 11
+  level: AMC 12
+  difficulty: 3
+  statement: What is the smallest positive integer $n$ such that $3^n - 1$ is divisible by $11$?
+  choices: ['$2$', '$5$', '$6$', '$10$', '$11$']
+  answer: B
+  hints:
+    - The order divides $10$. Test $1$, $2$ and $5$.
+  solution: |
+    $3^1 = 3$, $3^2 = 9$, $3^5 = 243 = 22 \cdot 11 + 1$. So $3^5 \equiv 1$, and smaller divisors of $10$ fail. The answer is $\boxed{5}$.
+
+- id: nt-127
+  topic: number-theory
+  lesson: orders-lte
+  title: Period of one forty-ninth
+  level: AIME
+  difficulty: 4
+  statement: The decimal expansion of $\frac{1}{49}$ repeats. How many digits are in its shortest repeating block?
+  answer: 42
+  hints:
+    - The period is the order of $10$ modulo $49$, which divides $\varphi(49) = 42$.
+    - The order mod $7$ is $6$. Does $10^6 \equiv 1 \pmod{49}$?
+  solution: |
+    The period is the order of $10$ mod $49$. It divides $42$ and is a multiple of the order mod $7$, which is $6$. So it is $6$ or $42$.
+    $10^6 - 1 = 999999 = 7 \cdot 142857$, and $142857 = 7 \cdot 20408 + 1$ is not divisible by $7$. So $10^6 \not\equiv 1 \pmod{49}$, and the period is $\boxed{42}$.
+
+- id: nt-128
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of five in six to the hundredth minus one
+  level: AIME
+  difficulty: 4
+  statement: Find the largest integer $k$ such that $5^k$ divides $6^{100} - 1$.
+  answer: 3
+  hints:
+    - $5$ divides $6 - 1$, so lifting the exponent applies.
+  solution: |
+    By LTE with $p = 5$: $v_5(6^{100} - 1) = v_5(6 - 1) + v_5(100) = 1 + 2 = \boxed{3}$.
+
+- id: nt-129
+  topic: number-theory
+  lesson: orders-lte
+  title: A difference of 64th powers
+  level: AIME
+  difficulty: 5
+  statement: Find the largest integer $k$ such that $2^k$ divides $15^{64} - 9^{64}$.
+  answer: 9
+  hints:
+    - >-
+      Use LTE for $p = 2$: $v_2(x^n - y^n) = v_2(x - y) + v_2(x + y) + v_2(n) - 1$ for odd $x, y$ and even $n$.
+  solution: |
+    With $x = 15$, $y = 9$, $n = 64$:
+    $$
+    v_2(15^{64} - 9^{64}) = v_2(6) + v_2(24) + v_2(64) - 1 = 1 + 3 + 6 - 1 = \boxed{9}.
+    $$
+
+- id: nt-130
+  topic: number-theory
+  lesson: orders-lte
+  title: Powers of ten mod 13
+  level: AIME
+  difficulty: 4
+  statement: For how many integers $n$ with $1 \le n \le 100$ is $10^n - 1$ divisible by $13$?
+  answer: 16
+  hints:
+    - Find the order of $10$ modulo $13$.
+  solution: |
+    Powers of $10$ mod $13$: $10, 9, 12, 3, 4, 1$. So the order is $6$, and $13 \mid 10^n - 1$ exactly when $6 \mid n$. There are $\lfloor 100/6 \rfloor = \boxed{16}$ such $n$.
