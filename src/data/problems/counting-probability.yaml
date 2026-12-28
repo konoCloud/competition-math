@@ -1447,3 +1447,631 @@
     - Compare the sum with the binomial expansion of $(1 + 2)^{10}$.
   solution: |
     By the binomial theorem the sum is $(1 + 2)^{10} = 3^{10} = 59049$. The remainder is $\boxed{049}$.
+
+- id: cp-092
+  topic: counting-probability
+  lesson: counting-basics
+  title: All odd digits
+  level: AMC 10
+  difficulty: 1
+  statement: How many three-digit positive integers have only odd digits?
+  choices: ['$100$', '$125$', '$150$', '$243$', '$450$']
+  answer: B
+  hints:
+    - There are $5$ odd digits, and the first digit can't be $0$ anyway.
+  solution: |
+    Each of the three digits is one of $1, 3, 5, 7, 9$, so there are $5^3 = \boxed{125}$ such numbers.
+
+- id: cp-093
+  topic: counting-probability
+  lesson: counting-basics
+  title: A before B
+  level: AMC 10
+  difficulty: 2
+  statement: Five books labeled A, B, C, D and E are placed in a row on a shelf. In how many arrangements is book A somewhere to the left of book B (not necessarily next to it)?
+  choices: ['$24$', '$30$', '$60$', '$72$', '$120$']
+  answer: C
+  hints:
+    - Pair each arrangement with the one where A and B swap places.
+  solution: |
+    There are $5! = 120$ arrangements. Swapping A and B matches each arrangement with A left of B to exactly one with B left of A. So exactly half work: $\boxed{60}$.
+
+- id: cp-094
+  topic: counting-probability
+  lesson: counting-basics
+  title: Falling digits
+  level: AMC 12
+  difficulty: 2
+  statement: How many four-digit positive integers have digits that strictly decrease from left to right, like $9520$?
+  choices: ['$126$', '$180$', '$210$', '$252$', '$5040$']
+  answer: C
+  hints:
+    - Choose which four digits appear. How many ways can they be put in decreasing order?
+  solution: |
+    Any set of four different digits can be written in decreasing order in exactly one way. The first digit is the largest, so it is never $0$. So the count is the number of $4$-element subsets of $\{0, 1, \dots, 9\}$:
+    $$
+    \binom{10}{4} = \boxed{210}.
+    $$
+
+- id: cp-095
+  topic: counting-probability
+  lesson: counting-basics
+  title: Three peaceful rooks
+  level: AIME
+  difficulty: 3
+  statement: In how many ways can $3$ identical rooks be placed on a $5 \times 5$ board so that no two share a row or a column?
+  answer: 600
+  hints:
+    - Choose the three rows and the three columns first.
+    - Then match the rows to the columns.
+  solution: |
+    Choose the rows in $\binom{5}{3} = 10$ ways and the columns in $10$ ways. Then the three rooks match rows to columns in $3! = 6$ ways. The total is $10 \cdot 10 \cdot 6 = \boxed{600}$.
+
+- id: cp-096
+  topic: counting-probability
+  lesson: counting-basics
+  title: Four S's together
+  level: AIME
+  difficulty: 3
+  statement: In how many arrangements of the letters of $\text{MISSISSIPPI}$ are all four S's next to each other?
+  answer: 840
+  hints:
+    - Glue the four S's into one block.
+    - Then arrange the block with M, four I's and two P's.
+  solution: |
+    Treat $\text{SSSS}$ as one tile. We arrange $8$ tiles: the block, M, four I's and two P's. The I's and P's are identical among themselves, so the count is
+    $$
+    \frac{8!}{4!\,2!} = \frac{40320}{48} = \boxed{840}.
+    $$
+
+- id: cp-097
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Not both odd
+  level: AMC 10
+  difficulty: 1
+  statement: How many two-digit positive integers do **not** have both digits odd?
+  choices: ['$45$', '$50$', '$65$', '$70$', '$75$']
+  answer: C
+  hints:
+    - Count the two-digit numbers with both digits odd, then subtract.
+  solution: |
+    There are $90$ two-digit numbers. Both digits odd: $5 \cdot 5 = 25$. So $90 - 25 = \boxed{65}$ do not have both digits odd.
+
+- id: cp-098
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Both faces show up
+  level: AMC 10
+  difficulty: 1
+  statement: A fair coin is flipped $4$ times. What is the probability that at least one head and at least one tail appear?
+  choices: ['$\frac{1}{2}$', '$\frac{3}{4}$', '$\frac{13}{16}$', '$\frac{7}{8}$', '$\frac{15}{16}$']
+  answer: D
+  hints:
+    - The only bad outcomes are all heads and all tails.
+  solution: |
+    Of the $16$ equally likely outcomes, only HHHH and TTTT fail. The probability is $1 - \frac{2}{16} = \boxed{\frac{7}{8}}$.
+
+- id: cp-099
+  topic: counting-probability
+  lesson: complementary-casework
+  title: A 3 or a 7
+  level: AMC 12
+  difficulty: 3
+  statement: How many integers from $1$ to $500$, inclusive, have at least one digit equal to $3$ or $7$?
+  choices: ['$216$', '$232$', '$244$', '$256$', '$284$']
+  answer: C
+  hints:
+    - Count the numbers with no $3$ and no $7$. Write numbers below $500$ with three digits, using leading zeros.
+  solution: |
+    Count the numbers from $000$ to $499$ with no $3$ or $7$. The hundreds digit is $0$, $1$, $2$ or $4$ ($4$ choices). The other two digits each have $8$ choices. That gives $4 \cdot 64 = 256$, which includes $000$. So $255$ numbers from $1$ to $499$ avoid both digits, and $500$ does too, for $256$.
+    The answer is $500 - 256 = \boxed{244}$.
+
+- id: cp-100
+  topic: counting-probability
+  lesson: complementary-casework
+  title: Every suit in the hand
+  level: AIME
+  difficulty: 4
+  statement: Let $N$ be the number of $5$-card hands from a standard $52$-card deck that contain at least one card of each of the four suits. Find the remainder when $N$ is divided by $1000$.
+  answer: 464
+  hints:
+    - With $5$ cards and $4$ suits, exactly one suit appears twice.
+  solution: |
+    Every suit appears, so the suits split as $2, 1, 1, 1$. Choose the suit that appears twice ($4$ ways) and its two cards ($\binom{13}{2} = 78$ ways). Each other suit contributes one of its $13$ cards. So
+    $$
+    N = 4 \cdot 78 \cdot 13^3 = 312 \cdot 2197 = 685464,
+    $$
+    and the remainder is $\boxed{464}$.
+
+- id: cp-101
+  topic: counting-probability
+  lesson: complementary-casework
+  title: An even sum of three
+  level: AIME
+  difficulty: 3
+  statement: How many $3$-element subsets of $\{1, 2, 3, \ldots, 15\}$ have an even sum?
+  answer: 231
+  hints:
+    - The sum is even when the number of odd elements is even.
+  solution: |
+    There are $8$ odd and $7$ even numbers. The sum of three numbers is even when there are $0$ or $2$ odd ones.
+    - Three evens: $\binom{7}{3} = 35$.
+    - Two odds and one even: $\binom{8}{2} \cdot 7 = 196$.
+
+    The total is $35 + 196 = \boxed{231}$.
+
+- id: cp-102
+  topic: counting-probability
+  lesson: complementary-casework
+  title: An odd digit sum
+  level: AMC 10
+  difficulty: 2
+  statement: How many integers from $1$ to $1000$, inclusive, have an odd digit sum?
+  choices: ['$499$', '$500$', '$501$', '$502$', '$550$']
+  answer: C
+  hints:
+    - Write the numbers $000$ to $999$ with three digits. Changing the last digit between $2k$ and $2k+1$ flips the parity of the sum.
+  solution: |
+    Among $000$ to $999$, pair each number ending in $2k$ with the one ending in $2k + 1$. In each pair exactly one has an odd digit sum, so $500$ do. The number $000$ has an even sum, so all $500$ are between $1$ and $999$. Finally $1000$ has digit sum $1$, which is odd.
+    The answer is $500 + 1 = \boxed{501}$.
+
+- id: cp-103
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: One part at least two
+  level: AMC 10
+  difficulty: 2
+  statement: How many ordered triples of positive integers $(x, y, z)$ satisfy $x + y + z = 10$ and $x \ge 2$?
+  choices: ['$21$', '$28$', '$36$', '$45$', '$55$']
+  answer: B
+  hints:
+    - Write $x = x' + 1$ with $x' \ge 1$.
+  solution: |
+    Let $x = x' + 1$. Then $x', y, z$ are positive with $x' + y + z = 9$. By stars and bars there are $\binom{8}{2} = \boxed{28}$ solutions.
+
+- id: cp-104
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: No more than three apples
+  level: AMC 12
+  difficulty: 3
+  statement: In how many ways can $8$ identical apples be given to $4$ people so that nobody gets more than $3$ apples? (Some people may get none.)
+  choices: ['$25$', '$31$', '$35$', '$40$', '$165$']
+  answer: B
+  hints:
+    - Count all distributions, then subtract those where someone gets $4$ or more.
+  solution: |
+    Without limits there are $\binom{11}{3} = 165$ distributions. If a given person gets at least $4$, hand them $4$ first and share the other $4$ freely: $\binom{7}{3} = 35$. Two people can both get at least $4$ only by getting exactly $4$ each: $1$ way for each of the $\binom42 = 6$ pairs.
+    By inclusion-exclusion, $165 - 4 \cdot 35 + 6 = \boxed{31}$.
+
+- id: cp-105
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Even parts only
+  level: AIME
+  difficulty: 3
+  statement: How many ordered $5$-tuples of nonnegative **even** integers have sum $12$?
+  answer: 210
+  hints:
+    - Write each part as $2y_i$.
+  solution: |
+    Write each part as $2y_i$ with $y_i \ge 0$. Then $y_1 + \dots + y_5 = 6$, which has $\binom{6 + 4}{4} = \binom{10}{4} = \boxed{210}$ solutions.
+
+- id: cp-106
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Coins of two and three
+  level: AIME
+  difficulty: 4
+  statement: Find the number of ordered triples $(a, b, c)$ of nonnegative integers with $a + 2b + 3c = 30$.
+  answer: 91
+  hints:
+    - Once $b$ and $c$ are chosen, $a$ is determined. Fix $c$ and count the possible $b$.
+  solution: |
+    For a fixed $c$, any $b$ with $0 \le 2b \le 30 - 3c$ works, giving $\lfloor (30 - 3c)/2 \rfloor + 1$ choices. For $c = 0, 1, \dots, 10$ these are
+    $$
+    16, 14, 13, 11, 10, 8, 7, 5, 4, 2, 1,
+    $$
+    which sum to $\boxed{91}$.
+
+- id: cp-107
+  topic: counting-probability
+  lesson: stars-and-bars
+  title: Digits adding to ten
+  level: AMC 10
+  difficulty: 3
+  statement: How many three-digit positive integers have digits that add up to $10$?
+  choices: ['$45$', '$54$', '$55$', '$63$', '$66$']
+  answer: B
+  hints:
+    - Let the first digit be $a' + 1$. Then use stars and bars, and remove any case with a digit above $9$.
+  solution: |
+    Write the digits as $a, b, c$ with $a \ge 1$, and let $a = a' + 1$. Then $a' + b + c = 9$ with all parts nonnegative: $\binom{11}{2} = 55$ solutions.
+    Every part is at most $9$, so $b$ and $c$ are fine, but $a' = 9$ would make $a = 10$. That one case ($a' = 9$, $b = c = 0$) is not allowed, leaving $\boxed{54}$.
+
+- id: cp-108
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Multiples of 4 or 6
+  level: AMC 10
+  difficulty: 1
+  statement: How many integers from $1$ to $300$, inclusive, are divisible by $4$ or by $6$?
+  choices: ['$75$', '$100$', '$110$', '$125$', '$150$']
+  answer: B
+  hints:
+    - Numbers divisible by both are the multiples of $\operatorname{lcm}(4, 6) = 12$.
+  solution: |
+    There are $75$ multiples of $4$ and $50$ multiples of $6$. Multiples of both are multiples of $12$: $25$ of them. So $75 + 50 - 25 = \boxed{100}$.
+
+- id: cp-109
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Out of their first three places
+  level: AMC 12
+  difficulty: 3
+  statement: How many orderings of $1, 2, 3, 4, 5$ have $1$ not in the first position, $2$ not in the second position and $3$ not in the third position?
+  choices: ['$44$', '$53$', '$64$', '$78$', '$96$']
+  answer: C
+  hints:
+    - Use inclusion-exclusion on the three events "$k$ is in position $k$" for $k = 1, 2, 3$.
+  solution: |
+    There are $120$ orderings. Fixing one of the three numbers in place leaves $4! = 24$; fixing two leaves $3! = 6$; fixing all three leaves $2! = 2$. So
+    $$
+    120 - 3 \cdot 24 + 3 \cdot 6 - 2 = \boxed{64}.
+    $$
+
+- id: cp-110
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Avoiding three blocks
+  level: AIME
+  difficulty: 5
+  statement: Find the number of orderings of $1, 2, 3, 4, 5, 6$ in which none of the blocks $12$, $34$, $56$ appears, where a block means the two numbers are next to each other in that order.
+  answer: 426
+  hints:
+    - If the block $12$ appears, glue $1$ and $2$ into one tile. How many orderings contain it?
+    - Then apply inclusion-exclusion to the three blocks.
+  solution: |
+    An ordering containing a given block is an ordering of $5$ tiles: $5! = 120$. Two given blocks: $4! = 24$. All three: $3! = 6$. By inclusion-exclusion the number with none is
+    $$
+    720 - 3 \cdot 120 + 3 \cdot 24 - 6 = \boxed{426}.
+    $$
+
+- id: cp-111
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Exactly three get their own hat
+  level: AIME
+  difficulty: 4
+  statement: Seven people check their hats, and the hats are handed back in a random order. The probability that exactly three people get their own hat back is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 17
+  hints:
+    - Choose the three lucky people. The other four must all get the wrong hat.
+    - The number of ways to give $4$ hats so that nobody gets their own is the derangement number $D_4 = 9$.
+  solution: |
+    Choose the three people who get their own hats: $\binom{7}{3} = 35$ ways. The other four must form a derangement, and $D_4 = 4!\left(1 - 1 + \frac12 - \frac16 + \frac1{24}\right) = 9$. So the probability is
+    $$
+    \frac{35 \cdot 9}{7!} = \frac{315}{5040} = \frac{1}{16},
+    $$
+    and $m + n = \boxed{17}$.
+
+- id: cp-112
+  topic: counting-probability
+  lesson: inclusion-exclusion
+  title: Square or cube, not both
+  level: AMC 12
+  difficulty: 2
+  statement: How many integers from $1$ to $1000$ are perfect squares or perfect cubes, but not both?
+  choices: ['$26$', '$32$', '$35$', '$38$', '$41$']
+  answer: C
+  hints:
+    - A number that is both a square and a cube is a sixth power.
+  solution: |
+    There are $31$ squares ($1^2$ to $31^2$) and $10$ cubes. The numbers that are both are sixth powers: $1$, $64$ and $729$. "Exactly one" counts each set without the overlap:
+    $$
+    (31 - 3) + (10 - 3) = \boxed{35}.
+    $$
+
+- id: cp-113
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Two hearts
+  level: AMC 10
+  difficulty: 1
+  statement: Two cards are drawn at random, without replacement, from a standard $52$-card deck. What is the probability that both are hearts?
+  choices: ['$\frac{1}{4}$', '$\frac{1}{13}$', '$\frac{1}{16}$', '$\frac{1}{17}$', '$\frac{1}{26}$']
+  answer: D
+  hints:
+    - After the first heart is drawn, $12$ of the remaining $51$ cards are hearts.
+  solution: |
+    The probability is $\frac{13}{52} \cdot \frac{12}{51} = \frac14 \cdot \frac{4}{17} = \boxed{\frac{1}{17}}$.
+
+- id: cp-114
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Three dice make ten
+  level: AMC 10
+  difficulty: 2
+  statement: Three fair six-sided dice are rolled. What is the probability that the numbers add up to $10$?
+  choices: ['$\frac{1}{9}$', '$\frac{1}{8}$', '$\frac{5}{36}$', '$\frac{1}{6}$', '$\frac{25}{216}$']
+  answer: B
+  hints:
+    - Count solutions of $a + b + c = 10$ with each value from $1$ to $6$.
+  solution: |
+    Let $a = a' + 1$ and so on, so $a' + b' + c' = 7$ with each part from $0$ to $5$. Without the cap there are $\binom{9}{2} = 36$ solutions.
+    A part that is too big is $6$ or $7$. If $a' \ge 6$, write $a' = 6 + a''$; then $a'' + b' + c' = 1$, which has $3$ solutions. The same holds for $b'$ and $c'$, and two parts can't both be that big. So there are $36 - 9 = 27$ good rolls.
+    The probability is $\frac{27}{216} = \boxed{\frac{1}{8}}$.
+
+- id: cp-115
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Expected descents
+  level: AMC 12
+  difficulty: 3
+  statement: The numbers $1$ through $8$ are arranged in a random order $a_1, a_2, \ldots, a_8$. A descent is a position $i$ with $a_i > a_{i+1}$. What is the expected number of descents?
+  choices: ['$3$', '$\frac{28}{9}$', '$\frac{7}{2}$', '$4$', '$\frac{7}{4}$']
+  answer: C
+  hints:
+    - Use linearity of expectation over the $7$ adjacent pairs.
+  solution: |
+    Each of the $7$ adjacent pairs is equally likely to be increasing or decreasing, so each is a descent with probability $\frac12$. By linearity of expectation the expected number is $7 \cdot \frac12 = \boxed{\frac{7}{2}}$.
+
+- id: cp-116
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: An acute triangle in a 9-gon
+  level: AIME
+  difficulty: 4
+  statement: Three different vertices of a regular $9$-gon are chosen at random. The probability that they form an acute triangle is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 19
+  hints:
+    - An inscribed triangle is acute exactly when its vertices don't all lie in a closed half of the circle.
+    - Going around the circle, the three gaps between chosen vertices add up to $9$ steps. Each gap must be at most $4$.
+  solution: |
+    The triangle is acute exactly when every arc between consecutive chosen vertices is less than half the circle, so each gap is at most $4$ steps. The gaps are positive and add to $9$. The possibilities are $(1,4,4)$, $(2,3,4)$ and $(3,3,3)$ in some order: $3 + 6 + 1 = 10$ ordered gap patterns.
+    Each pattern can start at any of $9$ vertices, and each triangle is counted $3$ times (once per starting vertex). So there are $\frac{10 \cdot 9}{3} = 30$ acute triangles out of $\binom{9}{3} = 84$.
+    The probability is $\frac{30}{84} = \frac{5}{14}$, and $m + n = \boxed{19}$.
+
+- id: cp-117
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Six before seven
+  level: AIME
+  difficulty: 3
+  statement: A pair of fair dice is rolled repeatedly until the sum is either $6$ or $7$. The probability that a sum of $6$ comes first is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 16
+  hints:
+    - Rolls that are neither $6$ nor $7$ change nothing. Only compare the chances of $6$ and $7$ on one roll.
+  solution: |
+    On a single roll, a sum of $6$ has probability $\frac{5}{36}$ and a sum of $7$ has probability $\frac{6}{36}$. Other rolls just repeat the process, so the answer is
+    $$
+    \frac{5/36}{5/36 + 6/36} = \frac{5}{11},
+    $$
+    and $m + n = \boxed{16}$.
+
+- id: cp-118
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: Three in arithmetic progression
+  level: AIME
+  difficulty: 4
+  statement: Three different numbers are chosen at random from $\{1, 2, 3, \ldots, 20\}$. The probability that they can be arranged to form an arithmetic progression is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 41
+  hints:
+    - An arithmetic progression $a < b < c$ is determined by $a$ and $c$, and needs $b = \frac{a + c}{2}$ to be an integer.
+  solution: |
+    The set works exactly when its smallest and largest numbers have the same parity, because then the middle one is their average. Pairs of same-parity numbers: $\binom{10}{2} + \binom{10}{2} = 90$, each giving one good set.
+    There are $\binom{20}{3} = 1140$ sets in all, so the probability is $\frac{90}{1140} = \frac{3}{38}$ and $m + n = \boxed{41}$.
+
+- id: cp-119
+  topic: counting-probability
+  lesson: probability-expected-value
+  title: An even product
+  level: AMC 10
+  difficulty: 1
+  statement: Two numbers are chosen independently and at random from $\{1, 2, \ldots, 10\}$ (they may be equal). What is the probability that their product is even?
+  choices: ['$\frac{1}{2}$', '$\frac{5}{8}$', '$\frac{2}{3}$', '$\frac{3}{4}$', '$\frac{9}{10}$']
+  answer: D
+  hints:
+    - The product is odd only when both numbers are odd.
+  solution: |
+    The product is odd only if both numbers are odd, which has probability $\frac12 \cdot \frac12 = \frac14$. So the probability of an even product is $\boxed{\frac{3}{4}}$.
+
+- id: cp-120
+  topic: counting-probability
+  lesson: recursion-states
+  title: Tiles of one and three
+  level: AMC 10
+  difficulty: 2
+  statement: In how many ways can a $1 \times 7$ strip be tiled using $1 \times 1$ and $1 \times 3$ tiles?
+  choices: ['$6$', '$8$', '$9$', '$10$', '$13$']
+  answer: C
+  hints:
+    - Look at the tile on the left end. It covers $1$ or $3$ squares.
+  solution: |
+    Let $t_n$ count tilings of a $1 \times n$ strip. The left tile has length $1$ or $3$, so $t_n = t_{n-1} + t_{n-3}$, with $t_0 = t_1 = t_2 = 1$. Then
+    $$
+    t_3 = 2,\ t_4 = 3,\ t_5 = 4,\ t_6 = 6,\ t_7 = \boxed{9}.
+    $$
+
+- id: cp-121
+  topic: counting-probability
+  lesson: recursion-states
+  title: No two long steps in a row
+  level: AMC 12
+  difficulty: 3
+  statement: Mira climbs $10$ stairs taking $1$ or $2$ stairs at a time, but she never takes two $2$-stair steps in a row. In how many ways can she climb the stairs?
+  choices: ['$34$', '$41$', '$55$', '$60$', '$89$']
+  answer: B
+  hints:
+    - If her first step is $2$ stairs and she isn't done, her next step must be $1$ stair.
+  solution: |
+    Let $a_n$ count the ways for $n$ stairs. If the first step is $1$, there are $a_{n-1}$ ways to finish. If it is $2$, the next step is forced to be $1$ (when $n \ge 3$), leaving $a_{n-3}$. So $a_n = a_{n-1} + a_{n-3}$ for $n \ge 3$, with $a_0 = 1$, $a_1 = 1$, $a_2 = 2$:
+    $$
+    3, 4, 6, 9, 13, 19, 28, \boxed{41}.
+    $$
+
+- id: cp-122
+  topic: counting-probability
+  lesson: recursion-states
+  title: Reaching a total of four
+  level: AIME
+  difficulty: 4
+  statement: A fair six-sided die is rolled repeatedly, and the results are added up. The rolling stops as soon as the total is at least $4$. The expected number of rolls is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 559
+  hints:
+    - Let $E_s$ be the expected number of rolls still needed when the total is $s$. Then $E_s = 0$ for $s \ge 4$.
+    - Work backward from $E_3$.
+  solution: |
+    For $s \le 3$, $E_s = 1 + \frac16(E_{s+1} + \dots + E_{s+6})$, and only states below $4$ contribute.
+    - $E_3 = 1$.
+    - $E_2 = 1 + \frac16 E_3 = \frac76$.
+    - $E_1 = 1 + \frac16\left(\frac76 + 1\right) = \frac{49}{36}$.
+    - $E_0 = 1 + \frac16\left(\frac{49}{36} + \frac76 + 1\right) = 1 + \frac{127}{216} = \frac{343}{216}$.
+
+    So $m + n = 343 + 216 = \boxed{559}$. (Notice $E_{4-k} = \left(\frac76\right)^{k-1}$.)
+
+- id: cp-123
+  topic: counting-probability
+  lesson: recursion-states
+  title: No three ones in a row
+  level: AIME
+  difficulty: 3
+  statement: How many strings of ten $0$s and $1$s contain no three consecutive $1$s?
+  answer: 504
+  hints:
+    - A good string starts with $0$, $10$ or $110$, followed by a shorter good string.
+  solution: |
+    Let $b_n$ count good strings of length $n$. Splitting on how the string starts ($0$, $10$ or $110$) gives $b_n = b_{n-1} + b_{n-2} + b_{n-3}$, with $b_0 = 1$, $b_1 = 2$, $b_2 = 4$. Then
+    $$
+    7, 13, 24, 44, 81, 149, 274, \boxed{504}.
+    $$
+
+- id: cp-124
+  topic: counting-probability
+  lesson: recursion-states
+  title: A bug on a triangle
+  level: AIME
+  difficulty: 4
+  statement: A bug starts at one vertex of a triangle. Each minute it moves to one of the other two vertices, each with probability $\frac12$. The probability that it is back at its starting vertex after $8$ moves is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 171
+  hints:
+    - Let $p_k$ be the probability of being at the start after $k$ moves. If the bug is not at the start, it gets there next move with probability $\frac12$.
+  solution: |
+    The bug can only reach the start from another vertex, with probability $\frac12$. So $p_k = \frac12(1 - p_{k-1})$, with $p_0 = 1$:
+    $$
+    0, \tfrac12, \tfrac14, \tfrac38, \tfrac{5}{16}, \tfrac{11}{32}, \tfrac{21}{64}, \tfrac{43}{128}.
+    $$
+    So $p_8 = \frac{43}{128}$ and $m + n = \boxed{171}$.
+
+- id: cp-125
+  topic: counting-probability
+  lesson: recursion-states
+  title: Dominoes on a 3 by 6 board
+  level: AMC 12
+  difficulty: 4
+  statement: In how many ways can a $3 \times 6$ rectangle be tiled with $1 \times 2$ dominoes?
+  choices: ['$22$', '$33$', '$41$', '$45$', '$64$']
+  answer: C
+  hints:
+    - A $3 \times 2$ block can be tiled in $3$ ways. But some tilings don't split into $3 \times 2$ blocks.
+    - With $T_n$ for a $3 \times n$ board, $T_n = 4T_{n-2} - T_{n-4}$.
+  solution: |
+    Let $T_n$ count tilings of a $3 \times n$ board ($n$ even). Look at the first place, scanning from the left, where the tiling splits cleanly. The first piece is either a $3 \times 2$ block ($3$ tilings) or a longer piece of length $2k$ with $k \ge 2$, and each of those can be tiled in exactly $2$ ways that don't split earlier. So
+    $$
+    T_n = 3T_{n-2} + 2(T_{n-4} + T_{n-6} + \dots + T_0),
+    $$
+    which simplifies to $T_n = 4T_{n-2} - T_{n-4}$. With $T_0 = 1$ and $T_2 = 3$: $T_4 = 11$ and $T_6 = 44 - 3 = \boxed{41}$.
+
+- id: cp-126
+  topic: counting-probability
+  lesson: binomial-identities
+  title: A cubed term
+  level: AMC 10
+  difficulty: 1
+  statement: What is the coefficient of $x^3$ in the expansion of $(1 + 2x)^5$?
+  choices: ['$10$', '$40$', '$80$', '$160$', '$240$']
+  answer: C
+  hints:
+    - The $x^3$ term is $\binom{5}{3}(2x)^3$.
+  solution: |
+    The term is $\binom{5}{3}(2x)^3 = 10 \cdot 8x^3$, so the coefficient is $\boxed{80}$.
+
+- id: cp-127
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Weighted by powers of three
+  level: AMC 10
+  difficulty: 2
+  statement: What is $\displaystyle\sum_{k=0}^{6} \binom{6}{k} 3^k$?
+  choices: ['$729$', '$1024$', '$2187$', '$4096$', '$15625$']
+  answer: D
+  hints:
+    - This is the binomial expansion of $(1 + x)^6$ at one value of $x$.
+  solution: |
+    By the binomial theorem, $\sum_{k} \binom{6}{k} 3^k = (1 + 3)^6 = 4^6 = \boxed{4096}$.
+
+- id: cp-128
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Odd entries in row 100
+  level: AIME
+  difficulty: 4
+  statement: For how many integers $k$ with $0 \le k \le 100$ is $\binom{100}{k}$ odd?
+  answer: 8
+  hints:
+    - By Lucas's theorem, $\binom{n}{k}$ is odd exactly when every binary digit of $k$ is at most the matching digit of $n$.
+  solution: |
+    In binary, $100 = 1100100_2$, which has three $1$s. $\binom{100}{k}$ is odd exactly when $k$ uses only those three positions in binary. Each position is in or out, so there are $2^3 = \boxed{8}$ such $k$. (The answer is entered as $008$.)
+
+- id: cp-129
+  topic: counting-probability
+  lesson: binomial-identities
+  title: A trinomial power
+  level: AIME
+  difficulty: 3
+  statement: Find the coefficient of $x^5$ in the expansion of $(1 + x + x^2)^5$.
+  answer: 51
+  hints:
+    - From each of the $5$ factors pick $1$, $x$ or $x^2$. Count picks whose exponents add to $5$.
+  solution: |
+    Suppose $t$ factors give $x^2$, $5 - 2t$ give $x$ and the rest give $1$.
+    - $t = 0$: all five give $x$: $1$ way.
+    - $t = 1$: one $x^2$, three $x$, one $1$: $\frac{5!}{1!\,3!\,1!} = 20$.
+    - $t = 2$: two $x^2$, one $x$, two $1$: $\frac{5!}{2!\,1!\,2!} = 30$.
+
+    The coefficient is $1 + 20 + 30 = \boxed{51}$.
+
+- id: cp-130
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Squared subset sizes
+  level: AIME
+  difficulty: 4
+  statement: For each subset $S$ of $\{1, 2, \ldots, 10\}$, write down $|S|^2$, the square of its number of elements. Find the remainder when the sum of all $2^{10}$ numbers is divided by $1000$.
+  answer: 160
+  hints:
+    - The sum is $\sum_k k^2 \binom{10}{k}$. Write $k^2 = k(k-1) + k$.
+    - Count ordered pairs of elements in $S$, and single elements in $S$.
+  solution: |
+    Write $k^2 = k(k - 1) + k$. Summing $k\binom{10}{k}$ counts pairs (subset, chosen element): $10 \cdot 2^9$. Summing $k(k-1)\binom{10}{k}$ counts (subset, ordered pair of different elements): $10 \cdot 9 \cdot 2^8$. So the total is
+    $$
+    10 \cdot 9 \cdot 256 + 10 \cdot 512 = 23040 + 5120 = 28160,
+    $$
+    and the remainder is $\boxed{160}$.
+
+- id: cp-131
+  topic: counting-probability
+  lesson: binomial-identities
+  title: Staying below the diagonal
+  level: AMC 12
+  difficulty: 3
+  statement: A path from $(0, 0)$ to $(5, 5)$ uses unit steps right or up. How many such paths never go above the line $y = x$ (they may touch it)?
+  choices: ['$36$', '$42$', '$48$', '$126$', '$252$']
+  answer: B
+  hints:
+    - This is a Catalan number. Count bad paths with the reflection trick.
+  solution: |
+    There are $\binom{10}{5} = 252$ paths in all. A bad path first touches the line $y = x + 1$ somewhere. Reflecting the part after that point across $y = x + 1$ gives a path to $(4, 6)$, and this matches bad paths with all $\binom{10}{4} = 210$ paths to $(4, 6)$.
+    So the answer is $252 - 210 = \boxed{42}$, the Catalan number $C_5$.
