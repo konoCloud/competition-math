@@ -1593,3 +1593,640 @@
     Put masses so $D$ balances $B, C$ with $BD : DC = 2 : 1$ and $E$ balances $C, A$ with $CE : EA = 2 : 1$: take $B = 1$, $C = 2$, $A = 4$. Then cevians $AD$ and $BE$ meet at $P$ with $AP : PD = 3 : 4$ and $BP : PE = 6 : 1$.
     So $[ABP] = \tfrac{3}{7}[ABD] = \tfrac37 \cdot \tfrac23 \cdot 700 = 200$. By symmetry, $[BCQ] = [CAR] = 200$ as well, where $Q$ and $R$ are the other two crossing points.
     The three triangles $ABP$, $BCQ$ and $CAR$ cover everything except the middle triangle, so its area is $700 - 600 = \boxed{100}$.
+
+- id: ge-092
+  topic: geometry
+  lesson: triangle-basics
+  title: Legs nine and twelve
+  level: AMC 10
+  difficulty: 1
+  statement: A right triangle has legs of length $9$ and $12$. How long is its hypotenuse?
+  choices: ['$13$', '$14$', '$15$', '$16$', '$21$']
+  answer: C
+  hints:
+    - This is a multiple of the $3$-$4$-$5$ triangle.
+  solution: |
+    $9^2 + 12^2 = 81 + 144 = 225$, so the hypotenuse is $\boxed{15}$ (the triangle is $3$-$4$-$5$ scaled by $3$).
+
+- id: ge-093
+  topic: geometry
+  lesson: triangle-basics
+  title: An isosceles triangle
+  level: AMC 10
+  difficulty: 2
+  statement: A triangle has side lengths $10$, $10$ and $12$. What is its area?
+  choices: ['$40$', '$48$', '$50$', '$60$', '$96$']
+  answer: B
+  hints:
+    - The altitude to the base of length $12$ splits it into two halves of $6$.
+  solution: |
+    The altitude to the base bisects it, so its length is $\sqrt{10^2 - 6^2} = 8$. The area is $\frac12 \cdot 12 \cdot 8 = \boxed{48}$.
+
+- id: ge-094
+  topic: geometry
+  lesson: triangle-basics
+  title: Splitting the side of length 15
+  level: AMC 12
+  difficulty: 2
+  statement: In triangle $ABC$, $AB = 8$, $AC = 12$ and $BC = 15$. The bisector of angle $A$ meets $\overline{BC}$ at $D$. What is $BD$?
+  choices: ['$5$', '$6$', '$7.5$', '$8$', '$9$']
+  answer: B
+  hints:
+    - >-
+      The angle bisector theorem gives $BD : DC = AB : AC$.
+  solution: |
+    $BD : DC = 8 : 12 = 2 : 3$, so $BD = \frac25 \cdot 15 = \boxed{6}$.
+
+- id: ge-095
+  topic: geometry
+  lesson: triangle-basics
+  title: Three inscribed circles
+  level: AIME
+  difficulty: 3
+  statement: Triangle $ABC$ has a right angle at $C$, with $AC = 15$ and $BC = 20$. The altitude from $C$ meets $\overline{AB}$ at $H$. Find the sum of the inradii of triangles $ABC$, $ACH$ and $BCH$.
+  figure:
+    points:
+      C: [0, 0]
+      A: [15, 0]
+      B: [0, 20]
+      H: foot C A B
+    draw: [A-B-C-A, C-H, right A C B, right C H B]
+  answer: 12
+  hints:
+    - The inradius of a right triangle with legs $a$, $b$ and hypotenuse $c$ is $\frac{a + b - c}{2}$.
+    - Triangles $ACH$ and $CBH$ are similar to $ABC$.
+  solution: |
+    For $ABC$, the hypotenuse is $25$, so its inradius is $\frac{15 + 20 - 25}{2} = 5$.
+    Triangle $ACH$ is similar to $ABC$ with hypotenuse $AC = 15$, a ratio of $\frac{15}{25} = \frac35$, so its inradius is $3$. Triangle $CBH$ has hypotenuse $20$, a ratio of $\frac45$, so its inradius is $4$.
+    The sum is $5 + 3 + 4 = \boxed{12}$.
+
+- id: ge-096
+  topic: geometry
+  lesson: triangle-basics
+  title: The shortest altitude
+  level: AIME
+  difficulty: 3
+  statement: A triangle has side lengths $7$, $15$ and $20$. Its shortest altitude has length $h$. Find $10h$.
+  answer: 42
+  hints:
+    - Find the area with Heron's formula. The shortest altitude goes to the longest side.
+  solution: |
+    The semi-perimeter is $21$, so the area is $\sqrt{21 \cdot 14 \cdot 6 \cdot 1} = \sqrt{1764} = 42$. The shortest altitude is to the side of length $20$: $h = \frac{2 \cdot 42}{20} = 4.2$. So $10h = \boxed{42}$.
+
+- id: ge-097
+  topic: geometry
+  lesson: triangle-basics
+  title: Area from the medians
+  level: AIME
+  difficulty: 4
+  statement: The three medians of a triangle have lengths $9$, $12$ and $15$. Find the area of the triangle.
+  answer: 72
+  hints:
+    - A triangle's area is $\frac43$ times the area of a triangle whose sides are its three medians.
+  solution: |
+    The medians form a right triangle ($9^2 + 12^2 = 15^2$) with area $\frac12 \cdot 9 \cdot 12 = 54$. The original triangle's area is $\frac43 \cdot 54 = \boxed{72}$.
+    Why $\frac43$: the centroid splits each median $2 : 1$. Translating pieces of the medians shows that the triangle with sides $\frac23$ of each median has area $\frac13$ of the original, and scaling by $\frac32$ multiplies area by $\frac94$, giving $\frac94 \cdot \frac13 = \frac34$.
+
+- id: ge-098
+  topic: geometry
+  lesson: area-techniques
+  title: Trapezoid area
+  level: AMC 10
+  difficulty: 1
+  statement: A trapezoid has parallel sides of length $6$ and $10$ and height $5$. What is its area?
+  choices: ['$30$', '$40$', '$50$', '$60$', '$80$']
+  answer: B
+  hints:
+    - Area is the average of the parallel sides times the height.
+  solution: |
+    $\frac{6 + 10}{2} \cdot 5 = \boxed{40}$.
+
+- id: ge-099
+  topic: geometry
+  lesson: area-techniques
+  title: The centroid's share
+  level: AMC 10
+  difficulty: 2
+  statement: Triangle $ABC$ has area $90$, and $G$ is the point where its three medians meet. What is the area of triangle $GBC$?
+  choices: ['$15$', '$18$', '$30$', '$45$', '$60$']
+  answer: C
+  hints:
+    - $G$ is two thirds of the way from $A$ to the midpoint of $BC$. How does its height above $BC$ compare with $A$'s?
+  solution: |
+    The centroid lies $\frac23$ of the way along the median from $A$, so its distance to $BC$ is $\frac13$ of $A$'s. With the same base $BC$, triangle $GBC$ has $\frac13$ of the area: $\boxed{30}$.
+
+- id: ge-100
+  topic: geometry
+  lesson: area-techniques
+  title: Circle in an equilateral triangle
+  level: AMC 12
+  difficulty: 3
+  statement: What is the area of the circle inscribed in an equilateral triangle with side length $6$?
+  choices: ['$2\pi$', '$3\pi$', '$4\pi$', '$6\pi$', '$12\pi$']
+  answer: B
+  hints:
+    - Use $K = rs$, with $K = \frac{\sqrt3}{4} \cdot 36$ and $s = 9$.
+  solution: |
+    The area is $9\sqrt3$ and the semi-perimeter is $9$, so $r = \frac{9\sqrt3}{9} = \sqrt3$. The circle's area is $\pi r^2 = \boxed{3\pi}$.
+
+- id: ge-101
+  topic: geometry
+  lesson: area-techniques
+  title: A thin triangle
+  level: AIME
+  difficulty: 3
+  statement: Find the area of a triangle with side lengths $9$, $10$ and $17$.
+  answer: 36
+  hints:
+    - Use Heron's formula with $s = 18$.
+  solution: |
+    $K = \sqrt{18 \cdot 9 \cdot 8 \cdot 1} = \sqrt{1296} = \boxed{36}$.
+
+- id: ge-102
+  topic: geometry
+  lesson: area-techniques
+  title: A square in the corner
+  level: AIME
+  difficulty: 4
+  statement: A right triangle has legs $7$ and $24$. A square sits inside it with one corner at the right angle, two sides along the legs, and the opposite corner on the hypotenuse. The square's side length is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  figure:
+    points:
+      C: [0, 0]
+      A: [24, 0]
+      B: [0, 7]
+      _P: [5.41935, 0]
+      S: [5.41935, 5.41935]
+      _Q: [0, 5.41935]
+    draw: [fill C _P S _Q, A-B-C-A, _P-S-_Q]
+    labels: {S: ne}
+  answer: 199
+  hints:
+    - Split the triangle into the square and two right triangles, and add up areas. Or use the line through the hypotenuse.
+  solution: |
+    Put the right angle at the origin with legs along the axes. The hypotenuse is $\frac{x}{24} + \frac{y}{7} = 1$. The far corner of the square is $(s, s)$, so
+    $$
+    \frac{s}{24} + \frac{s}{7} = 1 \quad\Rightarrow\quad s = \frac{7 \cdot 24}{7 + 24} = \frac{168}{31}.
+    $$
+    So $m + n = \boxed{199}$.
+
+- id: ge-103
+  topic: geometry
+  lesson: area-techniques
+  title: Diagonals at thirty degrees
+  level: AIME
+  difficulty: 4
+  statement: The diagonals of a convex quadrilateral have lengths $10$ and $16$ and meet at an angle of $30^\circ$. Find the area of the quadrilateral.
+  answer: 40
+  hints:
+    - Split the quadrilateral into four triangles at the point where the diagonals cross.
+  solution: |
+    Let the diagonals cut each other into pieces $a, c$ (with $a + c = 10$) and $b, d$ (with $b + d = 16$). The four triangles have areas $\frac12 ab\sin\theta$, $\frac12 bc\sin\theta$, $\frac12 cd\sin\theta$, $\frac12 da\sin\theta$ (the angles are $30^\circ$ or $150^\circ$, with the same sine). Adding,
+    $$
+    K = \tfrac12 (a + c)(b + d)\sin 30^\circ = \tfrac12 \cdot 10 \cdot 16 \cdot \tfrac12 = \boxed{40}.
+    $$
+
+- id: ge-104
+  topic: geometry
+  lesson: circles
+  title: Circumference from area
+  level: AMC 10
+  difficulty: 1
+  statement: A circle has area $49\pi$. What is its circumference?
+  choices: ['$7\pi$', '$14\pi$', '$21\pi$', '$28\pi$', '$49\pi$']
+  answer: B
+  hints:
+    - Find the radius first.
+  solution: |
+    $\pi r^2 = 49\pi$ gives $r = 7$, so the circumference is $2\pi r = \boxed{14\pi}$.
+
+- id: ge-105
+  topic: geometry
+  lesson: circles
+  title: Half the central angle
+  level: AMC 10
+  difficulty: 2
+  statement: Points $A$, $B$ and $C$ lie on a circle with center $O$, and $\angle AOB = 140^\circ$. Point $C$ is on the major arc $AB$. What is the measure of $\angle ACB$ in degrees?
+  choices: ['$40$', '$70$', '$110$', '$140$', '$220$']
+  answer: B
+  hints:
+    - An inscribed angle is half the central angle on the same arc.
+  solution: |
+    $\angle ACB$ cuts off the minor arc $AB$, which measures $140^\circ$. So $\angle ACB = \boxed{70^\circ}$.
+
+- id: ge-106
+  topic: geometry
+  lesson: circles
+  title: A kite of tangents
+  level: AMC 12
+  difficulty: 3
+  statement: A circle has center $O$ and radius $6$. Point $P$ is $10$ units from $O$, and the two tangent lines from $P$ touch the circle at $S$ and $T$. What is the area of quadrilateral $OSPT$?
+  figure:
+    points:
+      O: [0, 0]
+      P: [10, 0]
+      S: circ O 6 53.1301
+      T: circ O 6 306.8699
+    draw: [circle O 6, fill O S P T, O-S-P-T-O, right O S P, right O T P]
+    labels: {S: n, T: s, O: w}
+  choices: ['$24$', '$30$', '$40$', '$48$', '$60$']
+  answer: D
+  hints:
+    - $OS \perp PS$, so triangle $OSP$ is right with hypotenuse $10$.
+  solution: |
+    Each tangent has length $\sqrt{10^2 - 6^2} = 8$. The quadrilateral is two right triangles with legs $6$ and $8$, so its area is $2 \cdot \frac12 \cdot 6 \cdot 8 = \boxed{48}$.
+
+- id: ge-107
+  topic: geometry
+  lesson: circles
+  title: Circle through three lattice points
+  level: AIME
+  difficulty: 3
+  statement: A circle passes through $(0, 0)$, $(8, 0)$ and $(0, 6)$. Its area is $k\pi$. Find $k$.
+  answer: 25
+  hints:
+    - The three points form a right triangle. Where is the center of its circumscribed circle?
+  solution: |
+    The points form a right triangle with the right angle at the origin, so the hypotenuse from $(8, 0)$ to $(0, 6)$ is a diameter. It has length $10$, so the radius is $5$ and $k = \boxed{25}$.
+
+- id: ge-108
+  topic: geometry
+  lesson: circles
+  title: A common chord
+  level: AIME
+  difficulty: 4
+  statement: Two circles have radii $10$ and $17$, and their centers are $21$ apart. Find the length of their common chord.
+  figure:
+    points:
+      _O1: [0, 0]
+      _O2: [21, 0]
+      P: [6, 8]
+      Q: [6, -8]
+    draw: [circle _O1 10, circle _O2 17, P-Q, ~_O1-_O2, ~_O1-P-_O2]
+    labels: {P: n, Q: s}
+  answer: 16
+  hints:
+    - The chord is perpendicular to the line of centers. Half of it is the height of the triangle with sides $10$, $17$, $21$.
+  solution: |
+    The centers and one end $P$ of the chord form a triangle with sides $10$, $17$, $21$. Heron's formula with $s = 24$ gives area $\sqrt{24 \cdot 14 \cdot 7 \cdot 3} = 84$. The height to the side $21$ is $\frac{2 \cdot 84}{21} = 8$, which is half the chord. The chord has length $\boxed{16}$.
+
+- id: ge-109
+  topic: geometry
+  lesson: circles
+  title: The shortest chord through a point
+  level: AIME
+  difficulty: 3
+  statement: A circle has center $O$ and radius $13$, and point $P$ is inside it with $OP = 5$. Find the length of the shortest chord through $P$.
+  answer: 24
+  hints:
+    - The shortest chord through $P$ is perpendicular to $OP$.
+  solution: |
+    The chord through $P$ perpendicular to $OP$ is the shortest, because its distance from the center is the largest possible, $5$. Half its length is $\sqrt{13^2 - 5^2} = 12$, so the chord is $\boxed{24}$.
+
+- id: ge-110
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Distance between two points
+  level: AMC 10
+  difficulty: 1
+  statement: What is the distance between $(1, 2)$ and $(7, 10)$?
+  choices: ['$8$', '$9$', '$10$', '$12$', '$14$']
+  answer: C
+  hints:
+    - The differences are $6$ and $8$.
+  solution: |
+    $\sqrt{6^2 + 8^2} = \sqrt{100} = \boxed{10}$.
+
+- id: ge-111
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Where the line crosses the y-axis
+  level: AMC 10
+  difficulty: 2
+  statement: A line passes through $(2, 3)$ and $(6, 11)$. At what $y$-value does it cross the $y$-axis?
+  choices: ['$-3$', '$-1$', '$0$', '$1$', '$3$']
+  answer: B
+  hints:
+    - Find the slope, then go back $2$ units in $x$ from $(2, 3)$.
+  solution: |
+    The slope is $\frac{11 - 3}{6 - 2} = 2$. Going from $x = 2$ to $x = 0$ lowers $y$ by $4$, so the intercept is $3 - 4 = \boxed{-1}$.
+
+- id: ge-112
+  topic: geometry
+  lesson: coordinate-geometry
+  title: A diamond
+  level: AMC 12
+  difficulty: 2
+  statement: What is the area of the region of points $(x, y)$ with $|x| + |y| \le 5$?
+  choices: ['$25$', '$50$', '$75$', '$100$', '$25\pi$']
+  answer: B
+  hints:
+    - The region is a square with vertices $(\pm 5, 0)$ and $(0, \pm 5)$.
+  solution: |
+    It is a square whose diagonals both have length $10$. Its area is $\frac12 \cdot 10 \cdot 10 = \boxed{50}$.
+
+- id: ge-113
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Lattice points on a circle
+  level: AIME
+  difficulty: 3
+  statement: How many points with integer coordinates lie on the circle $x^2 + y^2 = 25$?
+  answer: 12
+  hints:
+    - List the ways to write $25$ as a sum of two squares, including $0^2$.
+  solution: |
+    $25 = 0^2 + 5^2 = 3^2 + 4^2$. The first gives $(\pm 5, 0)$ and $(0, \pm 5)$: $4$ points. The second gives $(\pm 3, \pm 4)$ and $(\pm 4, \pm 3)$: $8$ points. The total is $\boxed{12}$.
+
+- id: ge-114
+  topic: geometry
+  lesson: coordinate-geometry
+  title: From incenter to circumcenter
+  level: AIME
+  difficulty: 4
+  statement: A triangle has vertices $(0, 0)$, $(12, 0)$ and $(0, 16)$. Let $d$ be the distance between the center of its inscribed circle and the center of its circumscribed circle. Find $d^2$.
+  answer: 20
+  hints:
+    - For a right triangle, the circumcenter is the midpoint of the hypotenuse.
+    - The inradius is $\frac{a + b - c}{2}$, and the incenter is that far from both legs.
+  solution: |
+    The hypotenuse runs from $(12, 0)$ to $(0, 16)$ and has length $20$, so the circumcenter is its midpoint $(6, 8)$. The inradius is $\frac{12 + 16 - 20}{2} = 4$, so the incenter is $(4, 4)$. Then
+    $$
+    d^2 = (6 - 4)^2 + (8 - 4)^2 = \boxed{20}.
+    $$
+    This matches Euler's formula $d^2 = R(R - 2r) = 10 \cdot 2$.
+
+- id: ge-115
+  topic: geometry
+  lesson: coordinate-geometry
+  title: Closest point on a line
+  level: AIME
+  difficulty: 3
+  statement: Let $d$ be the distance from the point $(10, 0)$ to the line $y = 2x$. Find $d^2$.
+  answer: 80
+  hints:
+    - Write the line as $2x - y = 0$ and use the point-to-line distance formula.
+  solution: |
+    $d = \dfrac{|2 \cdot 10 - 0|}{\sqrt{2^2 + 1^2}} = \dfrac{20}{\sqrt5}$, so $d^2 = \dfrac{400}{5} = \boxed{80}$.
+
+- id: ge-116
+  topic: geometry
+  lesson: trigonometry
+  title: Two special values
+  level: AMC 10
+  difficulty: 1
+  statement: What is $\sin 30^\circ + \cos 60^\circ$?
+  choices: ['$0$', '$\frac{1}{2}$', '$1$', '$\frac{3}{2}$', '$2$']
+  answer: C
+  hints:
+    - Both equal $\frac12$.
+  solution: |
+    $\sin 30^\circ = \cos 60^\circ = \frac12$, so the sum is $\boxed{1}$.
+
+- id: ge-117
+  topic: geometry
+  lesson: trigonometry
+  title: From a tangent
+  level: AMC 12
+  difficulty: 2
+  statement: An acute angle $\theta$ has $\tan\theta = \frac{3}{4}$. What is $\sin\theta + \cos\theta$?
+  choices: ['$1$', '$\frac{6}{5}$', '$\frac{7}{5}$', '$\frac{7}{4}$', '$\frac{12}{5}$']
+  answer: C
+  hints:
+    - Draw a right triangle with legs $3$ and $4$.
+  solution: |
+    The triangle with legs $3$, $4$ has hypotenuse $5$, so $\sin\theta = \frac35$ and $\cos\theta = \frac45$. The sum is $\boxed{\frac75}$.
+
+- id: ge-118
+  topic: geometry
+  lesson: trigonometry
+  title: Cosine of the largest angle
+  level: AMC 12
+  difficulty: 3
+  statement: A triangle has side lengths $5$, $6$ and $7$. What is the cosine of its largest angle?
+  choices: ['$-\frac{1}{5}$', '$0$', '$\frac{1}{7}$', '$\frac{1}{5}$', '$\frac{2}{7}$']
+  answer: D
+  hints:
+    - The largest angle is opposite the longest side. Use the law of cosines.
+  solution: |
+    $\cos C = \dfrac{5^2 + 6^2 - 7^2}{2 \cdot 5 \cdot 6} = \dfrac{12}{60} = \boxed{\dfrac15}$.
+
+- id: ge-119
+  topic: geometry
+  lesson: trigonometry
+  title: Law of sines
+  level: AIME
+  difficulty: 3
+  statement: In triangle $ABC$, $\angle A = 30^\circ$, $\angle B = 45^\circ$ and $BC = 10$. Find $AC^2$.
+  answer: 200
+  hints:
+    - $BC$ is opposite $A$, and $AC$ is opposite $B$.
+  solution: |
+    By the law of sines, $\dfrac{AC}{\sin 45^\circ} = \dfrac{BC}{\sin 30^\circ} = 20$. So $AC = 20 \cdot \frac{\sqrt2}{2} = 10\sqrt2$ and $AC^2 = \boxed{200}$.
+
+- id: ge-120
+  topic: geometry
+  lesson: trigonometry
+  title: Eighty-nine squared sines
+  level: AIME
+  difficulty: 4
+  statement: Let $S = \sin^2 1^\circ + \sin^2 2^\circ + \cdots + \sin^2 89^\circ$. Find $2S$.
+  answer: 89
+  hints:
+    - Pair $\sin^2 k^\circ$ with $\sin^2 (90 - k)^\circ = \cos^2 k^\circ$.
+  solution: |
+    For $k = 1, \dots, 44$, $\sin^2 k^\circ + \sin^2(90 - k)^\circ = \sin^2 k^\circ + \cos^2 k^\circ = 1$. That gives $44$, plus the middle term $\sin^2 45^\circ = \frac12$. So $S = 44.5$ and $2S = \boxed{89}$.
+
+- id: ge-121
+  topic: geometry
+  lesson: three-d-geometry
+  title: Volume of a box
+  level: AMC 10
+  difficulty: 1
+  statement: What is the volume of a box measuring $3$ by $4$ by $5$?
+  choices: ['$12$', '$47$', '$50$', '$60$', '$94$']
+  answer: D
+  hints:
+    - Multiply the three dimensions.
+  solution: |
+    $3 \cdot 4 \cdot 5 = \boxed{60}$.
+
+- id: ge-122
+  topic: geometry
+  lesson: three-d-geometry
+  title: Volume of a sphere
+  level: AMC 10
+  difficulty: 2
+  statement: What is the volume of a sphere with radius $3$?
+  choices: ['$9\pi$', '$12\pi$', '$27\pi$', '$36\pi$', '$108\pi$']
+  answer: D
+  hints:
+    - $V = \frac43 \pi r^3$.
+  solution: |
+    $\frac43 \pi \cdot 27 = \boxed{36\pi}$.
+
+- id: ge-123
+  topic: geometry
+  lesson: three-d-geometry
+  title: To the center of a far face
+  level: AMC 12
+  difficulty: 3
+  statement: A cube has edge length $2$. What is the distance from one vertex to the center of a face that does not contain that vertex?
+  choices: ['$\sqrt{3}$', '$2$', '$\sqrt{5}$', '$\sqrt{6}$', '$2\sqrt{2}$']
+  answer: D
+  hints:
+    - Use coordinates with the vertex at the origin. A far face is $x = 2$, with center $(2, 1, 1)$.
+  solution: |
+    The distance from $(0, 0, 0)$ to $(2, 1, 1)$ is $\sqrt{4 + 1 + 1} = \boxed{\sqrt6}$.
+
+- id: ge-124
+  topic: geometry
+  lesson: three-d-geometry
+  title: Lateral area of a cone
+  level: AIME
+  difficulty: 3
+  statement: A right circular cone has base radius $5$ and height $12$. Its curved (lateral) surface area is $k\pi$. Find $k$.
+  answer: 65
+  hints:
+    - The lateral area is $\pi r \ell$, where $\ell$ is the slant height.
+  solution: |
+    The slant height is $\sqrt{5^2 + 12^2} = 13$, so the lateral area is $\pi \cdot 5 \cdot 13 = 65\pi$ and $k = \boxed{65}$.
+
+- id: ge-125
+  topic: geometry
+  lesson: three-d-geometry
+  title: A corner cut from a box
+  level: AIME
+  difficulty: 3
+  statement: A tetrahedron has one vertex where three edges of lengths $3$, $4$ and $12$ meet, each perpendicular to the other two. Find its volume.
+  answer: 24
+  hints:
+    - Use the right triangle with legs $3$ and $4$ as the base. The edge of length $12$ is the height.
+  solution: |
+    The base triangle has area $\frac12 \cdot 3 \cdot 4 = 6$, and the height is $12$. The volume is $\frac13 \cdot 6 \cdot 12 = \boxed{24}$.
+
+- id: ge-126
+  topic: geometry
+  lesson: three-d-geometry
+  title: Height to the slanted face
+  level: AIME
+  difficulty: 5
+  statement: In the tetrahedron with vertices $(0, 0, 0)$, $(3, 0, 0)$, $(0, 4, 0)$ and $(0, 0, 12)$, let $h$ be the distance from the origin to the face through the other three vertices. Then $h^2 = \frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 85
+  hints:
+    - The face lies in the plane $\frac x3 + \frac y4 + \frac z{12} = 1$.
+    - For a plane $ax + by + cz = 1$, the distance from the origin is $\frac{1}{\sqrt{a^2 + b^2 + c^2}}$.
+  solution: |
+    The plane is $\frac x3 + \frac y4 + \frac z{12} = 1$, so
+    $$
+    \frac{1}{h^2} = \frac19 + \frac1{16} + \frac1{144} = \frac{16 + 9 + 1}{144} = \frac{26}{144}.
+    $$
+    So $h^2 = \frac{144}{26} = \frac{72}{13}$ and $m + n = \boxed{85}$.
+
+- id: ge-127
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Through the midpoint of a cevian
+  level: AMC 12
+  difficulty: 3
+  statement: >-
+    In triangle $ABC$, point $D$ lies on $\overline{BC}$ with $BD : DC = 3 : 1$, and $E$ is the midpoint of $\overline{AD}$. Line $BE$ meets $\overline{AC}$ at $F$. What is $\dfrac{AF}{FC}$?
+  figure:
+    points:
+      A: [1, 5]
+      B: [0, 0]
+      C: [4, 0]
+      D: on B C 0.75
+      E: mid A D
+      F: meet B E A C
+    draw: [A-B-C-A, A-D, B-F]
+    labels: {E: w, F: e}
+  choices: ['$\frac{1}{3}$', '$\frac{1}{2}$', '$\frac{3}{4}$', '$1$', '$\frac{4}{3}$']
+  answer: C
+  hints:
+    - Use mass points. Start with masses at $B$ and $C$ that balance at $D$.
+  solution: |
+    For $BD : DC = 3 : 1$, put mass $1$ at $B$ and $3$ at $C$, so $D$ has mass $4$. Since $E$ is the midpoint of $AD$, $A$ also has mass $4$.
+    On line $AC$, the masses $4$ at $A$ and $3$ at $C$ balance at $F$, so $AF : FC = 3 : 4$, and $\dfrac{AF}{FC} = \boxed{\dfrac34}$.
+
+- id: ge-128
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Where two cevians cross
+  level: AIME
+  difficulty: 3
+  statement: >-
+    In triangle $ABC$, point $D$ lies on $\overline{BC}$ with $BD : DC = 2 : 3$, and point $E$ lies on $\overline{AC}$ with $AE : EC = 1 : 2$. Segments $AD$ and $BE$ meet at $P$. Then $\dfrac{AP}{PD} = \dfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+  answer: 9
+  hints:
+    - Give $B$ and $C$ masses that balance at $D$, then choose $A$'s mass so that $A$ and $C$ balance at $E$.
+  solution: |
+    $BD : DC = 2 : 3$ means masses $3$ at $B$ and $2$ at $C$. For $AE : EC = 1 : 2$ we need $m_A \cdot 1 = m_C \cdot 2$, so $m_A = 4$. Then $D$ has mass $5$, and $AP : PD = 5 : 4$. So $m + n = \boxed{9}$.
+
+- id: ge-129
+  topic: geometry
+  lesson: mass-points-ceva
+  title: The middle triangle
+  level: AIME
+  difficulty: 5
+  statement: >-
+    Triangle $ABC$ has area $260$. Points $D$, $E$, $F$ lie on $\overline{BC}$, $\overline{CA}$, $\overline{AB}$ with $BD : DC = CE : EA = AF : FB = 1 : 3$. Segments $AD$, $BE$ and $CF$ form a smaller triangle in the middle. Find its area.
+  figure:
+    points:
+      A: [2.5, 7]
+      B: [0, 0]
+      C: [10, 0]
+      D: on B C 0.25
+      E: on C A 0.25
+      F: on A B 0.25
+      _X: meet A D B E
+      _Y: meet B E C F
+      _Z: meet C F A D
+    draw: [fill _X _Y _Z, A-B-C-A, A-D, B-E, C-F]
+  answer: 80
+  hints:
+    - Use mass points to find where $BE$ cuts $AD$, then find the areas of the three outer triangles that touch the middle one.
+    - >-
+      Routh's theorem gives the ratio $\frac{(r - 1)^2}{r^2 + r + 1}$ when each side is cut in the ratio $1 : r$.
+  solution: |
+    Routh's theorem says that when each side is cut in the ratio $1 : r$ (going around the triangle), the middle triangle has $\frac{(r - 1)^2}{r^2 + r + 1}$ of the whole area. Here $r = 3$, giving $\frac{4}{13}$.
+    To see where that comes from, use mass points on cevians $AD$ and $BE$. For $BD : DC = 1 : 3$ put masses $3$ at $B$ and $1$ at $C$; for $CE : EA = 1 : 3$ we need $m_C = 3 m_A$, so scale to $m_A = 1$, $m_B = 9$, $m_C = 3$. Then on $BE$, $BX : XE = (m_A + m_C) : m_B = 4 : 9$. Triangle $ABE$ has $\frac34$ of the area, $195$, and triangle $ABX$ is $\frac{4}{13}$ of that, $60$. By symmetry each of the three outer triangles $ABX$, $BCY$, $CAZ$ has area $60$, and they fill everything except the middle triangle: $260 - 3 \cdot 60 = 80$.
+    So its area is $\frac{4}{13} \cdot 260 = \boxed{80}$.
+
+- id: ge-130
+  topic: geometry
+  lesson: mass-points-ceva
+  title: Ceva finds the third ratio
+  level: AMC 12
+  difficulty: 3
+  statement: Cevians $\overline{AD}$, $\overline{BE}$ and $\overline{CF}$ of triangle $ABC$ meet at one point. If $\dfrac{BD}{DC} = 2$ and $\dfrac{CE}{EA} = 3$, what is $\dfrac{AF}{FB}$?
+  choices: ['$\frac{1}{6}$', '$\frac{2}{3}$', '$\frac{3}{2}$', '$5$', '$6$']
+  answer: A
+  hints:
+    - Ceva's theorem says the product of the three ratios, going around the triangle, is $1$.
+  solution: |
+    By Ceva, $\dfrac{BD}{DC} \cdot \dfrac{CE}{EA} \cdot \dfrac{AF}{FB} = 1$, so $\dfrac{AF}{FB} = \dfrac{1}{2 \cdot 3} = \boxed{\dfrac16}$.
+
+- id: ge-131
+  topic: geometry
+  lesson: mass-points-ceva
+  title: A line from C through a cevian
+  level: AMC 12
+  difficulty: 4
+  statement: >-
+    In triangle $ABC$, point $D$ lies on $\overline{BC}$ with $BD : DC = 1 : 2$, and $E$ lies on $\overline{AD}$ with $AE : ED = 3 : 1$. Line $CE$ meets $\overline{AB}$ at $F$. What is $\dfrac{AF}{FB}$?
+  figure:
+    points:
+      A: [1, 5]
+      B: [0, 0]
+      C: [6, 0]
+      D: on B C 0.3333333
+      E: on A D 0.75
+      F: meet C E A B
+    draw: [A-B-C-A, A-D, C-F]
+  choices: ['$\frac{1}{2}$', '$1$', '$\frac{3}{2}$', '$2$', '$3$']
+  answer: D
+  hints:
+    - Put masses at $B$ and $C$ that balance at $D$, then a mass at $A$ that balances $D$ at $E$.
+  solution: |
+    For $BD : DC = 1 : 2$, put mass $2$ at $B$ and $1$ at $C$, so $D$ has mass $3$. For $AE : ED = 3 : 1$, $m_A \cdot 3 = m_D \cdot 1$, so $m_A = 1$.
+    Line $CF$ passes through the balance point $E$, so $F$ balances $A$ and $B$: $AF : FB = m_B : m_A = 2 : 1$. The answer is $\boxed{2}$.
