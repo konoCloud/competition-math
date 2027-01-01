@@ -33,25 +33,36 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
   </ol>
 
   <h2 id="practice">Practice</h2>
-  <div class="filters" role="group" aria-label="Filter by level">
-    <button type="button" class="primary" data-filter="all">All</button>
+  <div class="subsections" role="group" aria-label="Choose a subsection">
+    <span class="row-label">Subsection</span>
+    <button type="button" class="primary" data-lesson="">All, mixed <span class="n">{problems.length}</span></button>
+    {lessons.map((l) => {
+      const slug = l.id.split('/').pop()!;
+      return <button type="button" data-lesson={slug}>{l.data.title} <span class="n">{problems.filter((p) => p.lesson === slug).length}</span></button>;
+    })}
+  </div>
+  <div class="filters" role="group" aria-label="Filter by level and order">
+    <button type="button" class="primary" data-filter="all">All levels</button>
     {LEVELS.map((lv) => <button type="button" data-filter={lv}>{lv}</button>)}
     <button type="button" data-filter="unsolved">Unsolved</button>
-    <label class="lesson-filter">
-      <span class="sr-only">Filter by lesson</span>
-      <select id="lesson-filter">
-        <option value="">All lessons</option>
-        {lessons.map((l) => <option value={l.id.split('/').pop()}>{l.data.title}</option>)}
+    <label class="order">
+      <span>Order</span>
+      <select id="order">
+        <option value="default">Default</option>
+        <option value="easy">Easiest first</option>
+        <option value="shuffle">Shuffled</option>
       </select>
     </label>
   </div>
   <p class="muted count" id="shown-count"></p>
+  <div id="plist">
   {problems.map((p, i) => (
-    <div class="pwrap" data-level={p.level} data-id={p.id} data-lesson={p.lesson ?? ""}>
+    <div class="pwrap" data-level={p.level} data-id={p.id} data-lesson={p.lesson ?? ""} data-i={i} data-rank={LEVELS.indexOf(p.level) * 10 + p.difficulty}>
       {p.lesson && lessonName[p.lesson] && <p class="eyebrow lesson-tag">Practices: <a href={u(`/topics/${topic.slug}/${p.lesson}/`)}>{lessonName[p.lesson]}</a></p>}
       <ProblemCard p={p} n={i + 1} />
     </div>
   ))}
+  </div>
   <h2>Official contest problems</h2>
   <p class="muted">Once you've finished the practice set, try real past contests. The AoPS Wiki hosts every official problem with community solutions.</p>
   <ul class="official">
@@ -68,22 +79,30 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
   .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; position: sticky; top: 58px; background: var(--paper); padding: 0.5rem 0; z-index: 5; }
   .lesson-tag { margin: 1.4rem 0 -0.8rem; }
   .pwrap[hidden] { display: none; }
-  .lesson-filter select { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .subsections { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.3rem; }
+  .subsections button { font-size: 0.88rem; }
+  .subsections .n { font-size: 0.75rem; opacity: 0.7; margin-left: 0.15rem; }
+  .row-label, .order span { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-right: 0.2rem; }
+  .order { display: inline-flex; align-items: center; gap: 0.3rem; margin-left: auto; }
+  .order select { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
   .count { font-size: 0.85rem; margin: 0.2rem 0 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 640px) { .filters { position: static; } }
 </style>
 <script>
   import { getProgress } from '../../../lib/progress';
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const select = document.getElementById('lesson-filter') as HTMLSelectElement;
+  const levelButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const lessonButtons = document.querySelectorAll<HTMLButtonElement>('.subsections [data-lesson]');
+  const order = document.getElementById('order') as HTMLSelectElement;
+  const list = document.getElementById('plist')!;
   const count = document.getElementById('shown-count')!;
+  const wraps = [...document.querySelectorAll<HTMLElement>('.pwrap')];
   let level = 'all';
+  let lesson = '';
+
   function apply() {
     const prog = getProgress();
-    const lesson = select.value;
     let shown = 0;
-    const wraps = document.querySelectorAll<HTMLElement>('.pwrap');
     wraps.forEach((w) => {
       const okLevel = level === 'all' ? true : level === 'unsolved' ? prog[w.dataset.id!]?.status !== 'solved' : w.dataset.level === level;
       const okLesson = !lesson || w.dataset.lesson === lesson;
@@ -92,14 +111,35 @@ const lessonName = Object.fromEntries(lessons.map((l) => [l.id.split('/').pop(),
     });
     count.textContent = `Showing ${shown} of ${wraps.length} problems`;
   }
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((x) => x.classList.toggle('primary', x === b));
+
+  function reorder() {
+    const sorted = [...wraps];
+    const by = (k: string) => (w: HTMLElement) => Number(w.dataset[k]);
+    if (order.value === 'easy') sorted.sort((a, b) => by('rank')(a) - by('rank')(b) || by('i')(a) - by('i')(b));
+    else if (order.value === 'shuffle') for (let i = sorted.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sorted[i], sorted[j]] = [sorted[j], sorted[i]]; }
+    else sorted.sort((a, b) => by('i')(a) - by('i')(b));
+    sorted.forEach((w, k) => { list.appendChild(w); const n = w.querySelector('.num'); if (n) n.textContent = `#${k + 1}`; });
+  }
+
+  function syncUrl() {
+    const q = new URLSearchParams(location.search);
+    if (lesson) q.set('lesson', lesson); else q.delete('lesson');
+    history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}${location.hash}`);
+  }
+
+  levelButtons.forEach((b) => b.addEventListener('click', () => {
+    levelButtons.forEach((x) => x.classList.toggle('primary', x === b));
     level = b.dataset.filter!;
     apply();
   }));
-  select.addEventListener('change', apply);
+  const pickLesson = (slug: string) => {
+    lesson = slug;
+    lessonButtons.forEach((x) => { const on = x.dataset.lesson === slug; x.classList.toggle('primary', on); x.setAttribute('aria-pressed', String(on)); });
+    apply();
+  };
+  lessonButtons.forEach((b) => b.addEventListener('click', () => { pickLesson(b.dataset.lesson!); syncUrl(); }));
+  order.addEventListener('change', reorder);
   // Lesson pages link here with ?lesson=slug to show just that lesson's problems.
-  const fromUrl = new URLSearchParams(location.search).get('lesson');
-  if (fromUrl && [...select.options].some((o) => o.value === fromUrl)) select.value = fromUrl;
-  apply();
+  const fromUrl = new URLSearchParams(location.search).get('lesson') ?? '';
+  pickLesson([...lessonButtons].some((b) => b.dataset.lesson === fromUrl) ? fromUrl : '');
 </script>
